@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-13T16:53:22.520Z",
+    "exportedAt": "2026-12-13T22:34:15.970Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -613,6 +613,18 @@
       "slug": "kevin-feige",
       "description": "President of Marvel Studios; producer across the MCU.",
       "person": "cmxlcjpmafagk07k9k6o8z3f8"
+    },
+    {
+      "id": "cmxmez41da3b607lkiga7qjvz",
+      "name": "Miss Minutes",
+      "slug": "miss-minutes",
+      "description": "The TVA's animated clock mascot and AI assistant. Built by He Who Remains, who knows more than she lets on."
+    },
+    {
+      "id": "cmxmf1npha9ee07lk5r0d4dqh",
+      "name": "Ravonna Renslayer",
+      "slug": "ravonna-renslayer",
+      "description": "TVA judge. After He Who Remains dies, she and Miss Minutes try to install his variant Victor Timely in his place."
     }
   ],
   "people": [
@@ -1976,6 +1988,48 @@
       ],
       "character": "cmxlcjpmafagl07k9arwhejk7",
       "universe": "cmxlcj225fa2p07k9m53xquhr"
+    },
+    {
+      "id": "cmxmez41da3b707lkqc5lviyx",
+      "name": "Miss Minutes",
+      "slug": "miss-minutes/outside-time/miss-minutes",
+      "species": "AI",
+      "pronouns": [
+        "SHE_HER"
+      ],
+      "type": [
+        "NEUTRAL"
+      ],
+      "character": "cmxmez41da3b607lkiga7qjvz",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo"
+    },
+    {
+      "id": "cmxmf1n3ga98z07lk1a00vn4h",
+      "name": "Victor Timely",
+      "slug": "kang/earth-199999/victor-timely",
+      "species": "HUMAN",
+      "pronouns": [
+        "HE_HIM"
+      ],
+      "type": [
+        "NEUTRAL"
+      ],
+      "character": "cmxl4ysdfao2507lkvui0a4cf",
+      "universe": "cmxl4xrnsahu807k97hx513h4"
+    },
+    {
+      "id": "cmxmf1npha9ef07lkpeqf0vtg",
+      "name": "Ravonna Renslayer",
+      "slug": "ravonna-renslayer/outside-time/ravonna",
+      "species": "HUMAN",
+      "pronouns": [
+        "SHE_HER"
+      ],
+      "type": [
+        "ANTIHERO"
+      ],
+      "character": "cmxmf1npha9ee07lk5r0d4dqh",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo"
     }
   ],
   "events": [
@@ -3195,6 +3249,81 @@
       "universe": "cmxl4xrnsahu807k97hx513h4",
       "sources": [
         "cmxlckd22fe1m07lkloxfdhq9"
+      ]
+    },
+    {
+      "id": "cmxmez41ga3bg07lkxlb0asv0",
+      "title": "TVA orientation video",
+      "type": "OTHER",
+      "ordinal": 5,
+      "datePrecision": "OUTSIDE_TIME",
+      "description": "During processing, Miss Minutes explains the Sacred Timeline, the Time-Keepers and variants to a newly arrested Loki.",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "sources": [
+        "cmxl4ygh0ai6b07k9wy3vadad"
+      ]
+    },
+    {
+      "id": "cmxmeza62a60g07k9kao3si26",
+      "title": "Miss Minutes greets Loki and Sylvie at the Citadel",
+      "type": "REVELATION",
+      "ordinal": 35,
+      "datePrecision": "OUTSIDE_TIME",
+      "description": "At the end of time, the TVA's mascot is waiting for them: she works for whoever lives in the castle, not for the Time-Keepers.",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "sources": [
+        "cmxl4yk9janwp07lkuw7cuy67"
+      ]
+    },
+    {
+      "id": "cmxmf1z5oab2y07lk86xetqry",
+      "title": "The TVA Handbook is left for young Victor Timely",
+      "type": "OTHER",
+      "ordinal": 10.6,
+      "storyDate": "1868-01-01",
+      "datePrecision": "YEAR",
+      "description": "Chicago. Arranged by He Who Remains before his death: Renslayer and Miss Minutes travel back to drop the Handbook where a boy who will become Victor Timely finds it. A dead man's plan, carried out after he died.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxmf1n3fa98s07lk4rxf8hl8"
+      ]
+    },
+    {
+      "id": "cmxmf1z5vab3m07lkidkboxnu",
+      "title": "Chaos at the 1893 World's Fair",
+      "type": "FIGHT",
+      "ordinal": 10.7,
+      "storyDate": "1893-01-01",
+      "datePrecision": "YEAR",
+      "description": "Victor Timely shows his Loom prototype. Four parties want him: a scammed robber baron, Loki and Mobius (for his temporal aura), Renslayer and Miss Minutes (to make him the new He Who Remains), and Sylvie (to kill him).",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxmf1n3fa98s07lk4rxf8hl8"
+      ]
+    },
+    {
+      "id": "cmxmf27aoacdv07lk2q5whfho",
+      "title": "Sylvie spares Victor Timely",
+      "type": "OTHER",
+      "ordinal": 10.71,
+      "storyDate": "1893-01-01",
+      "datePrecision": "YEAR",
+      "description": "Cornered, Timely insists he can choose not to become He Who Remains. Sylvie lets him live, Loki takes him to the TVA, and Sylvie sends Renslayer to the Citadel.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxmf1n3fa98s07lk4rxf8hl8"
+      ]
+    },
+    {
+      "id": "cmxmf27axacev07lkmrje3h74",
+      "title": "Renslayer and Miss Minutes find He Who Remains' body",
+      "type": "REVELATION",
+      "ordinal": 45,
+      "datePrecision": "OUTSIDE_TIME",
+      "description": "At the Citadel, Renslayer switches Miss Minutes back on. He Who Remains' corpse is still there. Miss Minutes hints she knows a secret about Renslayer.",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "sources": [
+        "cmxmf1n3fa98s07lk4rxf8hl8"
       ]
     }
   ],
@@ -4524,6 +4653,159 @@
       "canonRole": "CAMEO",
       "event": "cmxlckhwafe4v07lk2gv6ypys",
       "variant": "cmxlcj9okfa5p07k9wl80d3w8"
+    },
+    {
+      "id": "cmxmeza63a60k07k96g3cxonp",
+      "label": "Miss Minutes greets the Lokis",
+      "personalOrdinal": 20,
+      "event": "cmxmeza62a60g07k9kao3si26",
+      "variant": "cmxmez41da3b707lkqc5lviyx"
+    },
+    {
+      "id": "cmxmeza65a60q07k9jce2hdml",
+      "label": "Loki 2012 arrives at the Citadel",
+      "personalOrdinal": 65,
+      "event": "cmxmeza62a60g07k9kao3si26",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2"
+    },
+    {
+      "id": "cmxmeza67a60w07k96duj4xsd",
+      "label": "Sylvie arrives at the Citadel",
+      "event": "cmxmeza62a60g07k9kao3si26",
+      "variant": "cmxl4zc8laimk07k9glup59na"
+    },
+    {
+      "id": "cmxmeza69a61407k9p5deucu4",
+      "label": "Miss Minutes narrates the orientation",
+      "personalOrdinal": 10,
+      "event": "cmxmez41ga3bg07lkxlb0asv0",
+      "variant": "cmxmez41da3b707lkqc5lviyx"
+    },
+    {
+      "id": "cmxmezg7ia40w07lktwpw7zer",
+      "label": "Loki 2012 watches the orientation video",
+      "personalOrdinal": 25,
+      "event": "cmxmez41ga3bg07lkxlb0asv0",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2"
+    },
+    {
+      "id": "cmxmf1z5pab3207lkr7frtw7h",
+      "label": "Renslayer delivers the Handbook",
+      "personalOrdinal": 10,
+      "effectiveOrdinal": 41,
+      "event": "cmxmf1z5oab2y07lk86xetqry",
+      "variant": "cmxmf1npha9ef07lkpeqf0vtg"
+    },
+    {
+      "id": "cmxmf1z5rab3807lk7mb24wpu",
+      "label": "Miss Minutes delivers the Handbook",
+      "personalOrdinal": 30,
+      "effectiveOrdinal": 41,
+      "event": "cmxmf1z5oab2y07lk86xetqry",
+      "variant": "cmxmez41da3b707lkqc5lviyx"
+    },
+    {
+      "id": "cmxmf1z5tab3e07lkrpostpvs",
+      "label": "Young Victor finds the Handbook",
+      "personalOrdinal": 10,
+      "event": "cmxmf1z5oab2y07lk86xetqry",
+      "variant": "cmxmf1n3ga98z07lk1a00vn4h"
+    },
+    {
+      "id": "cmxmf1z5wab3q07lkm0nh22ux",
+      "label": "Victor Timely presents his Loom",
+      "side": "Wanted by everyone",
+      "personalOrdinal": 20,
+      "event": "cmxmf1z5vab3m07lkidkboxnu",
+      "variant": "cmxmf1n3ga98z07lk1a00vn4h"
+    },
+    {
+      "id": "cmxmf1z5yab3w07lkf7gv6hm5",
+      "label": "Loki 2012 at the World's Fair",
+      "side": "Needs Timely's aura",
+      "personalOrdinal": 80,
+      "event": "cmxmf1z5vab3m07lkidkboxnu",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2"
+    },
+    {
+      "id": "cmxmf1z5zab4207lkbd3asuvs",
+      "label": "Mobius at the World's Fair",
+      "side": "Needs Timely's aura",
+      "event": "cmxmf1z5vab3m07lkidkboxnu",
+      "variant": "cmxl4zp4iaiu607k9p8grno5n"
+    },
+    {
+      "id": "cmxmf1z61ab4807lkdlrpw7t4",
+      "label": "Sylvie tries to kill Timely",
+      "side": "Wants Timely dead",
+      "event": "cmxmf1z5vab3m07lkidkboxnu",
+      "variant": "cmxl4zc8laimk07k9glup59na"
+    },
+    {
+      "id": "cmxmf1z62ab4e07lkv4r52od1",
+      "label": "Renslayer at the World's Fair",
+      "side": "Wants Timely as the new He Who Remains",
+      "personalOrdinal": 20,
+      "effectiveOrdinal": 42,
+      "event": "cmxmf1z5vab3m07lkidkboxnu",
+      "variant": "cmxmf1npha9ef07lkpeqf0vtg"
+    },
+    {
+      "id": "cmxmf1z64ab4k07lk4cqqb7y3",
+      "label": "Miss Minutes at the World's Fair",
+      "side": "Wants Timely as the new He Who Remains",
+      "personalOrdinal": 40,
+      "effectiveOrdinal": 42,
+      "event": "cmxmf1z5vab3m07lkidkboxnu",
+      "variant": "cmxmez41da3b707lkqc5lviyx"
+    },
+    {
+      "id": "cmxmf27apacdz07lk56uoauqm",
+      "label": "Timely begs for his life",
+      "personalOrdinal": 30,
+      "event": "cmxmf27aoacdv07lk2q5whfho",
+      "variant": "cmxmf1n3ga98z07lk1a00vn4h"
+    },
+    {
+      "id": "cmxmf27arace507lkn0wjs0xo",
+      "label": "Sylvie spares Timely",
+      "event": "cmxmf27aoacdv07lk2q5whfho",
+      "variant": "cmxl4zc8laimk07k9glup59na"
+    },
+    {
+      "id": "cmxmf27asaceb07lknklzzxnx",
+      "label": "Loki 2012 takes Timely to the TVA",
+      "personalOrdinal": 81,
+      "event": "cmxmf27aoacdv07lk2q5whfho",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2"
+    },
+    {
+      "id": "cmxmf27auaceh07lk2gy4nh52",
+      "label": "Mobius helps catch Timely",
+      "event": "cmxmf27aoacdv07lk2q5whfho",
+      "variant": "cmxl4zp4iaiu607k9p8grno5n"
+    },
+    {
+      "id": "cmxmf27avacen07lku2d1h9lq",
+      "label": "Renslayer is sent to the Citadel",
+      "personalOrdinal": 30,
+      "effectiveOrdinal": 43,
+      "event": "cmxmf27aoacdv07lk2q5whfho",
+      "variant": "cmxmf1npha9ef07lkpeqf0vtg"
+    },
+    {
+      "id": "cmxmf27ayacez07lkx2may5ff",
+      "label": "Renslayer reactivates Miss Minutes",
+      "personalOrdinal": 40,
+      "event": "cmxmf27axacev07lkmrje3h74",
+      "variant": "cmxmf1npha9ef07lkpeqf0vtg"
+    },
+    {
+      "id": "cmxmf27b0acf507lk7nzqew5j",
+      "label": "Miss Minutes, back online",
+      "personalOrdinal": 50,
+      "event": "cmxmf27axacev07lkmrje3h74",
+      "variant": "cmxmez41da3b707lkqc5lviyx"
     }
   ],
   "spans": [
@@ -5653,6 +5935,24 @@
       "variant": "cmxl4zqd2aiva07k9daiig8mk",
       "fromEvent": "cmxl79ea5c2nu07k9zky2durt",
       "toEvent": "cmxl79ea7c2o207k93o3uowz4"
+    },
+    {
+      "id": "cmxmezgv3a6dw07k9d3wnoqyp",
+      "kind": "MEMBERSHIP",
+      "label": "Miss Minutes @ TVA",
+      "note": "Start unknown, not 'always': she predates every TVA agent we meet. See crack: unknown vs. empty bounds.",
+      "role": "Mascot and timekeeping AI",
+      "variant": "cmxmez41da3b707lkqc5lviyx",
+      "organization": "cmxl4y2ukai2007k9sgivk3lq"
+    },
+    {
+      "id": "cmxmf2fl9afxi07k9u865vufi",
+      "kind": "SUSPENDED",
+      "label": "Miss Minutes switched off",
+      "note": "Timely turns her off in his lab, after the World's Fair and before Sylvie corners him. Bounded on the nearest events on file.",
+      "variant": "cmxmez41da3b707lkqc5lviyx",
+      "fromEvent": "cmxmf1z5vab3m07lkidkboxnu",
+      "toEvent": "cmxmf27axacev07lkmrje3h74"
     }
   ],
   "beats": [
@@ -6061,6 +6361,17 @@
         "cmxlcjpm7fag607k92ck3c8sj",
         "cmxl4zp4iaiu607k9p8grno5n"
       ]
+    },
+    {
+      "id": "cmxmf2fl7afxb07k9aazq2lpm",
+      "type": "ROMANTIC",
+      "label": "Miss Minutes loves Victor Timely (one-sided)",
+      "note": "Declared in his Wisconsin lab; she wants a body. He doesn't return it and switches her off.",
+      "characters": [
+        "cmxmez41da3b707lkqc5lviyx",
+        "cmxmf1n3ga98z07lk1a00vn4h"
+      ],
+      "startEvent": "cmxmf1z5vab3m07lkidkboxnu"
     }
   ],
   "medias": [
@@ -6375,6 +6686,14 @@
       "kind": "FILM",
       "releaseYear": 2017,
       "madeIn": "cmxlckd1zfe1d07lk3ezsmkea"
+    },
+    {
+      "id": "cmxmf1n3fa98s07lk4rxf8hl8",
+      "title": "Loki S2E3 - 1893",
+      "kind": "SERIES_EPISODE",
+      "releaseYear": 2023,
+      "releaseDate": "2023-10-19",
+      "parent": "cmxlaazhcdy0k07k9l49d6sca"
     }
   ],
   "watchlists": [
@@ -6618,6 +6937,13 @@
       "kind": "BIOLOGICAL",
       "parent": "cmxladwnpe41m07lkf1fv8sjq",
       "child": "cmxladnfwe3se07lk0ckhyexk"
+    },
+    {
+      "id": "cmxmezg7ka41307lksl8pin3d",
+      "label": "He Who Remains -> Miss Minutes (creator)",
+      "kind": "CREATOR",
+      "parent": "cmxl4zp4jaiud07k9852kyfke",
+      "child": "cmxmez41da3b707lkqc5lviyx"
     }
   ],
   "realms": [
