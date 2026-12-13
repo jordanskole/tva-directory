@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { db, get, designation, variantsOf, isReal } from '../lib/data';
+import { variantHref, eventHref, personHref, journeyHref } from '../lib/links';
+
+const characters = db.characters
+  .filter((c) => !c.person)
+  .map((c) => ({ c, vs: variantsOf(c.id) }))
+  .filter(({ vs }) => vs.length)
+  .sort((a, b) => b.vs.length - a.vs.length);
+
+const crossovers = db.events
+  .map((e) => {
+    const homes = new Set(db.participations.filter((p) => p.event === e.id).map((p) => get.variant(p.variant)?.universe).filter(Boolean));
+    return { e, n: homes.size };
+  })
+  .filter((x) => x.n > 1)
+  .sort((a, b) => b.n - a.n);
+
+const journeys = db.spans.filter((s) => s.kind === 'JOURNEY');
+const counts = [
+  ['Universes', db.universes.length],
+  ['Variants', db.variants.length],
+  ['Events', db.events.length],
+  ['People', db.people.length],
+] as const;
+---
+<Base title="A directory of the multiverse">
+  <div class="hero">
+    <div class="k">Time Variance Authority · Records division</div>
+    <h1>Every variant.<br />Every branch.<br />On file.</h1>
+    <p>A graph of the Marvel multiverse, modeled the way the TVA would keep it: identities and their variants, universes and their branches, and two clocks, the universe's and the traveler's.</p>
+    <div class="counts">{counts.map(([k, n]) => <div><b>{n}</b><span class="k">{k}</span></div>)}</div>
+  </div>
+
+  <section>
+    <h2>Characters</h2>
+    <div class="chars">
+      {characters.map(({ c, vs }) => (
+        <div class="card">
+          <span class="k">{vs.length} variant{vs.length === 1 ? '' : 's'}</span>
+          <h3>{c.name}</h3>
+          <div class="vs">{vs.map((v) => <a href={variantHref(v)} title={designation(get.universe(v.universe))}>{v.name}</a>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="grid two">
+    <section>
+      <h2>Crossovers</h2>
+      <p class="sub" style="margin-top:-6px">Events with participants from more than one universe.</p>
+      <ul class="plain">
+        {crossovers.map(({ e, n }) => <li><a href={eventHref(e)}>{e.title}</a> <span class="chip hot">{n} universes</span></li>)}
+      </ul>
+    </section>
+    <section>
+      <h2>Also on file</h2>
+      <ul class="plain">
+        {journeys.map((j) => <li><a href={journeyHref(j)}>Writer's Journey: {j.label}</a></li>)}
+        <li><a href="/universes">The multiverse, as nested containers</a></li>
+        <li><a href="/watchlist">{db.watchlists[0]?.name}</a></li>
+        {db.people.filter((p) => variantsOf(p.character).some((v) => !isReal(get.universe(v.universe)))).map((p) => (
+          <li><a href={personHref(p)}>{p.name}</a>: a real person who crosses into the fiction</li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero { padding: 48px 0 8px; border-bottom: 2px solid var(--ink); }
+  .hero h1 { font-size: clamp(44px, 9vw, 96px); margin: 8px 0 16px; }
+  .hero p { max-width: 62ch; color: var(--body); font-size: 17px; margin: 0; }
+  .counts { display: flex; flex-wrap: wrap; gap: 32px; margin: 28px 0 24px; }
+  .counts b { display: block; font: 700 40px var(--display); color: var(--rust); line-height: 1; }
+  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { display: grid; gap: 6px; align-content: start; }
+  .vs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .vs a { font-size: 12.5px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; text-decoration: none; }
+  .plain { padding-left: 18px; }
+  .plain li { margin: 6px 0; }
+</style>

@@ -1,0 +1,27 @@
+{
+  "name": "tva-directory",
+  "version": "0.1.0",
+  "description": "A directory of the multiverse: Hygraph schema, snapshot, and a static Astro site.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "export": "node --env-file-if-exists=.env scripts/export.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jordanskole/tva-directory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jordanskole/tva-directory/issues"
+  },
+  "homepage": "https://github.com/jordanskole/tva-directory#readme",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "type": "module",
+  "private": true
+}

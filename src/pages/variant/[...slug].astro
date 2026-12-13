@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  db, get, variantsOf, participationsOf, spansOf, relationshipsOf,
+  pretty, designation, when, isReal, type Variant,
+} from '../../lib/data';
+import { variantHref, eventHref, personHref, journeyHref } from '../../lib/links';
+
+export function getStaticPaths() {
+  return db.variants.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+
+const { v } = Astro.props as { v: Variant };
+const character = get.character(v.character);
+const universe = get.universe(v.universe);
+const person = get.person(character?.person);
+const parent = get.variant(v.branchedFrom);
+const branchEvent = get.event(v.branchEvent);
+const siblings = character ? variantsOf(character.id).filter((x) => x.id !== v.id) : [];
+
+const parts = participationsOf(v.id);
+const placed = parts.filter((p) => p.personalOrdinal != null);
+const unplaced = parts.filter((p) => p.personalOrdinal == null);
+
+const spans = spansOf(v.id).filter((s) => s.kind !== 'JOURNEY');
+const journeys = spansOf(v.id).filter((s) => s.kind === 'JOURNEY');
+const alignment = spans.filter((s) => s.kind === 'ALIGNMENT');
+
+const rels = relationshipsOf(v.id).map((r) => ({
+  r,
+  others: (r.characters ?? []).filter((id) => id !== v.id).map((id) => get.variant(id)),
+}));
+
+function bound(eventId?: string, partId?: string) {
+  const e = get.event(eventId) ?? get.event(get.participation(partId)?.event);
+  return e ? { e, label: e.title } : undefined;
+}
+const tone: Record<string, string> = { VILLAIN: 'var(--rust)', ANTIHERO: 'var(--mustard)', HERO: 'var(--olive)', NEUTRAL: 'var(--muted)' };
+---
+<Base title={v.name} description={`Variant file for ${v.name}.`}>
+  <div class="head">
+    <div>
+      <div class="k">Variant file · {character?.name ?? 'Unknown character'} · {designation(universe)}</div>
+      <h1>{v.name}</h1>
+      {v.heroName && <div class="sub" style="margin-top:6px">a.k.a. {v.heroName}</div>}
+    </div>
+    <div class="facts">
+      <div><span class="k">Universe</span><b><a href="/universes">{designation(universe)}</a></b></div>
+      <div><span class="k">Species</span><b>{pretty(v.species) || '—'}</b></div>
+      <div><span class="k">Pronouns</span><b>{v.pronouns?.map((p) => pretty(p).replace(' ', '/')).join(', ') || '—'}</b></div>
+      {person && <div><span class="k">Person</span><b><a href={personHref(person)}>Real · 1218</a></b></div>}
+    </div>
+  </div>
+
+  <div class="grid side">
+    <div>
+      <section style="margin-top:0">
+        <h2>Intake</h2>
+        <dl class="intake">
+          <dt>Branched from</dt>
+          <dd>{parent ? <a href={variantHref(parent)}>{parent.name}</a> : <span class="empty">Prime (no branch)</span>}</dd>
+          {branchEvent && <><dt>Branch event</dt><dd><a href={eventHref(branchEvent)}>{branchEvent.title}</a></dd></>}
+          <dt>Universe kind</dt><dd>{pretty(universe?.kind) || '—'}</dd>
+          {universe?.aliases?.length ? <><dt>Also called</dt><dd>{universe.aliases.join(' · ')}</dd></> : null}
+        </dl>
+      </section>
+
+      <section>
+        <h2>Other {character?.name ?? 'variants'}s</h2>
+        {siblings.length ? (
+          <ul class="list">
+            {siblings.map((s) => (
+              <li><a href={variantHref(s)}>{s.name}</a> <span class="sub">{designation(get.universe(s.universe))}</span>{isReal(get.universe(s.universe)) && <span class="chip hot">real</span>}</li>
+            ))}
+          </ul>
+        ) : <p class="empty">The only one on file.</p>}
+      </section>
+
+      <section>
+        <h2>Relationships</h2>
+        {rels.length ? (
+          <ul class="list">
+            {rels.map(({ r, others }) => (
+              <li>
+                <span class="chip">{pretty(r.type)}</span>{' '}
+                {others.length
+                  ? others.map((o, i) => <>{i > 0 && ', '}{o ? <a href={variantHref(o)}>{o.name}</a> : <span class="empty">off file</span>}</>)
+                  : <span class="empty">{r.label}</span>}
+              </li>
+            ))}
+          </ul>
+        ) : <p class="empty">None on file.</p>}
+      </section>
+    </div>
+
+    <div>
+      <section style="margin-top:0">
+        <h2>Worldline</h2>
+        <p class="sub" style="margin:-4px 0 12px">Ordered by his own clock (personal ordinal), not the universe's.</p>
+        {placed.length ? (
+          <ol class="line">
+            {placed.map((p) => {
+              const e = get.event(p.event);
+              return (
+                <li>
+                  <span class="dot" />
+                  <div class="k">#{p.personalOrdinal} · {designation(get.universe(e?.universe))} · {when(e)}</div>
+                  <div>{e ? <a href={eventHref(e)}>{e.title}</a> : p.label}</div>
+                  {p.canonRole && <span class="chip">{p.canonRole}</span>}
+                </li>
+              );
+            })}
+          </ol>
+        ) : <p class="empty">No placed appearances yet.</p>}
+        {unplaced.length > 0 && (
+          <div class="unplaced">
+            <div class="k">Unplaced: where in his life?</div>
+            {unplaced.map((p) => {
+              const e = get.event(p.event);
+              return <div>{e ? <a href={eventHref(e)}>{e.title}</a> : p.label} {p.canonRole && <span class="chip">{p.canonRole}</span>}</div>;
+            })}
+          </div>
+        )}
+      </section>
+
+      {alignment.length > 0 && (
+        <section>
+          <h2>Alignment</h2>
+          <div class="bar">
+            {alignment.map((s) => <span style={`background:${tone[s.alignment ?? 'NEUTRAL']}`} title={s.label}>{pretty(s.alignment)}</span>)}
+          </div>
+        </section>
+      )}
+
+      <section>
+        <h2>Spans</h2>
+        {spans.length ? (
+          <div class="scroll-x"><table>
+            <tr><th>Kind</th><th>What</th><th>From</th><th>To</th></tr>
+            {spans.map((s) => {
+              const from = bound(s.fromEvent, s.fromParticipation);
+              const to = bound(s.toEvent, s.toParticipation);
+              const what = s.alignment ? pretty(s.alignment)
+                : get.organization(s.organization)?.name ? `${get.organization(s.organization)!.name}${s.role ? ` · ${s.role}` : ''}`
+                : s.label;
+              return (
+                <tr>
+                  <td><span class="chip">{pretty(s.kind)}</span></td>
+                  <td>{what}{s.level != null && <span class="sub"> · level {s.level}</span>}</td>
+                  <td>{from ? <a href={eventHref(from.e)}>{from.label}</a> : <span class="empty">unknown</span>}</td>
+                  <td>{to ? <a href={eventHref(to.e)}>{to.label}</a> : <span class="empty">ongoing</span>}</td>
+                </tr>
+              );
+            })}
+          </table></div>
+        ) : <p class="empty">No spans on file.</p>}
+        {journeys.map((j) => <p><a href={journeyHref(j)}>Writer's Journey: {j.label} →</a></p>)}
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .intake { display: grid; grid-template-columns: 130px 1fr; gap: 8px 12px; margin: 0; font-size: 14px; }
+  .intake dt { font: 500 11px/1.9 var(--mono); text-transform: uppercase; color: var(--muted); }
+  .intake dd { margin: 0; }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .line { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--ink); }
+  .line li { position: relative; padding: 0 0 18px 12px; }
+  .dot { position: absolute; left: -28px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--rust); border: 2px solid var(--paper); }
+  .unplaced { margin-top: 8px; padding: 12px; border: 1.5px dashed var(--rust); border-radius: 8px; display: grid; gap: 6px; }
+  .bar { display: flex; border-radius: 6px; overflow: hidden; border: 2px solid var(--ink); }
+  .bar span { flex: 1; padding: 6px 10px; font: 500 11px var(--mono); text-transform: uppercase; color: #fff8ec; }
+</style>

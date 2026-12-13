@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { db, get, pretty, eventsIn } from '../lib/data';
+
+const list = db.watchlists[0];
+const items = (list?.items ?? []).map((id) => get.media(id)).filter(Boolean);
+const target = db.medias.find((m) => m.title === 'Avengers: Doomsday');
+---
+<Base title={list?.name ?? 'Watchlist'} description="An official watch order, checked off as you go.">
+  <div class="head">
+    <div>
+      <div class="k">{list?.source}</div>
+      <h1>{list?.name ?? 'No watchlist'}</h1>
+      {list?.description && <p class="sub" style="margin:10px 0 0">{list.description}</p>}
+    </div>
+    {target?.releaseDate && (
+      <div class="count" data-date={target.releaseDate}>
+        <span class="k">{target.title}</span>
+        <b data-days>{target.releaseDate}</b>
+      </div>
+    )}
+  </div>
+
+  <ol class="items">
+    {items.map((m, i) => {
+      const n = eventsIn(m!.id).length;
+      return (
+        <li>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <div class="t">
+            <b>{m!.title}</b>
+            <span class="sub">{pretty(m!.kind)} · {m!.releaseYear}{n ? ` · ${n} event${n === 1 ? '' : 's'} on file` : ''}</span>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" data-key={`${m!.id}:me`} /> Me</label>
+            <label><input type="checkbox" data-key={`${m!.id}:crew`} /> Crew</label>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+  <p class="sub">Checks are saved in this browser only.</p>
+</Base>
+
+<script>
+  const KEY = 'tva-watchlist';
+  let state: Record<string, boolean> = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch {}
+  document.querySelectorAll<HTMLInputElement>('input[data-key]').forEach((box) => {
+    box.checked = !!state[box.dataset.key!];
+    box.addEventListener('change', () => {
+      state[box.dataset.key!] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    });
+  });
+  const count = document.querySelector<HTMLElement>('.count');
+  if (count) {
+    const days = Math.ceil((new Date(count.dataset.date + 'T00:00:00').getTime() - Date.now()) / 86400000);
+    count.querySelector('[data-days]')!.textContent =
+      days > 1 ? `${days} days` : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Out now';
+  }
+</script>
+
+<style>
+  .count { text-align: right; }
+  .count b { display: block; font: 700 40px var(--display); text-transform: uppercase; color: var(--rust); }
+  .items { list-style: none; padding: 0; margin: 24px 0 12px; }
+  .items li { display: grid; grid-template-columns: 40px 1fr auto; gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .n { font: 500 13px var(--mono); color: var(--muted); }
+  .t { display: grid; }
+  .checks { display: flex; gap: 16px; }
+  label { font: 500 12px var(--mono); text-transform: uppercase; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  input { width: 18px; height: 18px; accent-color: var(--olive); }
+  @media (max-width: 560px) {
+    .items li { grid-template-columns: 32px 1fr; }
+    .checks { grid-column: 2; }
+  }
+</style>

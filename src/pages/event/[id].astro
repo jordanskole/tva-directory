@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  db, get, participantsIn, productionsOf, eventsIn, neighbours, deadAt,
+  pretty, designation, when, isReal, type Event,
+} from '../../lib/data';
+import { variantHref, eventHref } from '../../lib/links';
+
+export function getStaticPaths() {
+  return db.events.map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+
+const { e } = Astro.props as { e: Event };
+const universe = get.universe(e.universe);
+const sources = (e.sources ?? []).map((id) => get.media(id)).filter(Boolean);
+const parts = participantsIn(e.id).map((p) => ({ p, v: get.variant(p.variant) }));
+const homeUniverses = new Set(parts.map(({ v }) => v?.universe).filter(Boolean));
+const { before, after } = neighbours(e);
+const dead = deadAt(e);
+const made = productionsOf(e.id);
+const real = isReal(universe);
+---
+<Base title={e.title} description={`Case file: ${e.title}.`}>
+  <div class="head">
+    <div>
+      <div class="k">Case file · {pretty(e.type)} · {designation(universe)}</div>
+      <h1>{e.title}</h1>
+      {e.description && <p class="lede">{e.description}</p>}
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><span class="k">When</span><b>{when(e)}</b></div>
+    <div class="tile"><span class="k">Ordinal</span><b>{e.ordinal ?? '—'}</b></div>
+    <div class="tile"><span class="k">Universe</span><b>{designation(universe)}</b></div>
+    <div class="tile"><span class="k">Participants</span><b>{parts.length}</b></div>
+    <div class="tile"><span class="k">Home universes</span><b>{homeUniverses.size}</b></div>
+  </div>
+
+  <section>
+    <h2>{real ? 'Credits' : 'Participants'}</h2>
+    {parts.length ? (
+      <div class="scroll-x"><table>
+        <tr><th>Variant</th><th>From</th><th>{real ? 'Role' : 'Role / side'}</th><th>Their clock</th></tr>
+        {parts.map(({ p, v }) => {
+          const home = get.universe(v?.universe);
+          const crossed = v?.universe && v.universe !== e.universe;
+          return (
+            <tr>
+              <td>{v ? <a href={variantHref(v)}>{v.name}</a> : p.label}{v?.heroName && <div class="sub">{v.heroName}</div>}</td>
+              <td>{designation(home)} {crossed && <span class="chip hot">crossed over</span>}</td>
+              <td>{p.canonRole && <span class="chip">{p.canonRole}</span>} {p.side && <span class="sub">{p.side}</span>}</td>
+              <td>{p.effectiveOrdinal ?? p.personalOrdinal ?? <span class="empty">unplaced</span>}</td>
+            </tr>
+          );
+        })}
+      </table></div>
+    ) : <p class="empty">Nobody on file yet.</p>}
+  </section>
+
+  <div class="grid two">
+    <section>
+      <h2>{real ? 'What it made' : 'Seen in'}</h2>
+      {real ? (
+        made.length ? made.map((m) => {
+          const inside = eventsIn(m!.id);
+          return (
+            <div class="made">
+              <b>{m!.title}</b> <span class="sub">{pretty(m!.kind)} · {m!.releaseYear}</span>
+              {inside.length ? <ul>{inside.map((x) => <li><a href={eventHref(x)}>{x.title}</a> <span class="sub">{designation(get.universe(x.universe))}</span></li>)}</ul>
+                : <p class="empty">No in-universe events tagged yet.</p>}
+            </div>
+          );
+        }) : <p class="empty">Nothing linked.</p>
+      ) : (
+        sources.length ? <ul class="plain">{sources.map((m) => <li>{m!.title} <span class="sub">{pretty(m!.kind)} · {m!.releaseYear ?? 'undated'}</span></li>)}</ul>
+          : <p class="empty">No source on file.</p>
+      )}
+    </section>
+
+    <section>
+      <h2>State of the world here</h2>
+      {dead.length ? (
+        <p>Dead at this point: {dead.map((v, i) => <>{i > 0 && ', '}<a href={variantHref(v)}>{v.name}</a></>)}</p>
+      ) : <p class="empty">No DEAD spans cover this moment.</p>}
+      <div class="nav">
+        <div>{before ? <><span class="k">← Before</span><a href={eventHref(before)}>{before.title}</a></> : <span class="empty">Start of the line</span>}</div>
+        <div class="r">{after ? <><span class="k">After →</span><a href={eventHref(after)}>{after.title}</a></> : <span class="empty">End of the line</span>}</div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .lede { max-width: 72ch; color: var(--body); margin: 12px 0 0; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 24px; }
+  .tile { background: var(--card); border: 1.5px solid var(--ink); border-radius: 8px; padding: 12px; }
+  .tile b { display: block; font: 600 22px var(--display); text-transform: uppercase; margin-top: 4px; }
+  .made { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .made ul, .plain { margin: 8px 0 0; padding-left: 18px; }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .nav > div { display: grid; gap: 4px; }
+  .r { text-align: right; }
+</style>
