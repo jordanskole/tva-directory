@@ -6,13 +6,19 @@
 //   HYGRAPH_ENDPOINT=https://us-west-2.cdn.hygraph.com/content/<project>/master \
 //   HYGRAPH_TOKEN=<read-only PAT, optional if public API is on> \
 //   npm run export
+//
+// Refuses to write if a collection that has rows in the current snapshot
+// comes back empty (usually unpublished entries or missing permissions).
+// If that is intended: npm run export -- --allow-empty
 
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { collections, rootField } from './queries.mjs';
 
 const endpoint = process.env.HYGRAPH_ENDPOINT;
 const token = process.env.HYGRAPH_TOKEN;
 const PAGE = 100;
+const snapshotFile = new URL('../data/snapshot.json', import.meta.url);
+const allowEmpty = process.argv.includes('--allow-empty');
 
 if (!endpoint) {
   console.error('Set HYGRAPH_ENDPOINT (see .env.example).');
@@ -65,6 +71,15 @@ async function fetchAll(key, fields) {
   return rows;
 }
 
+async function readPrevious() {
+  try {
+    return JSON.parse(await readFile(snapshotFile, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return {};
+    throw err;
+  }
+}
+
 const snapshot = {
   meta: {
     exportedAt: new Date().toISOString(),
@@ -77,5 +92,17 @@ for (const [key, fields] of Object.entries(collections)) {
   console.log(`${key.padEnd(16)} ${snapshot[key].length}`);
 }
 
-await writeFile(new URL('../data/snapshot.json', import.meta.url), JSON.stringify(snapshot, null, 2) + '\n');
+if (!allowEmpty) {
+  const previous = await readPrevious();
+  const emptied = Object.keys(collections).filter((key) => previous[key]?.length && !snapshot[key].length);
+  if (emptied.length) {
+    console.error('\nNot writing data/snapshot.json. These collections had rows and are now empty:');
+    for (const key of emptied) console.error(`  ${key} (was ${previous[key].length})`);
+    console.error('Check that the entries are published and readable in Hygraph.');
+    console.error('If this is intended, run: npm run export -- --allow-empty');
+    process.exit(1);
+  }
+}
+
+await writeFile(snapshotFile, JSON.stringify(snapshot, null, 2) + '\n');
 console.log('wrote data/snapshot.json');
