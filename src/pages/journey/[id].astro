@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db, get, beatsOf, pretty, type Span } from '../../lib/data';
+import { variantHref, eventHref } from '../../lib/links';
+
+export function getStaticPaths() {
+  return db.spans.filter((s) => s.kind === 'JOURNEY').map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+
+// Vogler's 12 stages, in story order. Hygraph enums sort alphabetically,
+// so the order lives here.
+const STAGES = [
+  'ORDINARY_WORLD', 'CALL_TO_ADVENTURE', 'REFUSAL_OF_THE_CALL', 'MEETING_THE_MENTOR',
+  'CROSSING_THE_THRESHOLD', 'TESTS_ALLIES_ENEMIES', 'APPROACH', 'ORDEAL',
+  'REWARD', 'THE_ROAD_BACK', 'RESURRECTION', 'RETURN_WITH_THE_ELIXIR',
+];
+const ACTS = [{ name: 'Act I · Departure', span: 5 }, { name: 'Act II · Initiation', span: 5 }, { name: 'Act III · Return', span: 2 }];
+
+const { s } = Astro.props as { s: Span };
+const hero = get.variant(s.variant);
+const beats = beatsOf(s.id).map((b) => {
+  const p = get.participation(b.participation);
+  return { b, p, e: get.event(p?.event), v: get.variant(p?.variant) };
+});
+const byStage = (stage: string) => beats.filter((x) => x.b.journeyStage === stage);
+const filled = STAGES.filter((st) => byStage(st).length).length;
+---
+<Base title={s.label ?? 'Journey'} description={`Writer's Journey for ${hero?.name}.`}>
+  <div class="head">
+    <div>
+      <div class="k">Journey span · {hero ? <a href={variantHref(hero)}>{hero.name}</a> : 'Unknown'}</div>
+      <h1>The Writer's Journey</h1>
+      <p class="sub" style="margin:8px 0 0">{s.label}</p>
+    </div>
+    <div class="k">{filled} of 12 stages tagged · {beats.length} beats</div>
+  </div>
+
+  <div class="scroll-x">
+    <div class="board">
+      <div class="acts">{ACTS.map((a) => <div class="act" style={`grid-column: span ${a.span}`}>{a.name}</div>)}</div>
+      <div class="track">
+        {STAGES.map((st, i) => {
+          const here = byStage(st);
+          const heroBeat = here.find((x) => x.b.archetype === 'HERO');
+          const others = here.filter((x) => x !== heroBeat);
+          return (
+            <div class="col">
+              <div class="k">{String(i + 1).padStart(2, '0')}</div>
+              <div class="sn">{pretty(st)}</div>
+              {heroBeat ? (
+                <div class="beat">
+                  {heroBeat.e ? <a href={eventHref(heroBeat.e)}><b>{heroBeat.e.title}</b></a> : <b>{heroBeat.b.label}</b>}
+                  {heroBeat.e?.ordinal != null && <span class="chip hot">ord {heroBeat.e.ordinal}</span>}
+                </div>
+              ) : (
+                <div class={`beat open ${i === 11 ? 'elixir' : ''}`}>Not tagged</div>
+              )}
+              {others.map((x) => (
+                <div class="arch"><i>{pretty(x.b.archetype)}</i>{x.v ? <a href={variantHref(x.v)}>{x.v.name}</a> : x.b.label}</div>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+  <p class="sub">The yellow tag is the event's ordinal on its own universe's clock. Story order and timeline order don't have to agree.</p>
+</Base>
+
+<style>
+  .board { min-width: 1100px; margin-top: 24px; }
+  .acts, .track { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+  .act { font: 500 11px var(--mono); text-transform: uppercase; padding: 6px 8px; background: var(--ink); color: var(--paper); border-radius: 4px; }
+  .track { margin-top: 8px; }
+  .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sn { font: 600 17px/1.05 var(--display); text-transform: uppercase; min-height: 36px; }
+  .beat { background: var(--card); border: 1.5px solid var(--ink); border-radius: 8px; padding: 8px; font-size: 12.5px; line-height: 1.3; min-height: 104px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .beat.open { border-style: dashed; border-color: var(--rust); background: transparent; color: var(--rust); align-items: center; justify-content: center; }
+  .beat.elixir { background: color-mix(in srgb, var(--mustard) 20%, transparent); }
+  .arch { font-size: 11.5px; line-height: 1.25; padding: 5px 7px; border-radius: 6px; background: var(--tint); }
+  .arch i { display: block; font: normal 10px var(--mono); text-transform: uppercase; color: var(--rust); }
+</style>

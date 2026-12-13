@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  db, get, variantsOf, participationsOf, relationshipsOf, productionsOf, eventsIn,
+  designation, when, isReal, type Person,
+} from '../../lib/data';
+import { variantHref, eventHref } from '../../lib/links';
+
+export function getStaticPaths() {
+  return db.people.map((p) => ({
+    params: { slug: get.character(p.character)?.slug ?? p.id },
+    props: { p },
+  }));
+}
+
+const { p } = Astro.props as { p: Person };
+const character = get.character(p.character);
+const variants = character ? variantsOf(character.id) : [];
+const realVariant = variants.find((v) => isReal(get.universe(v.universe)));
+const fiction = variants.filter((v) => v !== realVariant);
+
+const credits = realVariant
+  ? participationsOf(realVariant.id)
+      .map((x) => ({ x, e: get.event(x.event) }))
+      .filter(({ e }) => e?.type === 'PRODUCTION')
+      .sort((a, b) => (a.e?.ordinal ?? 0) - (b.e?.ordinal ?? 0))
+  : [];
+
+// Loops: credit -> media -> in-universe event that one of their own variants is in.
+const fictionIds = new Set(fiction.map((v) => v.id));
+const loops = credits.flatMap(({ x, e }) =>
+  productionsOf(e!.id).flatMap((m) =>
+    eventsIn(m.id).flatMap((inner) =>
+      db.participations
+        .filter((q) => q.event === inner.id && q.variant && fictionIds.has(q.variant))
+        .map((q) => ({ role: x.canonRole, prod: e!, media: m, inner, role2: q.canonRole, v: get.variant(q.variant)! })),
+    ),
+  ),
+);
+
+const portrays = realVariant
+  ? relationshipsOf(realVariant.id).filter((r) => r.type === 'PORTRAYS')
+      .flatMap((r) => (r.characters ?? []).filter((id) => id !== realVariant.id).map((id) => get.variant(id)).filter(Boolean))
+  : [];
+---
+<Base title={p.name} description={`Person file for ${p.name}.`}>
+  <div class="head">
+    <div>
+      <div class="k">Person file · wraps Character "{character?.name}" · {variants.length} variant{variants.length === 1 ? '' : 's'}</div>
+      <h1>{p.name}</h1>
+      <span class="stamp">REAL · EARTH-1218</span>
+    </div>
+    <div class="facts">
+      <div><span class="k">Born</span><b>{p.born ?? '—'}</b></div>
+      <div><span class="k">Died</span><b>{p.died ?? '—'}</b></div>
+      <div><span class="k">Wikidata</span><b>{p.wikidataId ?? '—'}</b></div>
+      <div><span class="k">IMDb</span><b>{p.imdbId ?? '—'}</b></div>
+    </div>
+  </div>
+
+  <div class="grid side">
+    <section style="margin-top:0">
+      <h2>Credits · Earth-1218</h2>
+      {credits.length ? credits.map(({ x, e }) => {
+        const m = productionsOf(e!.id)[0];
+        return (
+          <div class="credit">
+            <span class="yr">{when(e)}</span>
+            <div><a href={eventHref(e!)}><b>{m?.title ?? e!.title}</b></a><div class="sub">{x.label}</div></div>
+            <span class={`chip ${x.canonRole === 'CAMEO' ? 'hot' : ''}`}>{x.canonRole}</span>
+          </div>
+        );
+      }) : <p class="empty">No credits on file.</p>}
+      <p class="sub">A credit is a Participation of the 1218 variant in a production event: the same shape as a fight.</p>
+    </section>
+
+    <section style="margin-top:0">
+      <h2>Variants</h2>
+      <div class="vars">
+        {variants.map((v) => {
+          const u = get.universe(v.universe);
+          const n = participationsOf(v.id).length;
+          return (
+            <a class={`card var ${isReal(u) ? 'real' : ''}`} href={variantHref(v)}>
+              <span class="k">{designation(u)}</span>
+              <h3>{v.name}</h3>
+              <span class="sub">{n} appearance{n === 1 ? '' : 's'}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+
+  {loops.length > 0 && (
+    <section>
+      <h2>The loop</h2>
+      {loops.map((l) => (
+        <div class="chain">
+          <div class="node"><i>Variant · 1218</i>{p.name}</div>
+          <div class="arr">{l.role} →</div>
+          <div class="node"><i>Event · 1218</i><a href={eventHref(l.prod)}>{l.prod.title}</a></div>
+          <div class="arr">made →</div>
+          <div class="node"><i>Media</i>{l.media.title}</div>
+          <div class="arr">depicts →</div>
+          <div class="node"><i>Event · {designation(get.universe(l.inner.universe))}</i><a href={eventHref(l.inner)}>{l.inner.title}</a></div>
+          <div class="arr">{l.role2 ?? 'in'} →</div>
+          <div class="node hot"><i>Variant · {designation(get.universe(l.v.universe))}</i><a href={variantHref(l.v)}>{l.v.name}</a></div>
+        </div>
+      ))}
+      <p class="sub">↺ The same Character at both ends, found by an ordinary traversal.</p>
+    </section>
+  )}
+
+  {portrays.length > 0 && (
+    <section>
+      <h2>Portrays</h2>
+      <ul class="plain">
+        {portrays.map((v) => <li><a href={variantHref(v!)}>{v!.name}</a> <span class="sub">{designation(get.universe(v!.universe))}</span></li>)}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .stamp { display: inline-block; margin-top: 10px; font: 12px var(--mono); border: 1.5px solid var(--rust); color: var(--rust); padding: 3px 8px; border-radius: 4px; transform: rotate(-1.5deg); }
+  .credit { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .yr { font: 13px var(--mono); color: var(--muted); }
+  .vars { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .var { display: grid; gap: 6px; text-decoration: none; }
+  .var.real { border-color: var(--olive); background: var(--real); }
+  .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 0; margin-bottom: 12px; }
+  .node { flex: 1 1 150px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.3; }
+  .node i { display: block; font: normal 10.5px var(--mono); text-transform: uppercase; color: var(--rust); margin-bottom: 3px; }
+  .node.hot { background: var(--rust); color: var(--on-dark); border-color: var(--rust); }
+  .node.hot i { color: #f3d9a8; }
+  .arr { display: flex; align-items: center; padding: 0 8px; font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
+  .plain { padding-left: 18px; }
+</style>

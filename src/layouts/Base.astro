@@ -1,0 +1,53 @@
+---
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '../styles/global.css';
+import { db } from '../lib/data';
+
+interface Props { title: string; description?: string }
+const { title, description = 'A directory of the multiverse.' } = Astro.props;
+const exported = db.meta.exportedAt.slice(0, 10);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · tva.directory</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap bar-in">
+        <a class="mark" href="/">TVA<span>.directory</span></a>
+        <nav>
+          <a href="/universes">Universes</a>
+          <a href="/people">People</a>
+          <a href="/watchlist">Watchlist</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap foot">
+      <span class="k">Snapshot {exported} · fan project, not affiliated with Marvel or Disney</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .bar { background: var(--ink); color: var(--paper); }
+  .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
+  .mark { font: 700 24px var(--display); text-transform: uppercase; text-decoration: none; letter-spacing: 0.02em; }
+  .mark span { color: var(--mustard); }
+  nav { display: flex; gap: 20px; font: 500 13px var(--mono); text-transform: uppercase; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--mustard); }
+  .foot { padding-top: 48px; padding-bottom: 32px; }
+</style>

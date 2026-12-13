@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { db, get, variantsOf } from '../lib/data';
+import { personHref } from '../lib/links';
+
+const people = [...db.people].sort((a, b) => a.name.localeCompare(b.name));
+---
+<Base title="People" description="Real people in the directory: creators, actors, and the ones who cross over.">
+  <div class="head">
+    <div>
+      <div class="k">Earth-1218 · {people.length} on file</div>
+      <h1>People</h1>
+    </div>
+  </div>
+  <p class="sub" style="max-width:70ch;margin-top:16px">Every Person is a Character whose prime variant lives in our world. Most have one variant. Some, like Stan Lee, show up in the fiction too.</p>
+  <div class="cards">
+    {people.map((p) => {
+      const c = get.character(p.character);
+      const n = c ? variantsOf(c.id).length : 0;
+      return (
+        <a class="card" href={personHref(p)}>
+          <span class="k">{n} variant{n === 1 ? '' : 's'}{n > 1 ? ' · crosses over' : ''}</span>
+          <h3>{p.name}</h3>
+          <span class="sub">{c?.description}</span>
+        </a>
+      );
+    })}
+  </div>
+</Base>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+  .card { display: grid; gap: 6px; text-decoration: none; align-content: start; }
+</style>

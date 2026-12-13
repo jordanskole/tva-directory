@@ -1,0 +1,29 @@
+// One flat query per collection. Relations come back as ids only;
+// src/lib/data.ts joins them in memory. Keep these in sync with
+// the snapshot shape documented in docs/data.md.
+
+export const collections = {
+  universes: `id name designation kind aliases description branchedFrom { id } anchor { id }`,
+  characters: `id name slug description person { id }`,
+  people: `id name born died wikidataId imdbId character { id }`,
+  variants: `id name slug heroName firstName lastName species pronouns type
+    character { id } universe { id } branchedFrom { id } branchEvent { id }`,
+  events: `id title type ordinal storyDate datePrecision description
+    universe { id } sources(first: 50) { id } canonEvent { id }`,
+  participations: `id label canonRole side form personalOrdinal effectiveOrdinal
+    event { id } variant { id }`,
+  spans: `id kind label note role level form alignment
+    variant { id } host { id } organization { id } power { id } macguffin { id }
+    fromEvent { id } toEvent { id } fromParticipation { id } toParticipation { id }`,
+  beats: `id label journeyStage archetype journey { id } participation { id }`,
+  relationships: `id type label note characters(first: 50) { id } startEvent { id } endEvent { id }`,
+  medias: `id title kind releaseYear releaseDate parent { id } madeIn { id }`,
+  watchlists: `id name source description items(first: 100) { ... on Media { id } }`,
+  organizations: `id name kind`,
+};
+
+// Hygraph's generated plural names, where they differ from the key.
+export const rootField = {
+  people: 'people',
+  medias: 'medias',
+};
