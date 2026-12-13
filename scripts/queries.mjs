@@ -9,7 +9,7 @@ export const collections = {
   variants: `id name slug heroName firstName lastName species pronouns type
     character { id } universe { id } branchedFrom { id } branchEvent { id }`,
   events: `id title type ordinal storyDate datePrecision description
-    universe { id } sources(first: 50) { id } canonEvent { id }`,
+    universe { id } realm { id } sources(first: 50) { id } canonEvent { id }`,
   participations: `id label canonRole side form personalOrdinal effectiveOrdinal
     event { id } variant { id }`,
   spans: `id kind label note role level form alignment
@@ -20,6 +20,13 @@ export const collections = {
   medias: `id title kind releaseYear releaseDate parent { id } madeIn { id }`,
   watchlists: `id name source description items(first: 100) { ... on Media { id } }`,
   organizations: `id name kind`,
+  parentages: `id label kind parent { id } child { id } startEvent { id }`,
+  realms: `id name description realmType`,
+  canonEvents: `id name slug description`,
+  powers: `id name description`,
+  macguffins: `id name slug description`,
+  macguffinVariants: `id name slug description macguffin { id } universe { id }
+    createdAtEvent { id } destroyedAtEvent { id } branchedFrom { id } branchEvent { id }`,
 };
 
 // Hygraph's generated plural names, where they differ from the key.

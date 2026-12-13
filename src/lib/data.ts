@@ -9,7 +9,7 @@ export interface Universe { id: Id; name: string; designation: string; kind?: st
 export interface Character { id: Id; name: string; slug: string; description?: string; person?: Id }
 export interface Person { id: Id; name: string; born?: string; died?: string; wikidataId?: string; imdbId?: string; character: Id }
 export interface Variant { id: Id; name: string; slug: string; heroName?: string; species?: string; pronouns?: string[]; type?: string[]; character?: Id; universe?: Id; branchedFrom?: Id; branchEvent?: Id }
-export interface Event { id: Id; title: string; type: string; ordinal?: number; storyDate?: string; datePrecision: string; description?: string; universe?: Id; sources?: Id[]; canonEvent?: Id }
+export interface Event { id: Id; title: string; type: string; ordinal?: number; storyDate?: string; datePrecision: string; description?: string; universe?: Id; sources?: Id[]; canonEvent?: Id; realm?: Id }
 export interface Participation { id: Id; label?: string; canonRole?: string; side?: string; form?: string; personalOrdinal?: number; effectiveOrdinal?: number; event?: Id; variant?: Id }
 export interface Span { id: Id; kind: string; label?: string; note?: string; role?: string; level?: number; form?: string; alignment?: string; variant?: Id; host?: Id; organization?: Id; power?: Id; macguffin?: Id; fromEvent?: Id; toEvent?: Id; fromParticipation?: Id; toParticipation?: Id }
 export interface Beat { id: Id; label?: string; journeyStage?: string; archetype?: string; journey?: Id; participation?: Id }
@@ -17,12 +17,21 @@ export interface Relationship { id: Id; type?: string; label?: string; note?: st
 export interface Media { id: Id; title: string; kind?: string; releaseYear?: number; releaseDate?: string; parent?: Id; madeIn?: Id }
 export interface Watchlist { id: Id; name: string; source?: string; description?: string; items?: Id[] }
 export interface Organization { id: Id; name: string; kind?: string }
+export interface Parentage { id: Id; label?: string; kind?: string; parent?: Id; child?: Id; startEvent?: Id }
+export interface Realm { id: Id; name?: string; description?: string; realmType?: string }
+export interface CanonEvent { id: Id; name: string; slug: string; description?: string }
+export interface Power { id: Id; name: string; description?: string }
+export interface Macguffin { id: Id; name: string; slug: string; description?: string }
+export interface MacguffinVariant { id: Id; name?: string; slug?: string; description?: string; macguffin?: Id; universe?: Id; createdAtEvent?: Id; destroyedAtEvent?: Id; branchedFrom?: Id; branchEvent?: Id }
 
 interface Snapshot {
   meta: { exportedAt: string; source: string; note?: string };
   universes: Universe[]; characters: Character[]; people: Person[]; variants: Variant[];
   events: Event[]; participations: Participation[]; spans: Span[]; beats: Beat[];
   relationships: Relationship[]; medias: Media[]; watchlists: Watchlist[]; organizations: Organization[];
+  // Optional so an older snapshot without them still builds.
+  parentages?: Parentage[]; realms?: Realm[]; canonEvents?: CanonEvent[];
+  powers?: Power[]; macguffins?: Macguffin[]; macguffinVariants?: MacguffinVariant[];
 }
 
 export const db = raw as unknown as Snapshot;
@@ -41,6 +50,11 @@ const by = {
   span: index(db.spans),
   media: index(db.medias),
   organization: index(db.organizations),
+  realm: index(db.realms),
+  canonEvent: index(db.canonEvents),
+  power: index(db.powers),
+  macguffin: index(db.macguffins),
+  macguffinVariant: index(db.macguffinVariants),
 };
 
 export const get = {
@@ -53,7 +67,15 @@ export const get = {
   span: (id?: Id) => (id ? by.span.get(id) : undefined),
   media: (id?: Id) => (id ? by.media.get(id) : undefined),
   organization: (id?: Id) => (id ? by.organization.get(id) : undefined),
+  realm: (id?: Id) => (id ? by.realm.get(id) : undefined),
+  canonEvent: (id?: Id) => (id ? by.canonEvent.get(id) : undefined),
+  power: (id?: Id) => (id ? by.power.get(id) : undefined),
+  macguffin: (id?: Id) => (id ? by.macguffin.get(id) : undefined),
+  macguffinVariant: (id?: Id) => (id ? by.macguffinVariant.get(id) : undefined),
 };
+
+export const parentsOf = (variantId: Id) => (db.parentages ?? []).filter((p) => p.child === variantId);
+export const childrenOfVariant = (variantId: Id) => (db.parentages ?? []).filter((p) => p.parent === variantId);
 
 // ---- traversals ---------------------------------------------------
 
