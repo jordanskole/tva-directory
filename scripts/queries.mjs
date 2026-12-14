@@ -24,7 +24,7 @@ export const collections = {
   realms: `id name description realmType`,
   canonEvents: `id name slug description`,
   powers: `id name description`,
-  macguffins: `id name slug description`,
+  macguffins: `id name slug kind description madeOf { id }`,
   macguffinVariants: `id name slug description macguffin { id } universe { id }
     createdAtEvent { id } destroyedAtEvent { id } branchedFrom { id } branchEvent { id }`,
 };
