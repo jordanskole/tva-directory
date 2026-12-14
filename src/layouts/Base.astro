@@ -30,6 +30,7 @@ const exported = db.meta.exportedAt.slice(0, 10);
           <a href="/universes">Universes</a>
           <a href="/characters">Characters</a>
           <a href="/watchlist">Watchlist</a>
+          <a href="/writing">Writing</a>
         </nav>
       </div>
     </header>
@@ -47,7 +48,7 @@ const exported = db.meta.exportedAt.slice(0, 10);
   .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
   .mark { font: 700 24px var(--display); text-transform: uppercase; text-decoration: none; letter-spacing: 0.02em; }
   .mark span { color: var(--mustard); }
-  nav { display: flex; gap: 20px; font: 500 13px var(--mono); text-transform: uppercase; }
+  nav { display: flex; flex-wrap: wrap; row-gap: 6px; gap: 20px; font: 500 13px var(--mono); text-transform: uppercase; }
   nav a { text-decoration: none; }
   nav a:hover { color: var(--mustard); }
   .foot { padding-top: 48px; padding-bottom: 32px; }
