@@ -1,0 +1,25 @@
+---
+// Secondary sources behind an entry: the reverse of Citation.supports.
+import { citationsFor, LICENSE_LABEL } from '../lib/data';
+interface Props { id: string; heading?: string }
+const { id, heading = 'Checked against' } = Astro.props;
+const cites = citationsFor(id);
+---
+{cites.length > 0 && (
+  <section class="sources">
+    <h2>{heading}</h2>
+    <ul class="plain">
+      {cites.map((c) => (
+        <li>
+          <a href={c.url} rel="noopener">{c.title}</a>
+          <span class="sub"> · {[c.publisher, c.license && LICENSE_LABEL[c.license], c.accessedAt && `read ${c.accessedAt}`].filter(Boolean).join(' · ')}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="fine">Facts only, in our own words. <a href="/sources">All sources</a></p>
+  </section>
+)}
+
+<style>
+  .fine { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+</style>

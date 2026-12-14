@@ -36,6 +36,7 @@ const staticCards: Record<string, Card> = {
   characters: { kicker: 'Characters', title: 'Everyone on file, in every universe', sub: `${db.characters.length} characters · ${db.variants.length} variants` },
   people: { kicker: 'Earth-1218 · Our world', title: 'The real people behind the fiction', sub: `${db.people.length} people · creators, actors and the ones who cross over` },
   watchlist: { kicker: db.watchlists[0]?.source ?? 'Watchlist', title: db.watchlists[0]?.name ?? 'Watchlist', sub: `${db.watchlists[0]?.items?.length ?? 0} titles, in order` },
+  sources: { kicker: 'Sources', title: 'Where the facts were checked', sub: `${db.citations?.length ?? 0} sources · facts only, in our own words` },
   writing: { kicker: 'Writing', title: 'Notes from the records division', sub: 'Schema decisions, edge cases, and the pictures they make' },
   'writing/two-clocks': { kicker: 'Writing', title: 'Time travel is two clocks disagreeing', sub: 'How the timeline lays out every event in the multiverse, and why the time trips draw themselves.' },
 };

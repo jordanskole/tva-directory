@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WorldlineChart from '../../components/WorldlineChart.astro';
+import Sources from '../../components/Sources.astro';
 import {
   db, get, variantsOf, participationsOf, spansOf, relationshipsOf,
   pretty, designation, when, isReal, parentsOf, type Variant,
@@ -161,6 +162,8 @@ const tone: Record<string, string> = { VILLAIN: 'var(--rust)', ANTIHERO: 'var(--
         ) : <p class="empty">No spans on file.</p>}
         {journeys.map((j) => <p><a href={journeyHref(j)}>Writer's Journey: {j.label} →</a></p>)}
       </section>
+
+      <Sources id={v.id} />
     </div>
   </div>
 </Base>

@@ -44,12 +44,15 @@ async function gql(query) {
 }
 
 // {id} -> id, [{id}] -> [id], drop nulls so the file stays small.
+// Union members that ask for __typename keep it: {type, id}.
 function flatten(entry) {
   const out = {};
   for (const [k, v] of Object.entries(entry)) {
     if (v === null || v === undefined) continue;
     if (Array.isArray(v)) {
-      out[k] = v.map((x) => (x && typeof x === 'object' && 'id' in x ? x.id : x)).filter((x) => x != null);
+      out[k] = v
+        .map((x) => (x && typeof x === 'object' && 'id' in x ? (x.__typename ? { type: x.__typename, id: x.id } : x.id) : x))
+        .filter((x) => x != null);
     } else if (typeof v === 'object' && 'id' in v) {
       out[k] = v.id;
     } else {

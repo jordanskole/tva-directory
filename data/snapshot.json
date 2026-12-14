@@ -8259,6 +8259,128 @@
       "madeOf": []
     }
   ],
+  "citations": [
+    {
+      "id": "cmxnpzj222rp807n37esu9sw6",
+      "title": "Features of the Marvel Cinematic Universe",
+      "url": "https://en.wikipedia.org/wiki/Features_of_the_Marvel_Cinematic_Universe",
+      "publisher": "Wikipedia",
+      "license": "CC_BY_SA_4",
+      "accessedAt": "2026-12-14",
+      "supports": [
+        {
+          "type": "Realm",
+          "id": "cmxnp9a451n0707n3plaxo5l7"
+        },
+        {
+          "type": "Realm",
+          "id": "cmxnp9a461n0a07n3nzvk7fhu"
+        },
+        {
+          "type": "Realm",
+          "id": "cmxnp9a471n0d07n3gxsr44bu"
+        },
+        {
+          "type": "Realm",
+          "id": "cmxnp9fe51nhn07n3qcq41ecg"
+        },
+        {
+          "type": "Realm",
+          "id": "cmxnp9fe61nhq07n3hpw4dmof"
+        },
+        {
+          "type": "Realm",
+          "id": "cmxnp9fe71nht07n3eb9f4sb5"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp2hl91ebh07n8mdyov6tl"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp2hlb1ebl07n89ktcvzma"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp2hlc1ebp07n8fguymn6k"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9ptr1rx107n8dkjbprdq"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9pts1rx407n8z6nwxizq"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9ptt1rx707n8wh7clppd"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9qd51nuz07n3wpmx2f6a"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9qd71nv307n31g40qkyi"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9qd81nv607n33tic0mc6"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9qx91nw107n320wremrz"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9qxa1nw407n3tx9g43at"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9qxb1nw707n3nymudkt0"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnp9rgi1s0i07n8ua7crqkc"
+        }
+      ]
+    },
+    {
+      "id": "cmxnpzj2e2rpu07n3ei8m6xiy",
+      "title": "List of Marvel Cinematic Universe teams and organizations",
+      "url": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_teams_and_organizations",
+      "publisher": "Wikipedia",
+      "license": "CC_BY_SA_4",
+      "accessedAt": "2026-12-14",
+      "supports": [
+        {
+          "type": "Organization",
+          "id": "cmxnp9vjn1o9007n3lvxor0b7"
+        },
+        {
+          "type": "Organization",
+          "id": "cmxnp9vjp1o9307n3m08ck6y3"
+        },
+        {
+          "type": "Organization",
+          "id": "cmxnp9vjp1o9607n3ekll5j79"
+        },
+        {
+          "type": "Organization",
+          "id": "cmxnp9w3z1scj07n8vqjds5qf"
+        },
+        {
+          "type": "Organization",
+          "id": "cmxnp9w401scm07n8yc1jq2o0"
+        },
+        {
+          "type": "Organization",
+          "id": "cmxnp9w411scp07n886554eov"
+        }
+      ]
+    }
+  ],
   "macguffinVariants": [
     {
       "id": "cmxl4z0x0ao5707lkxbp3ib0c",

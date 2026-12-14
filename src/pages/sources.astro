@@ -1,0 +1,65 @@
+---
+// Every secondary source on file, with its license and everything it backs.
+import Base from '../layouts/Base.astro';
+import { db, LICENSE_LABEL, LICENSE_URL } from '../lib/data';
+import { rowsOf, labelOf, hrefOf, modelHref, modelMeta } from '../lib/schema';
+
+const cites = db.citations ?? [];
+const backed = new Set(cites.flatMap((c) => (c.supports ?? []).map((s) => s.id))).size;
+
+function grouped(c: (typeof cites)[number]) {
+  const out = new Map<string, { label: string; href?: string }[]>();
+  for (const s of c.supports ?? []) {
+    const row = rowsOf(s.type).find((r) => r.id === s.id);
+    if (!row) continue;
+    if (!out.has(s.type)) out.set(s.type, []);
+    out.get(s.type)!.push({ label: labelOf(s.type, row), href: hrefOf(s.type, row) });
+  }
+  for (const list of out.values()) list.sort((a, b) => a.label.localeCompare(b.label));
+  return [...out.entries()];
+}
+---
+<Base title="Sources" description={`${cites.length} secondary sources behind ${backed} entries. Facts only, in our own words.`}>
+  <div class="head">
+    <div class="k">Records division · Provenance</div>
+    <h1>Sources</h1>
+    <p class="lede">
+      Where we checked the facts. The films and episodes themselves are the primary sources and live on each event;
+      these are the references we read to confirm them. We take facts only and write every description ourselves,
+      so nothing here is copied text. Each source keeps its license and the date we read it.
+    </p>
+    <p class="stats"><b>{cites.length}</b> sources · <b>{backed}</b> entries backed</p>
+  </div>
+
+  {cites.length ? cites.map((c) => (
+    <section class="cite">
+      <h2><a href={c.url} rel="noopener">{c.title}</a></h2>
+      <p class="meta">
+        {c.publisher}
+        {c.license && <> · {LICENSE_URL[c.license] ? <a href={LICENSE_URL[c.license]} rel="license noopener">{LICENSE_LABEL[c.license]}</a> : LICENSE_LABEL[c.license] ?? c.license}</>}
+        {c.accessedAt && <> · read {c.accessedAt}</>}
+        {c.revision && <> · revision {c.revision}</>}
+      </p>
+      <div class="groups">
+        {grouped(c).map(([type, rows]) => (
+          <div>
+            <h3><a href={modelHref(type)}>{modelMeta(type)?.displayName ?? type}</a> <span class="sub">{rows.length}</span></h3>
+            <ul class="plain">{rows.map((r) => <li>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )) : <p class="empty">No sources on file yet.</p>}
+</Base>
+
+<style>
+  .lede { max-width: 70ch; color: var(--body); margin: 12px 0 0; font-size: 17px; }
+  .stats { color: var(--muted); margin: 12px 0 0; }
+  .cite { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 28px; }
+  .cite h2 { margin: 0; font-size: 24px; }
+  .meta { color: var(--muted); margin: 6px 0 16px; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px 32px; }
+  .groups h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+  .groups ul { margin: 0; padding: 0; list-style: none; }
+  .groups li { padding: 2px 0; }
+</style>
