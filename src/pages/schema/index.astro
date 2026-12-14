@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import { groups, enums, modelMeta, enumMeta, rowsOf, fieldsOf, modelHref, enumHref } from '../../lib/schema';
+
+const total = groups.reduce((n, g) => n + g.models.length, 0);
+---
+<Base title="Schema" description={`The data model behind tva.directory: ${total} models and ${enums.length} enums, with what each one is for and how much is on file.`}>
+  <div class="head">
+    <div>
+      <div class="k">Hygraph · {total} models · {enums.length} enums</div>
+      <h1>The schema</h1>
+    </div>
+  </div>
+  <p class="lede">Everything on this site is a row in one of these models. Each one exists because some piece of data broke the version before it; the <a href="/writing/two-clocks">essay</a> and the <a href="https://github.com/jordanskole/tva-directory/blob/main/docs/design-notes.md">crack log</a> tell those stories.</p>
+
+  <div class="groups">
+    {groups.map((g) => (
+      <section>
+        <h2>{g.name}</h2>
+        {g.models.map((m) => {
+          const meta = modelMeta(m);
+          const n = rowsOf(m).length;
+          return (
+            <a class="model" href={modelHref(m)}>
+              <span class="row"><b>{meta.displayName}</b><span class="n">{n}</span></span>
+              <span class="sub">{meta.description}</span>
+              <span class="k">{fieldsOf(m).length} fields</span>
+            </a>
+          );
+        })}
+      </section>
+    ))}
+  </div>
+
+  <section>
+    <h2>Enums</h2>
+    <div class="enums">
+      {enums.map((e) => {
+        const m = enumMeta(e);
+        return (
+          <a class="enum" href={enumHref(e)}>
+            <b>{m.displayName}</b>
+            <span class="k">{Object.keys(m.values).length} values · {m.usedBy.length ? m.usedBy.join(', ') : 'unused'}</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lede { max-width: 68ch; color: var(--body); margin: 16px 0 0; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 8px 32px; }
+  .model { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .model .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .model b { font: 600 20px var(--display); text-transform: uppercase; }
+  .n { font: 500 15px var(--mono); color: var(--rust); }
+  .enums { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 32px; }
+  .enum { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .enum b { font-weight: 600; }
+  .enum .k { text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+</style>

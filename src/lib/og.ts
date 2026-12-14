@@ -8,6 +8,7 @@ import {
   db, get, variantsOf, participationsOf, participantsIn, beatsOf, productionsOf,
   pretty, designation, when, isReal,
 } from './data';
+import { groups, models, enums, modelMeta, enumMeta, rowsOf, fieldsOf, usage, kebab } from './schema';
 
 export interface Card {
   kicker: string;
@@ -93,6 +94,17 @@ export function allCards(): { path: string; card: Card }[] {
     });
   }
 
+  out.push({ path: 'schema', card: { kicker: 'Schema', title: 'The data model behind the directory', sub: `${models.length} models · ${enums.length} enums`, dots: models.map(() => C.rust) } });
+  for (const m of models) {
+    const meta = modelMeta(m);
+    out.push({ path: `schema/${kebab(m)}`, card: { kicker: `Schema · ${groups.find((g) => g.models.includes(m))?.name ?? ''} · Model`, title: meta.displayName, sub: meta.description, dotsLabel: `${rowsOf(m).length} on file · ${fieldsOf(m).length} fields`, dots: [] } });
+  }
+  for (const e of enums) {
+    const meta = enumMeta(e);
+    const used = usage(e);
+    out.push({ path: `schema/enum/${kebab(e)}`, card: { kicker: 'Schema · Enum', title: meta.displayName, sub: Object.values(meta.values).slice(0, 8).join(' · '), dots: Object.keys(meta.values).slice(0, 16).map((v) => ((used.get(v)?.length ?? 0) > 0 ? C.rust : C.rule)), dotsLabel: 'Filled: in use' } });
+  }
+
   for (const s of db.spans.filter((x) => x.kind === 'JOURNEY')) {
     const stages = new Set(beatsOf(s.id).map((b) => b.journeyStage));
     out.push({
@@ -149,7 +161,7 @@ export async function renderCard(card: Card): Promise<Buffer> {
               h('div', { position: 'absolute', left: 10, right: 10, top: 14, height: 3, background: C.ink }),
               ...card.dots.map((c) => h('div', { width: 30, height: 30, borderRadius: 15, background: c, border: `3px solid ${C.ink}`, marginRight: 14 }))),
             card.dotsLabel && h('div', { fontFamily: 'Plex Mono', fontSize: 20, color: C.muted, marginLeft: 10 }, card.dotsLabel))
-        : h('div', { fontFamily: 'Plex Mono', fontSize: 20, color: C.muted }, 'A directory of the multiverse'),
+        : h('div', { fontFamily: 'Plex Mono', fontSize: 20, color: C.muted }, card.dotsLabel ?? 'A directory of the multiverse'),
       h('div', { fontFamily: 'Plex Mono', fontSize: 22, color: C.ink }, 'tva.directory')),
   );
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], { width: 1200, height: 630, fonts: loadFonts() });

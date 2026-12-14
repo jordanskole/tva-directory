@@ -9,6 +9,7 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '../styles/global.css';
 import { db } from '../lib/data';
 import { ogPathFor } from '../lib/og';
+import SiteFooter from '../components/SiteFooter.astro';
 
 interface Props {
   title: string;
@@ -25,7 +26,6 @@ const image = new URL(ogPathFor(Astro.url.pathname), site).href;
 const fullTitle = `${title} · tva.directory`;
 // Escape "<" so structured data can never close its script tag.
 const ld = jsonLd ? JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c') : undefined;
-const exported = db.meta.exportedAt.slice(0, 10);
 ---
 <!doctype html>
 <html lang="en">
@@ -69,9 +69,7 @@ const exported = db.meta.exportedAt.slice(0, 10);
     <main class="wrap">
       <slot />
     </main>
-    <footer class="wrap foot">
-      <span class="k">Snapshot {exported} · fan project, not affiliated with Marvel or Disney</span>
-    </footer>
+    <SiteFooter />
   </body>
 </html>
 
@@ -83,5 +81,4 @@ const exported = db.meta.exportedAt.slice(0, 10);
   nav { display: flex; flex-wrap: wrap; row-gap: 6px; gap: 20px; font: 500 13px var(--mono); text-transform: uppercase; }
   nav a { text-decoration: none; }
   nav a:hover { color: var(--mustard); }
-  .foot { padding-top: 48px; padding-bottom: 32px; }
 </style>

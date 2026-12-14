@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import { models, groups, modelMeta, fieldsOf, rowsOf, labelOf, hrefOf, kebab, modelHref, enumHref } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return models.map((m) => ({ params: { model: kebab(m) }, props: { m } }));
+}
+
+const { m } = Astro.props as { m: string };
+const meta = modelMeta(m);
+const fields = fieldsOf(m);
+const rows = rowsOf(m);
+const group = groups.find((g) => g.models.includes(m))?.name;
+const SHOW = 60;
+const list = rows.map((r) => ({ label: labelOf(m, r), href: hrefOf(m, r) })).sort((a, b) => a.label.localeCompare(b.label));
+// Other models that point at this one.
+const inbound = models.flatMap((o) => fieldsOf(o).filter((f) => f.target === m).map((f) => ({ model: o, field: f.name })));
+---
+<Base title={`${meta.displayName} · Schema`} description={`${meta.description} ${rows.length} on file.`}>
+  <div class="head">
+    <div>
+      <div class="k"><a href="/schema">Schema</a> · {group} · Model</div>
+      <h1>{meta.displayName}</h1>
+    </div>
+    <div class="facts">
+      <div><span class="k">On file</span><b>{rows.length}</b></div>
+      <div><span class="k">Fields</span><b>{fields.length}</b></div>
+      <div><span class="k">API</span><b>{m}</b></div>
+    </div>
+  </div>
+  <p class="lede">{meta.description}</p>
+
+  <div class="grid side">
+    <section style="margin-top:0">
+      <h2>Fields</h2>
+      <div class="scroll-x"><table>
+        <tr><th>Field</th><th>Points to</th></tr>
+        {fields.map((f) => (
+          <tr>
+            <td><code>{f.name}</code></td>
+            <td>
+              {f.target ? <a href={modelHref(f.target)}>{modelMeta(f.target)?.displayName ?? f.target}</a>
+                : f.enumName ? <a href={enumHref(f.enumName)}>enum {f.enumName}</a>
+                : f.relation ? <span class="sub">relation</span>
+                : <span class="sub">value</span>}
+            </td>
+          </tr>
+        ))}
+      </table></div>
+      {inbound.length > 0 && (
+        <>
+          <h2 style="margin-top:28px">Pointed at by</h2>
+          <ul class="plain">{inbound.map((x) => <li><a href={modelHref(x.model)}>{modelMeta(x.model).displayName}</a>.<code>{x.field}</code></li>)}</ul>
+        </>
+      )}
+    </section>
+
+    <section style="margin-top:0">
+      <h2>On file</h2>
+      {rows.length === 0 ? <p class="empty">Nothing in the snapshot yet.</p> : (
+        <ul class="entries">
+          {list.slice(0, SHOW).map((x) => <li>{x.href ? <a href={x.href}>{x.label}</a> : x.label}</li>)}
+        </ul>
+      )}
+      {rows.length > SHOW && <p class="sub">and {rows.length - SHOW} more.</p>}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .lede { max-width: 70ch; color: var(--body); margin: 16px 0 0; font-size: 17px; }
+  code { font: 13.5px var(--mono); }
+  .plain { padding-left: 18px; }
+  .entries { columns: 2 220px; column-gap: 24px; padding: 0; margin: 0; list-style: none; }
+  .entries li { break-inside: avoid; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+</style>

@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { enums, enumMeta, usage, labelOf, hrefOf, kebab, modelHref, modelMeta } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return enums.map((e) => ({ params: { enum: kebab(e) }, props: { e } }));
+}
+
+const { e } = Astro.props as { e: string };
+const meta = enumMeta(e) as ReturnType<typeof enumMeta> & { description?: string; note?: string };
+const used = usage(e);
+const values = Object.entries(meta.values).map(([api, label]) => ({ api, label, rows: used.get(api) ?? [] }));
+const total = values.reduce((n, v) => n + v.rows.length, 0);
+const max = Math.max(1, ...values.map((v) => v.rows.length));
+const SHOW = 12;
+---
+<Base title={`${meta.displayName} · Schema`} description={`${meta.displayName}: ${values.length} values${meta.usedBy.length ? `, used by ${meta.usedBy.join(' and ')}` : ''}.`}>
+  <div class="head">
+    <div>
+      <div class="k"><a href="/schema">Schema</a> · Enum</div>
+      <h1>{meta.displayName}</h1>
+    </div>
+    <div class="facts">
+      <div><span class="k">Values</span><b>{values.length}</b></div>
+      <div><span class="k">Uses on file</span><b>{total}</b></div>
+      <div><span class="k">API</span><b>{e}</b></div>
+    </div>
+  </div>
+  <p class="lede">
+    {meta.description && <>{meta.description} </>}
+    {meta.usedBy.length
+      ? <>Used by {meta.usedBy.map((ref, i) => { const [m, f] = ref.split('.'); return <>{i > 0 && ' and '}<a href={modelHref(m)}>{modelMeta(m).displayName}</a>.<code>{f}</code></>; })}.</>
+      : <>{meta.note ?? 'Not used by any field.'}</>}
+  </p>
+
+  <div class="values">
+    {values.map((v) => (
+      <section class="value">
+        <div class="vhead">
+          <b>{v.label}</b>
+          <code>{v.api}</code>
+          <span class="count">{v.rows.length}</span>
+        </div>
+        <div class="bar"><span style={`width:${(v.rows.length / max) * 100}%`} /></div>
+        {v.rows.length > 0 && (
+          <ul>
+            {v.rows.slice(0, SHOW).map(({ model, row }) => { const href = hrefOf(model, row); const label = labelOf(model, row); return <li>{href ? <a href={href}>{label}</a> : label}</li>; })}
+            {v.rows.length > SHOW && <li class="sub">and {v.rows.length - SHOW} more</li>}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .lede { max-width: 70ch; color: var(--body); margin: 16px 0 24px; font-size: 17px; }
+  code { font: 13px var(--mono); color: var(--muted); }
+  .values { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px 32px; }
+  .value { margin: 0; }
+  .vhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .vhead b { font: 600 20px var(--display); text-transform: uppercase; }
+  .count { margin-left: auto; font: 500 15px var(--mono); color: var(--rust); }
+  .bar { height: 6px; background: var(--tint); border-radius: 3px; margin: 6px 0 8px; }
+  .bar span { display: block; height: 100%; background: var(--rust); border-radius: 3px; }
+  .value ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+  .value li { padding: 4px 0; border-bottom: 1px solid var(--rule); }
+</style>
