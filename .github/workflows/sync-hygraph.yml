@@ -42,22 +42,33 @@ jobs:
 
       - name: Export from Hygraph
         run: |
-          cp data/snapshot.json /tmp/snapshot.before.json
           npm run export
         env:
           HYGRAPH_ENDPOINT: ${{ vars.HYGRAPH_ENDPOINT || 'https://us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master' }}
           HYGRAPH_TOKEN: ${{ secrets.HYGRAPH_TOKEN }}
 
+      # Commit on top of the latest main, not the checkout: another run (or a
+      # merge) may have pushed while this one was exporting. This export is the
+      # newest view of Hygraph, so it wins; the diff is taken against main as it
+      # is now. Retries if main moves again between fetch and push.
       - name: Commit if the content changed
         run: |
-          if ! message=$(node scripts/snapshot-diff.mjs /tmp/snapshot.before.json data/snapshot.json); then
-            echo "No content changes; nothing to commit."
-            git checkout -- data/snapshot.json
-            exit 0
-          fi
-          echo "$message"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshot.json
-          git commit -m "$message" -m "Synced from Hygraph by the ${{ github.event_name }} trigger."
-          git push
+          cp data/snapshot.json /tmp/snapshot.new.json
+          branch="${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            git fetch -q origin "$branch"
+            git reset -q --hard "origin/$branch"
+            cp /tmp/snapshot.new.json data/snapshot.json
+            if ! message=$(node scripts/snapshot-diff.mjs <(git show "origin/$branch:data/snapshot.json") data/snapshot.json); then
+              echo "No content changes against $branch; nothing to commit."
+              exit 0
+            fi
+            echo "$message"
+            git add data/snapshot.json
+            git commit -q -m "$message" -m "Synced from Hygraph by the ${{ github.event_name }} trigger."
+            if git push -q origin "HEAD:$branch"; then exit 0; fi
+            echo "Push rejected (attempt $attempt); refetching."
+          done
+          exit 1

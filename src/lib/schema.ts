@@ -32,7 +32,7 @@ const TARGET: Record<string, string> = {
   'Media.parent': 'Media', 'Media.madeIn': 'Event', 'Watchlist.items': 'Media',
   'Parentage.parent': 'Variant', 'Parentage.child': 'Variant', 'Parentage.startEvent': 'Event',
   'MacguffinVariant.macguffin': 'Macguffin', 'MacguffinVariant.universe': 'Universe', 'MacguffinVariant.createdAtEvent': 'Event',
-  'Macguffin.madeOf': 'Macguffin',
+  'Macguffin.madeOf': 'Macguffin', 'Macguffin.contains': 'Macguffin', 'Realm.parent': 'Realm',
   'MacguffinVariant.destroyedAtEvent': 'Event', 'MacguffinVariant.branchedFrom': 'MacguffinVariant', 'MacguffinVariant.branchEvent': 'Event',
 };
 const ENUM_OF: Record<string, string> = {};

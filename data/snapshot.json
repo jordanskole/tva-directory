@@ -7789,7 +7789,8 @@
     {
       "id": "cmxl4y5f2anpt07lkr3xuxmku",
       "name": "New York City",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl4y5f3anpw07lkbgj0p602",
@@ -7820,17 +7821,20 @@
     {
       "id": "cmxl4y8onai4507k9iqqissgz",
       "name": "Norway (Odin's cliff)",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl4y8ooai4807k9q54h5r2s",
       "name": "Gobi Desert",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl4yck0ans407lkj5iw0jkz",
       "name": "Avengers Compound",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl78m8jc28k07k9x096ykwz",
@@ -7840,27 +7844,32 @@
     {
       "id": "cmxl78m8kc28n07k9d6n2ff7g",
       "name": "Leipzig/Halle Airport",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl78m8kc28q07k954zy4cyv",
       "name": "HYDRA Siberian facility",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl78m8lc28t07k9yv6dt81c",
       "name": "Sokovia",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl8w2zcd29307k904rohqs3",
       "name": "Kamar-Taj",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl8w2zcd29607k97wd66d49",
       "name": "New York Sanctum",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxl4y5f2anpt07lkr3xuxmku"
     },
     {
       "id": "cmxl8w2zdd29907k9siy2b7hn",
@@ -7875,7 +7884,8 @@
     {
       "id": "cmxl8w3led6y007lk4iatx2gy",
       "name": "Wakanda",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl9oqwadk2x07k9i9y3s7qb",
@@ -7885,12 +7895,14 @@
     {
       "id": "cmxl9oqwbdk3007k9wc78wcle",
       "name": "The Arctic",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxl9oqwcdk3307k9b1yvj0ne",
       "name": "Washington, D.C.",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxnp9a451n0707n3plaxo5l7",
@@ -7914,7 +7926,8 @@
       "id": "cmxnp9fe51nhn07n3qcq41ecg",
       "name": "Camp Lehigh",
       "description": "Army base in New Jersey. Steve trained here in 1943; S.H.I.E.L.D. later hid a bunker under it, and Steve and Tony raided it in 1970 for the Tesseract and Pym Particles.",
-      "realmType": "PLACE"
+      "realmType": "PLACE",
+      "parent": "cmxnqkp8v3uy807n8uevhf7vh"
     },
     {
       "id": "cmxnp9fe61nhq07n3hpw4dmof",
@@ -8051,49 +8064,58 @@
       "kind": "OBJECT",
       "madeOf": [
         "cmxnp2hlb1ebl07n89ktcvzma"
-      ]
+      ],
+      "contains": []
     },
     {
       "id": "cmxl5nahgb2yd07lkr74050uh",
       "name": "Tesseract",
       "slug": "tesseract",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": [
+        "cmxnqk7313pd307n38qefekzh"
+      ]
     },
     {
       "id": "cmxl5nahhb2yg07lk10okntdl",
       "name": "Extremis",
       "slug": "extremis",
       "kind": "SUBSTANCE",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl5nahhb2yj07lkc4b6mq9t",
       "name": "War Machine Armor",
       "slug": "war-machine-armor",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl5nahib2ym07lkdwrnl9s9",
       "name": "Rescue Armor",
       "slug": "rescue-armor",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl6k2ksbnsp07k9na3ea019",
       "name": "Mind Stone",
       "slug": "mind-stone",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl6mvqebuoe07lklg4pfg93",
       "name": "Web-Shooters",
       "slug": "web-shooters",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl6mvqfbuoh07lkjaz6jacj",
@@ -8101,21 +8123,24 @@
       "slug": "radioactive-spider",
       "kind": "OBJECT",
       "description": "Every Spider-person has their own. The same 'object' recurring across universes.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl8wc05d78m07lkfq4q0lnn",
       "name": "Time Stone",
       "slug": "time-stone",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl8wc05d78p07lkratgaier",
       "name": "Darkhold",
       "slug": "darkhold",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl9p05udk9507k9cjw2lvj4",
@@ -8123,7 +8148,8 @@
       "slug": "super-soldier-serum",
       "kind": "SUBSTANCE",
       "description": "Many recipes, one idea.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxl9p05vdk9807k9e2dj6yzi",
@@ -8132,21 +8158,24 @@
       "kind": "OBJECT",
       "madeOf": [
         "cmxnp2hl91ebh07n8mdyov6tl"
-      ]
+      ],
+      "contains": []
     },
     {
       "id": "cmxl9p05vdk9b07k9wnxbp7fu",
       "name": "Soul Stone",
       "slug": "soul-stone",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxlad03ze3d007lkspx6f2wc",
       "name": "The Ten Rings",
       "slug": "ten-rings",
       "kind": "OBJECT",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxmjl6zpfxmt07k91q51ws5a",
@@ -8154,7 +8183,8 @@
       "slug": "tva-handbook",
       "kind": "OBJECT",
       "description": "The TVA's manual. O.B. wrote it from Timely's ideas; Timely got his ideas from the Handbook. No one wrote it first.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp2hl91ebh07n8mdyov6tl",
@@ -8162,7 +8192,8 @@
       "slug": "vibranium",
       "kind": "MATERIAL",
       "description": "A metal that came to Earth in a meteorite and landed in Wakanda. It soaks up and stores kinetic energy, which is why the shield barely moves when hit.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp2hlb1ebl07n89ktcvzma",
@@ -8170,7 +8201,8 @@
       "slug": "uru",
       "kind": "MATERIAL",
       "description": "Asgardian metal, worked in the star-forge at Nidavellir. Holds enchantments well; Mjolnir is made of it.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp2hlc1ebp07n8fguymn6k",
@@ -8178,7 +8210,8 @@
       "slug": "adamantium",
       "kind": "MATERIAL",
       "description": "A man-made alloy that is close to indestructible. Wolverine's skeleton and claws are bonded with it.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp9ptr1rx107n8dkjbprdq",
@@ -8186,7 +8219,8 @@
       "slug": "power-stone",
       "kind": "OBJECT",
       "description": "The purple stone. Kept in an orb on Morag; too much raw power for most people to hold.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp9pts1rx407n8z6nwxizq",
@@ -8194,7 +8228,8 @@
       "slug": "reality-stone",
       "kind": "OBJECT",
       "description": "The red stone, which takes the liquid form of the Aether. The Asgardians handed it to the Collector on Knowhere for safekeeping.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp9ptt1rx707n8wh7clppd",
@@ -8204,7 +8239,8 @@
       "description": "Thor's axe, forged by Eitri at Nidavellir to replace Mjolnir. Its handle is a branch of Groot.",
       "madeOf": [
         "cmxnp2hlb1ebl07n89ktcvzma"
-      ]
+      ],
+      "contains": []
     },
     {
       "id": "cmxnp9qd51nuz07n3wpmx2f6a",
@@ -8214,6 +8250,14 @@
       "description": "The glove Eitri forged for Thanos to hold all six stones at once.",
       "madeOf": [
         "cmxnp2hlb1ebl07n89ktcvzma"
+      ],
+      "contains": [
+        "cmxnqk7313pd307n38qefekzh",
+        "cmxl6k2ksbnsp07k9na3ea019",
+        "cmxnp9pts1rx407n8z6nwxizq",
+        "cmxnp9ptr1rx107n8dkjbprdq",
+        "cmxl8wc05d78m07lkfq4q0lnn",
+        "cmxl9p05vdk9b07k9wnxbp7fu"
       ]
     },
     {
@@ -8222,7 +8266,15 @@
       "slug": "nano-gauntlet",
       "kind": "OBJECT",
       "description": "Tony, Bruce and Rocket's copy of the gauntlet, built in 2023 to bring everyone back. Both Bruce and Tony snap with it.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": [
+        "cmxnqk7313pd307n38qefekzh",
+        "cmxl6k2ksbnsp07k9na3ea019",
+        "cmxnp9pts1rx407n8z6nwxizq",
+        "cmxnp9ptr1rx107n8dkjbprdq",
+        "cmxl8wc05d78m07lkfq4q0lnn",
+        "cmxl9p05vdk9b07k9wnxbp7fu"
+      ]
     },
     {
       "id": "cmxnp9qd81nv607n33tic0mc6",
@@ -8230,7 +8282,8 @@
       "slug": "pym-particles",
       "kind": "SUBSTANCE",
       "description": "Hank Pym's shrinking and growing particles. Each trip through the Quantum Realm uses a dose, which is why the time heist had to go back for more.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp9qx91nw107n320wremrz",
@@ -8238,7 +8291,8 @@
       "slug": "tempad",
       "kind": "OBJECT",
       "description": "The TVA's handheld time door. Opens a portal to any point in any branch; how most variants in custody slip out.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp9qxa1nw407n3tx9g43at",
@@ -8246,7 +8300,8 @@
       "slug": "benatar",
       "kind": "VEHICLE",
       "description": "The Guardians' second ship. Tony and Nebula drift in it after Titan until Carol tows them home.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp9qxb1nw707n3nymudkt0",
@@ -8254,7 +8309,8 @@
       "slug": "milano",
       "kind": "VEHICLE",
       "description": "Peter Quill's first ship, named after a childhood crush. Wrecked on Ego's planet.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnp9rgi1s0i07n8ua7crqkc",
@@ -8262,7 +8318,8 @@
       "slug": "sanctuary-ii",
       "kind": "VEHICLE",
       "description": "Thanos's warship. The 2014 Thanos brings it through time to bomb the Avengers Compound in 2023.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnqk7313pd307n38qefekzh",
@@ -8270,7 +8327,8 @@
       "slug": "space-stone",
       "kind": "OBJECT",
       "description": "The blue stone. Spent most of its history sealed inside the Tesseract, which is how Earth ended up with it.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": []
     },
     {
       "id": "cmxnqk7343pd807n30okirin6",
@@ -8278,7 +8336,10 @@
       "slug": "lokis-scepter",
       "kind": "OBJECT",
       "description": "The staff Thanos gave Loki for the 2012 invasion. The Mind Stone sat in its tip until HYDRA's experiments and Ultron's body got it out.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": [
+        "cmxl6k2ksbnsp07k9na3ea019"
+      ]
     },
     {
       "id": "cmxnqk7363pdd07n3t6alm0ef",
@@ -8286,7 +8347,10 @@
       "slug": "the-orb",
       "kind": "OBJECT",
       "description": "The metal sphere that sealed the Power Stone in its vault on Morag. Opening it the wrong way is fatal.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": [
+        "cmxnp9ptr1rx107n8dkjbprdq"
+      ]
     },
     {
       "id": "cmxnqk7ne3pdq07n3scifqy9c",
@@ -8294,7 +8358,10 @@
       "slug": "eye-of-agamotto",
       "kind": "OBJECT",
       "description": "The amulet the Masters of the Mystic Arts use to keep the Time Stone. Strange gives it up to Thanos on Titan.",
-      "madeOf": []
+      "madeOf": [],
+      "contains": [
+        "cmxl8wc05d78m07lkfq4q0lnn"
+      ]
     }
   ],
   "citations": [
