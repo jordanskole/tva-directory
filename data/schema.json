@@ -23,7 +23,7 @@
     "Parentage": { "key": "parentages", "displayName": "Parentage", "description": "Directed parent -> child edge with a kind (biological, adoptive...)." },
     "Beat": { "key": "beats", "displayName": "Beat", "description": "A participation read from inside one journey: the hero's stage, or another character's archetype in that hero's story." },
     "Span": { "key": "spans", "displayName": "Span", "description": "Generic 'variant has X between event A and event B'. kind says which fields matter. Replaces AlignmentState, Membership, Possession, PowerGrant, PowerGridSnapshot." },
-    "Macguffin": { "key": "macguffins", "displayName": "Macguffin", "description": "The abstract identity of an object across its instances (e.g. 'Mjolnir')." },
+    "Macguffin": { "key": "macguffins", "displayName": "Macguffin", "description": "The abstract identity of a thing across its instances (e.g. 'Mjolnir'). kind says whether it is an object, a material, a substance or a vehicle; madeOf links a thing to the materials it is made from." },
     "MacguffinVariant": { "key": "macguffinVariants", "displayName": "Macguffin Variant", "description": "One instance of an object in one universe (Mjolnir as forged, or the 2013 Mjolnir carried forward by the time heist). Can be created, destroyed and branched; possession lives on Span." },
     "Power": { "key": "powers", "displayName": "Power", "description": "A catalog of abilities (shapeshifting, illusion casting, timeline weaving). Who has one, when, and how strongly lives on a POWER Span." },
     "Organization": { "key": "organizations", "displayName": "Organization", "description": "A group variants belong to over time: a team, an agency, a royal house, or a mantle like Captain America. Membership lives on Span." },
@@ -32,6 +32,7 @@
   },
   "enums": {
     "UniverseKind": { "displayName": "Universe Kind", "usedBy": ["Universe.kind"], "values": { "SACRED_TIMELINE": "Sacred Timeline", "BRANCH": "Branch", "PRUNED_BRANCH": "Pruned Branch", "MAIN_CONTINUITY": "Main Continuity", "MYTHOLOGY": "Mythology", "OUTSIDE_TIME": "Outside Time", "OTHER": "Other", "PARALLEL": "Parallel Universe", "DESTROYED": "Destroyed (incursion)", "REAL_WORLD": "Real world" } },
+    "MacguffinKind": { "displayName": "Macguffin Kind", "usedBy": ["Macguffin.kind"], "values": { "OBJECT": "Object", "MATERIAL": "Material", "SUBSTANCE": "Substance", "VEHICLE": "Vehicle" } },
     "RealmType": { "displayName": "Realm Type", "usedBy": ["Realm.realmType"], "values": { "REALM": "Realm (Nine Realms)", "DIMENSION": "Dimension", "PLACE": "Place / City", "OUTSIDE_TIME": "Outside Time", "PLANET": "Planet", "OTHER": "Other" } },
     "EventType": { "displayName": "Event Type", "usedBy": ["Event.type"], "values": { "FIGHT": "Fight", "DEATH": "Death", "BIRTH": "Birth", "ORIGIN": "Origin", "TRANSFORMATION": "Transformation", "CREATION": "Creation / Forging", "DESTRUCTION": "Destruction", "ARREST": "Arrest / Capture", "PRUNING": "Pruning", "TIME_TRAVEL": "Time Travel", "BRANCHING": "Branching", "REVELATION": "Revelation", "OTHER": "Other", "PRODUCTION": "Production", "CAMEO": "Cameo" } },
     "DatePrecision": { "displayName": "Date Precision", "usedBy": ["Event.datePrecision"], "values": { "EXACT": "Exact", "YEAR": "Year", "ERA": "Era / Approximate", "UNKNOWN": "Unknown", "OUTSIDE_TIME": "Outside Time" } },

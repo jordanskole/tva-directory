@@ -21,7 +21,7 @@ export interface Parentage { id: Id; label?: string; kind?: string; parent?: Id;
 export interface Realm { id: Id; name?: string; description?: string; realmType?: string }
 export interface CanonEvent { id: Id; name: string; slug: string; description?: string }
 export interface Power { id: Id; name: string; description?: string }
-export interface Macguffin { id: Id; name: string; slug: string; description?: string }
+export interface Macguffin { id: Id; name: string; slug: string; kind?: string; description?: string; madeOf?: Id[] }
 export interface MacguffinVariant { id: Id; name?: string; slug?: string; description?: string; macguffin?: Id; universe?: Id; createdAtEvent?: Id; destroyedAtEvent?: Id; branchedFrom?: Id; branchEvent?: Id }
 
 interface Snapshot {

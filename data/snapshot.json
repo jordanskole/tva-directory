@@ -7911,80 +7911,138 @@
     {
       "id": "cmxl5nahfb2ya07lklitt6grn",
       "name": "Mjolnir",
-      "slug": "mjolnir"
+      "slug": "mjolnir",
+      "kind": "OBJECT",
+      "madeOf": [
+        "cmxnp2hlb1ebl07n89ktcvzma"
+      ]
     },
     {
       "id": "cmxl5nahgb2yd07lkr74050uh",
       "name": "Tesseract",
-      "slug": "tesseract"
+      "slug": "tesseract",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxl5nahhb2yg07lk10okntdl",
       "name": "Extremis",
-      "slug": "extremis"
+      "slug": "extremis",
+      "kind": "SUBSTANCE",
+      "madeOf": []
     },
     {
       "id": "cmxl5nahhb2yj07lkc4b6mq9t",
       "name": "War Machine Armor",
-      "slug": "war-machine-armor"
+      "slug": "war-machine-armor",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxl5nahib2ym07lkdwrnl9s9",
       "name": "Rescue Armor",
-      "slug": "rescue-armor"
+      "slug": "rescue-armor",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxl6k2ksbnsp07k9na3ea019",
       "name": "Mind Stone",
-      "slug": "mind-stone"
+      "slug": "mind-stone",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxl6mvqebuoe07lklg4pfg93",
       "name": "Web-Shooters",
-      "slug": "web-shooters"
+      "slug": "web-shooters",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxl6mvqfbuoh07lkjaz6jacj",
       "name": "Radioactive Spider",
       "slug": "radioactive-spider",
-      "description": "Every Spider-person has their own. The same 'object' recurring across universes."
+      "kind": "OBJECT",
+      "description": "Every Spider-person has their own. The same 'object' recurring across universes.",
+      "madeOf": []
     },
     {
       "id": "cmxl8wc05d78m07lkfq4q0lnn",
       "name": "Time Stone",
-      "slug": "time-stone"
+      "slug": "time-stone",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxl8wc05d78p07lkratgaier",
       "name": "Darkhold",
-      "slug": "darkhold"
+      "slug": "darkhold",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxl9p05udk9507k9cjw2lvj4",
       "name": "Super-Soldier Serum",
       "slug": "super-soldier-serum",
-      "description": "Many recipes, one idea."
+      "kind": "SUBSTANCE",
+      "description": "Many recipes, one idea.",
+      "madeOf": []
     },
     {
       "id": "cmxl9p05vdk9807k9e2dj6yzi",
       "name": "Captain America's Shield",
-      "slug": "cap-shield"
+      "slug": "cap-shield",
+      "kind": "OBJECT",
+      "madeOf": [
+        "cmxnp2hl91ebh07n8mdyov6tl"
+      ]
     },
     {
       "id": "cmxl9p05vdk9b07k9wnxbp7fu",
       "name": "Soul Stone",
-      "slug": "soul-stone"
+      "slug": "soul-stone",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxlad03ze3d007lkspx6f2wc",
       "name": "The Ten Rings",
-      "slug": "ten-rings"
+      "slug": "ten-rings",
+      "kind": "OBJECT",
+      "madeOf": []
     },
     {
       "id": "cmxmjl6zpfxmt07k91q51ws5a",
       "name": "The TVA Handbook",
       "slug": "tva-handbook",
-      "description": "The TVA's manual. O.B. wrote it from Timely's ideas; Timely got his ideas from the Handbook. No one wrote it first."
+      "kind": "OBJECT",
+      "description": "The TVA's manual. O.B. wrote it from Timely's ideas; Timely got his ideas from the Handbook. No one wrote it first.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp2hl91ebh07n8mdyov6tl",
+      "name": "Vibranium",
+      "slug": "vibranium",
+      "kind": "MATERIAL",
+      "description": "A metal that came to Earth in a meteorite and landed in Wakanda. It soaks up and stores kinetic energy, which is why the shield barely moves when hit.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp2hlb1ebl07n89ktcvzma",
+      "name": "Uru",
+      "slug": "uru",
+      "kind": "MATERIAL",
+      "description": "Asgardian metal, worked in the star-forge at Nidavellir. Holds enchantments well; Mjolnir is made of it.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp2hlc1ebp07n8fguymn6k",
+      "name": "Adamantium",
+      "slug": "adamantium",
+      "kind": "MATERIAL",
+      "description": "A man-made alloy that is close to indestructible. Wolverine's skeleton and claws are bonded with it.",
+      "madeOf": []
     }
   ],
   "macguffinVariants": [
