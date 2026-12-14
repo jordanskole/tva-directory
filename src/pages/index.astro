@@ -23,7 +23,7 @@ const counts = [
   ['People', db.people.length],
 ] as const;
 ---
-<Base title="A directory of the multiverse">
+<Base title="A directory of the multiverse" jsonLd={{ "@type": "WebSite", name: "tva.directory", url: "https://tva.directory/", description: "A directory of the Marvel multiverse: variants, universes, branches and time travel, modeled as a graph." }}>
   <div class="hero">
     <div class="k">Time Variance Authority · Records division</div>
     <h1>Every variant.<br />Every branch.<br />On file.</h1>

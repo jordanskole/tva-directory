@@ -21,7 +21,7 @@ const back = L.hops.filter((h) => h.back).map((h) => ({
 const yr = (e?: { storyDate?: string; datePrecision?: string }) =>
   !e ? '' : e.datePrecision === 'OUTSIDE_TIME' ? 'outside time' : e.storyDate ? e.storyDate.slice(0, 4).replace(/^0+/, '') : 'undated';
 ---
-<Base title="Time travel is two clocks disagreeing" description="How tva.directory lays out every event in the multiverse on one line, and why the time trips draw themselves.">
+<Base title="Time travel is two clocks disagreeing" description="How tva.directory lays out every event in the multiverse on one line, and why the time trips draw themselves." type="article" jsonLd={{ "@type": "Article", headline: "Time travel is two clocks disagreeing", description: "How tva.directory lays out every event in the multiverse on one line, and why the time trips draw themselves.", url: "https://tva.directory/writing/two-clocks", author: { "@type": "Person", name: "Jordan", url: "https://github.com/jordanskole" }, publisher: { "@type": "Organization", name: "tva.directory", url: "https://tva.directory/" } }}>
   <article class="essay">
     <header>
       <div class="k">Writing · Draft</div>

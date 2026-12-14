@@ -8,9 +8,23 @@ import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import '../styles/global.css';
 import { db } from '../lib/data';
+import { ogPathFor } from '../lib/og';
 
-interface Props { title: string; description?: string }
-const { title, description = 'A directory of the multiverse.' } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  /** 'article' for writing; everything else is a website page. */
+  type?: 'website' | 'article';
+  /** schema.org structured data for this page, if any. */
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description = 'A directory of the multiverse.', type = 'website', jsonLd } = Astro.props;
+const site = Astro.site ?? new URL('https://tva.directory');
+const canonical = new URL(Astro.url.pathname, site).href;
+const image = new URL(ogPathFor(Astro.url.pathname), site).href;
+const fullTitle = `${title} · tva.directory`;
+// Escape "<" so structured data can never close its script tag.
+const ld = jsonLd ? JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c') : undefined;
 const exported = db.meta.exportedAt.slice(0, 10);
 ---
 <!doctype html>
@@ -18,8 +32,26 @@ const exported = db.meta.exportedAt.slice(0, 10);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · tva.directory</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#231C14" />
+
+    <!-- Link previews: Open Graph (Slack, iMessage, LinkedIn, Discord, Facebook) and X -->
+    <meta property="og:site_name" content="tva.directory" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title}: tva.directory`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    {ld && <script type="application/ld+json" set:html={ld} />}
   </head>
   <body>
     <header class="bar">

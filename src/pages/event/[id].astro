@@ -20,7 +20,7 @@ const dead = deadAt(e);
 const made = productionsOf(e.id);
 const real = isReal(universe);
 ---
-<Base title={e.title} description={`Case file: ${e.title}.`}>
+<Base title={e.title} description={e.description ?? `${pretty(e.type)} in ${designation(universe)}, ${when(e)}. ${parts.length} on file${homeUniverses.size > 1 ? `, from ${homeUniverses.size} universes` : ''}.`}>
   <div class="head">
     <div>
       <div class="k">Case file · {pretty(e.type)} · {designation(universe)}</div>

@@ -42,8 +42,16 @@ const portrays = realVariant
   ? relationshipsOf(realVariant.id).filter((r) => r.type === 'PORTRAYS')
       .flatMap((r) => (r.characters ?? []).filter((id) => id !== realVariant.id).map((id) => get.variant(id)).filter(Boolean))
   : [];
+const personLd = {
+  '@type': 'Person',
+  name: p.name,
+  ...(p.born && { birthDate: p.born }),
+  ...(p.died && { deathDate: p.died }),
+  ...(character?.description && { description: character.description }),
+  sameAs: [p.wikidataId && `https://www.wikidata.org/wiki/${p.wikidataId}`, p.imdbId && `https://www.imdb.com/name/${p.imdbId}/`].filter(Boolean),
+};
 ---
-<Base title={p.name} description={`Person file for ${p.name}.`}>
+<Base title={p.name} description={`${character?.description ?? p.name} ${variants.length > 1 ? `${variants.length} variants across universes.` : ''}`.trim()} jsonLd={personLd}>
   <div class="head">
     <div>
       <div class="k">Person file · wraps Character "{character?.name}" · {variants.length} variant{variants.length === 1 ? '' : 's'}</div>
