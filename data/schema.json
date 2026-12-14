@@ -8,7 +8,7 @@
     { "name": "State over time", "models": ["Span"] },
     { "name": "Things", "models": ["Macguffin", "MacguffinVariant", "Power"] },
     { "name": "Groups", "models": ["Organization"] },
-    { "name": "Real world", "models": ["Media", "Watchlist"] }
+    { "name": "Real world", "models": ["Media", "Watchlist", "Citation"] }
   ],
   "models": {
     "Character": { "key": "characters", "displayName": "Character", "description": "The abstract identity shared across variants (e.g. 'Loki')." },
@@ -28,10 +28,12 @@
     "Power": { "key": "powers", "displayName": "Power", "description": "A catalog of abilities (shapeshifting, illusion casting, timeline weaving). Who has one, when, and how strongly lives on a POWER Span." },
     "Organization": { "key": "organizations", "displayName": "Organization", "description": "A group variants belong to over time: a team, an agency, a royal house, or a mantle like Captain America. Membership lives on Span." },
     "Media": { "key": "medias", "displayName": "Media", "description": "A source work: film, series episode, comic issue, or mythological text." },
-    "Watchlist": { "key": "watchlists", "displayName": "Watchlist", "description": "An ordered list of Media, e.g. Disney+'s Countdown to Avengers: Doomsday." }
+    "Watchlist": { "key": "watchlists", "displayName": "Watchlist", "description": "An ordered list of Media, e.g. Disney+'s Countdown to Avengers: Doomsday." },
+    "Citation": { "key": "citations", "displayName": "Citation", "description": "A secondary source we checked facts against (Wikipedia, Fandom, IMDb), with its license and the exact revision read. supports is a union: it can back any content model, and each of those gets a Sources list. Primary sources (the films and episodes) stay on Media." }
   },
   "enums": {
     "UniverseKind": { "displayName": "Universe Kind", "usedBy": ["Universe.kind"], "values": { "SACRED_TIMELINE": "Sacred Timeline", "BRANCH": "Branch", "PRUNED_BRANCH": "Pruned Branch", "MAIN_CONTINUITY": "Main Continuity", "MYTHOLOGY": "Mythology", "OUTSIDE_TIME": "Outside Time", "OTHER": "Other", "PARALLEL": "Parallel Universe", "DESTROYED": "Destroyed (incursion)", "REAL_WORLD": "Real world" } },
+    "CitationLicense": { "displayName": "Citation License", "usedBy": ["Citation.license"], "values": { "CC_BY_SA_4": "CC BY-SA 4.0", "CC_BY_SA_3": "CC BY-SA 3.0", "FACTS_ONLY": "Facts only (no license)", "PROPRIETARY": "Proprietary (reference only)" } },
     "MacguffinKind": { "displayName": "Macguffin Kind", "usedBy": ["Macguffin.kind"], "values": { "OBJECT": "Object", "MATERIAL": "Material", "SUBSTANCE": "Substance", "VEHICLE": "Vehicle" } },
     "RealmType": { "displayName": "Realm Type", "usedBy": ["Realm.realmType"], "values": { "REALM": "Realm (Nine Realms)", "DIMENSION": "Dimension", "PLACE": "Place / City", "OUTSIDE_TIME": "Outside Time", "PLANET": "Planet", "OTHER": "Other" } },
     "EventType": { "displayName": "Event Type", "usedBy": ["Event.type"], "values": { "FIGHT": "Fight", "DEATH": "Death", "BIRTH": "Birth", "ORIGIN": "Origin", "TRANSFORMATION": "Transformation", "CREATION": "Creation / Forging", "DESTRUCTION": "Destruction", "ARREST": "Arrest / Capture", "PRUNING": "Pruning", "TIME_TRAVEL": "Time Travel", "BRANCHING": "Branching", "REVELATION": "Revelation", "OTHER": "Other", "PRODUCTION": "Production", "CAMEO": "Cameo" } },

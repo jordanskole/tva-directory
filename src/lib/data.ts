@@ -23,6 +23,7 @@ export interface CanonEvent { id: Id; name: string; slug: string; description?: 
 export interface Power { id: Id; name: string; description?: string }
 export interface Macguffin { id: Id; name: string; slug: string; kind?: string; description?: string; madeOf?: Id[] }
 export interface MacguffinVariant { id: Id; name?: string; slug?: string; description?: string; macguffin?: Id; universe?: Id; createdAtEvent?: Id; destroyedAtEvent?: Id; branchedFrom?: Id; branchEvent?: Id }
+export interface Citation { id: Id; title: string; url: string; publisher?: string; license?: string; accessedAt?: string; revision?: string; supports?: { type: string; id: Id }[] }
 
 interface Snapshot {
   meta: { exportedAt: string; source: string; note?: string };
@@ -32,6 +33,7 @@ interface Snapshot {
   // Optional so an older snapshot without them still builds.
   parentages?: Parentage[]; realms?: Realm[]; canonEvents?: CanonEvent[];
   powers?: Power[]; macguffins?: Macguffin[]; macguffinVariants?: MacguffinVariant[];
+  citations?: Citation[];
 }
 
 export const db = raw as unknown as Snapshot;
@@ -76,6 +78,15 @@ export const get = {
 
 export const parentsOf = (variantId: Id) => (db.parentages ?? []).filter((p) => p.child === variantId);
 export const childrenOfVariant = (variantId: Id) => (db.parentages ?? []).filter((p) => p.parent === variantId);
+
+/** Secondary sources that back an entry (the reverse of Citation.supports). */
+export const citationsFor = (id: Id) => (db.citations ?? []).filter((c) => c.supports?.some((s) => s.id === id));
+export const LICENSE_LABEL: Record<string, string> = {
+  CC_BY_SA_4: 'CC BY-SA 4.0', CC_BY_SA_3: 'CC BY-SA 3.0', FACTS_ONLY: 'Facts only', PROPRIETARY: 'Reference only',
+};
+export const LICENSE_URL: Record<string, string> = {
+  CC_BY_SA_4: 'https://creativecommons.org/licenses/by-sa/4.0/', CC_BY_SA_3: 'https://creativecommons.org/licenses/by-sa/3.0/',
+};
 
 // ---- traversals ---------------------------------------------------
 

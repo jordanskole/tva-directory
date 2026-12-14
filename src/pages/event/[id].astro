@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
 import {
   db, get, participantsIn, productionsOf, eventsIn, neighbours, deadAt,
   pretty, designation, when, isReal, type Event,
@@ -76,6 +77,7 @@ const real = isReal(universe);
         sources.length ? <ul class="plain">{sources.map((m) => <li>{m!.title} <span class="sub">{pretty(m!.kind)} · {m!.releaseYear ?? 'undated'}</span></li>)}</ul>
           : <p class="empty">No source on file.</p>
       )}
+      <Sources id={e.id} />
     </section>
 
     <section>

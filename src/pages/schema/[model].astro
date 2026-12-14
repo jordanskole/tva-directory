@@ -14,7 +14,7 @@ const group = groups.find((g) => g.models.includes(m))?.name;
 const SHOW = 60;
 const list = rows.map((r) => ({ label: labelOf(m, r), href: hrefOf(m, r) })).sort((a, b) => a.label.localeCompare(b.label));
 // Other models that point at this one.
-const inbound = models.flatMap((o) => fieldsOf(o).filter((f) => f.target === m).map((f) => ({ model: o, field: f.name })));
+const inbound = models.flatMap((o) => fieldsOf(o).filter((f) => f.target === m || f.union?.includes(m)).map((f) => ({ model: o, field: f.name })));
 ---
 <Base title={`${meta.displayName} · Schema`} description={`${meta.description} ${rows.length} on file.`}>
   <div class="head">
@@ -40,6 +40,7 @@ const inbound = models.flatMap((o) => fieldsOf(o).filter((f) => f.target === m).
             <td><code>{f.name}</code></td>
             <td>
               {f.target ? <a href={modelHref(f.target)}>{modelMeta(f.target)?.displayName ?? f.target}</a>
+                : f.union ? <span class="sub">any of {f.union.map((u, i) => <>{i > 0 && ', '}<a href={modelHref(u)}>{modelMeta(u)?.displayName ?? u}</a></>)}</span>
                 : f.enumName ? <a href={enumHref(f.enumName)}>enum {f.enumName}</a>
                 : f.relation ? <span class="sub">relation</span>
                 : <span class="sub">value</span>}

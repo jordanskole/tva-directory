@@ -7,7 +7,7 @@ import { db, get } from './data';
 import { variantHref, eventHref, personHref, journeyHref } from './links';
 
 type Row = Record<string, unknown> & { id: string };
-export interface Field { name: string; relation: boolean; target?: string; enumName?: string }
+export interface Field { name: string; relation: boolean; target?: string; union?: string[]; enumName?: string }
 
 export const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 export const modelHref = (m: string) => `/schema/${kebab(m)}`;
@@ -56,7 +56,17 @@ export function fieldsOf(model: string): Field[] {
   flush();
   const seen = new Map<string, Field>();
   for (const f of out) seen.set(f.name, f);
-  return [...seen.values()].map((f) => ({ ...f, target: TARGET[`${model}.${f.name}`], enumName: ENUM_OF[`${model}.${f.name}`] }));
+  return [...seen.values()].map((f) => ({ ...f, target: TARGET[`${model}.${f.name}`], union: unionOf(src, f.name), enumName: ENUM_OF[`${model}.${f.name}`] }));
+}
+
+/** Member models of a union field, read from its `... on Model` fragments (if it asks for __typename). */
+function unionOf(src: string, field: string): string[] | undefined {
+  const start = src.search(new RegExp(`\\b${field}(?:\\([^)]*\\))?\\s*\\{\\s*__typename`));
+  if (start < 0) return undefined;
+  const body = src.slice(src.indexOf('{', start));
+  let depth = 0, end = 0;
+  for (; end < body.length; end++) { if (body[end] === '{') depth++; if (body[end] === '}' && --depth === 0) break; }
+  return [...body.slice(0, end).matchAll(/\.\.\.\s*on\s+(\w+)/g)].map((m) => m[1]);
 }
 
 export const rowsOf = (model: string): Row[] => ((db as unknown as Record<string, Row[]>)[modelMeta(model).key] ?? []);
@@ -77,6 +87,7 @@ export function hrefOf(model: string, r: Row): string | undefined {
     case 'Character': return '/characters';
     case 'Universe': return '/universes';
     case 'Watchlist': return '/watchlist';
+    case 'Citation': return '/sources';
     case 'Span': return (r.kind === 'JOURNEY') ? journeyHref(any) : (get.variant(r.variant as string) ? variantHref(get.variant(r.variant as string)!) : undefined);
     case 'Participation': { const e = get.event(r.event as string); return e ? eventHref(e) : undefined; }
     case 'Beat': return typeof r.journey === 'string' ? `/journey/${r.journey}` : undefined;

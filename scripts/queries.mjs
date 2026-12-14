@@ -25,6 +25,8 @@ export const collections = {
   canonEvents: `id name slug description`,
   powers: `id name description`,
   macguffins: `id name slug kind description madeOf { id }`,
+  citations: `id title url publisher license accessedAt revision
+    supports(first: 100) { __typename ... on Universe { id } ... on Character { id } ... on Variant { id } ... on Person { id } ... on Realm { id } ... on Event { id } ... on CanonEvent { id } ... on Organization { id } ... on Macguffin { id } ... on MacguffinVariant { id } ... on Power { id } }`,
   macguffinVariants: `id name slug description macguffin { id } universe { id }
     createdAtEvent { id } destroyedAtEvent { id } branchedFrom { id } branchEvent { id }`,
 };
