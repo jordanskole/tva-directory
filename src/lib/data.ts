@@ -81,6 +81,12 @@ export const childrenOfVariant = (variantId: Id) => (db.parentages ?? []).filter
 
 export const variantsOf = (characterId: Id) => db.variants.filter((v) => v.character === characterId);
 
+/** Characters who aren't real people, each with their variants. Skips any without one. */
+export const fictionalCharacters = () => db.characters
+  .filter((c) => !c.person)
+  .map((c) => ({ c, vs: variantsOf(c.id) }))
+  .filter(({ vs }) => vs.length);
+
 export const participationsOf = (variantId: Id) =>
   db.participations
     .filter((p) => p.variant === variantId)

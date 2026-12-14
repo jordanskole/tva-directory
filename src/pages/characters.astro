@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import CharacterCards from '../components/CharacterCards.astro';
+import { fictionalCharacters } from '../lib/data';
+
+const characters = fictionalCharacters().sort((a, b) => a.c.name.localeCompare(b.c.name));
+---
+<Base title="Characters" description="Every character in the directory, with all of their variants.">
+  <div class="head">
+    <div>
+      <div class="k">All universes · {characters.length} on file</div>
+      <h1>Characters</h1>
+    </div>
+  </div>
+  <p class="sub" style="max-width:70ch;margin:16px 0 24px">A character is the identity; each variant is one version of them in one universe. Real people are filed under <a href="/people">People</a>.</p>
+  <CharacterCards characters={characters} />
+</Base>
