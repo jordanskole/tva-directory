@@ -21,10 +21,10 @@ export const collections = {
   watchlists: `id name source description items(first: 100) { ... on Media { id } }`,
   organizations: `id name kind`,
   parentages: `id label kind parent { id } child { id } startEvent { id }`,
-  realms: `id name description realmType`,
+  realms: `id name description realmType parent { id }`,
   canonEvents: `id name slug description`,
   powers: `id name description`,
-  macguffins: `id name slug kind description madeOf { id }`,
+  macguffins: `id name slug kind description madeOf { id } contains { id }`,
   citations: `id title url publisher license accessedAt revision
     supports(first: 100) { __typename ... on Universe { id } ... on Character { id } ... on Variant { id } ... on Person { id } ... on Realm { id } ... on Event { id } ... on CanonEvent { id } ... on Organization { id } ... on Macguffin { id } ... on MacguffinVariant { id } ... on Power { id } }`,
   macguffinVariants: `id name slug description macguffin { id } universe { id }

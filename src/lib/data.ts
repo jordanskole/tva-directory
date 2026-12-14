@@ -18,10 +18,10 @@ export interface Media { id: Id; title: string; kind?: string; releaseYear?: num
 export interface Watchlist { id: Id; name: string; source?: string; description?: string; items?: Id[] }
 export interface Organization { id: Id; name: string; kind?: string }
 export interface Parentage { id: Id; label?: string; kind?: string; parent?: Id; child?: Id; startEvent?: Id }
-export interface Realm { id: Id; name?: string; description?: string; realmType?: string }
+export interface Realm { id: Id; name?: string; description?: string; realmType?: string; parent?: Id }
 export interface CanonEvent { id: Id; name: string; slug: string; description?: string }
 export interface Power { id: Id; name: string; description?: string }
-export interface Macguffin { id: Id; name: string; slug: string; kind?: string; description?: string; madeOf?: Id[] }
+export interface Macguffin { id: Id; name: string; slug: string; kind?: string; description?: string; madeOf?: Id[]; contains?: Id[] }
 export interface MacguffinVariant { id: Id; name?: string; slug?: string; description?: string; macguffin?: Id; universe?: Id; createdAtEvent?: Id; destroyedAtEvent?: Id; branchedFrom?: Id; branchEvent?: Id }
 export interface Citation { id: Id; title: string; url: string; publisher?: string; license?: string; accessedAt?: string; revision?: string; supports?: { type: string; id: Id }[] }
 
