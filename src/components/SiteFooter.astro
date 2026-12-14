@@ -1,0 +1,72 @@
+---
+// The footer is a map of the schema: every model, grouped, and every enum.
+import { db } from '../lib/data';
+import { groups, enums, modelMeta, enumMeta, rowsOf, modelHref, enumHref } from '../lib/schema';
+
+const exported = db.meta.exportedAt.slice(0, 10);
+// Split the model groups across two columns, keeping each group whole.
+const half = Math.ceil(groups.reduce((n, g) => n + g.models.length + 1, 0) / 2);
+const colA: typeof groups = [], colB: typeof groups = [];
+let filled = 0;
+for (const g of groups) { (filled < half ? colA : colB).push(g); filled += g.models.length + 1; }
+---
+<footer class="site-foot">
+  <div class="wrap grid4">
+    <div class="about">
+      <a class="mark" href="/">TVA<span>.directory</span></a>
+      <p>A directory of the multiverse, kept the way the TVA would keep it. The schema is the project; this site is one way to read it.</p>
+      <ul>
+        <li><a href="/schema">Schema overview</a></li>
+        <li><a href="/writing">Writing</a></li>
+        <li><a href="https://github.com/jordanskole/tva-directory">Source on GitHub</a></li>
+      </ul>
+      <p class="fine">Snapshot {exported}. Fan project, not affiliated with Marvel or Disney. Facts only, in our own words.</p>
+    </div>
+
+    {[colA, colB].map((col, i) => (
+      <nav class="col" aria-label={i === 0 ? 'Models' : 'More models'}>
+        {i === 0 && <h2>Models</h2>}
+        {i === 1 && <h2 class="spacer" aria-hidden="true">&nbsp;</h2>}
+        {col.map((g) => (
+          <div class="group">
+            <h3>{g.name}</h3>
+            <ul>
+              {g.models.map((m) => <li><a href={modelHref(m)}>{modelMeta(m).displayName}</a><span>{rowsOf(m).length}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    ))}
+
+    <nav class="col" aria-label="Enums">
+      <h2>Enums</h2>
+      <ul>
+        {enums.map((e) => <li><a href={enumHref(e)}>{enumMeta(e).displayName.replace(/\s*\(.*\)/, '')}</a><span>{Object.keys(enumMeta(e).values).length}</span></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-foot { margin-top: 64px; background: var(--ink); color: var(--paper); padding: 40px 0 32px; }
+  .grid4 { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .mark { font: 700 26px var(--display); text-transform: uppercase; text-decoration: none; color: var(--paper); }
+  .mark span { color: var(--mustard); }
+  .about p { margin: 10px 0; font-size: 14px; color: color-mix(in srgb, var(--paper) 75%, var(--ink)); max-width: 40ch; }
+  .about .fine { font: 12px/1.5 var(--mono); }
+  h2 { font: 700 18px var(--display); text-transform: uppercase; letter-spacing: 0.04em; color: var(--mustard); margin: 4px 0 10px; }
+  h3 { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: color-mix(in srgb, var(--paper) 55%, var(--ink)); margin: 14px 0 4px; }
+  .group:first-of-type h3 { margin-top: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 14px; }
+  li a { color: var(--paper); text-decoration: none; }
+  li a:hover { color: var(--mustard); text-decoration: underline; }
+  li span { font: 12px var(--mono); color: color-mix(in srgb, var(--paper) 50%, var(--ink)); }
+  .about li { display: block; }
+  @media (max-width: 900px) {
+    .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about { grid-column: 1 / -1; }
+    .spacer { display: none; }
+  }
+  @media (max-width: 480px) { .grid4 { gap: 24px 20px; } li { font-size: 13.5px; } }
+</style>

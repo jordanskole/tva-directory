@@ -1,0 +1,51 @@
+{
+  "note": "Model and enum metadata from Hygraph (project info). Field lists come from scripts/queries.mjs; counts from the snapshot.",
+  "groups": [
+    { "name": "Who", "models": ["Character", "Variant", "Person"] },
+    { "name": "Where", "models": ["Universe", "Realm"] },
+    { "name": "When", "models": ["Event", "CanonEvent"] },
+    { "name": "Edges", "models": ["Participation", "Relationship", "Parentage", "Beat"] },
+    { "name": "State over time", "models": ["Span"] },
+    { "name": "Things", "models": ["Macguffin", "MacguffinVariant", "Power"] },
+    { "name": "Groups", "models": ["Organization"] },
+    { "name": "Real world", "models": ["Media", "Watchlist"] }
+  ],
+  "models": {
+    "Character": { "key": "characters", "displayName": "Character", "description": "The abstract identity shared across variants (e.g. 'Loki')." },
+    "Variant": { "key": "variants", "displayName": "Variant", "description": "A specific instance of a Character in a specific Universe (e.g. Loki of Earth-199999, Sylvie, Classic Loki)." },
+    "Person": { "key": "people", "displayName": "Person", "description": "Thin real-world wrapper around a Character. Every Person is a Character; few Characters are People." },
+    "Universe": { "key": "universes", "displayName": "Universe", "description": "A reality with its own clock: Earth-199999, a pruned branch, Outside Time, or our own world (Earth-1218). Branches point to the universe they split from." },
+    "Realm": { "key": "realms", "displayName": "Realm", "description": "A place inside a universe: one of the Nine Realms, a planet, a city, a dimension. Events can say where they happen." },
+    "Event": { "key": "events", "displayName": "Event", "description": "The timeline spine. Fights, deaths, transformations, etc. State changes (alignment, powers, membership, possession) are anchored to events." },
+    "CanonEvent": { "key": "canonEvents", "displayName": "Canon Event", "description": "The identity of an event that recurs across universes (Across the Spider-Verse). Each Event can be an instance of one." },
+    "Participation": { "key": "participations", "displayName": "Participation", "description": "A variant at an event. Carries the variant's own clock (personalOrdinal), where a time traveler's act lands at home (effectiveOrdinal), and their role or side." },
+    "Relationship": { "key": "relationships", "displayName": "Relationship", "description": "An n-ary edge between variants with a type (siblings, rivals, romance, portrays) and optional start and end events." },
+    "Parentage": { "key": "parentages", "displayName": "Parentage", "description": "Directed parent -> child edge with a kind (biological, adoptive...)." },
+    "Beat": { "key": "beats", "displayName": "Beat", "description": "A participation read from inside one journey: the hero's stage, or another character's archetype in that hero's story." },
+    "Span": { "key": "spans", "displayName": "Span", "description": "Generic 'variant has X between event A and event B'. kind says which fields matter. Replaces AlignmentState, Membership, Possession, PowerGrant, PowerGridSnapshot." },
+    "Macguffin": { "key": "macguffins", "displayName": "Macguffin", "description": "The abstract identity of an object across its instances (e.g. 'Mjolnir')." },
+    "MacguffinVariant": { "key": "macguffinVariants", "displayName": "Macguffin Variant", "description": "One instance of an object in one universe (Mjolnir as forged, or the 2013 Mjolnir carried forward by the time heist). Can be created, destroyed and branched; possession lives on Span." },
+    "Power": { "key": "powers", "displayName": "Power", "description": "A catalog of abilities (shapeshifting, illusion casting, timeline weaving). Who has one, when, and how strongly lives on a POWER Span." },
+    "Organization": { "key": "organizations", "displayName": "Organization", "description": "A group variants belong to over time: a team, an agency, a royal house, or a mantle like Captain America. Membership lives on Span." },
+    "Media": { "key": "medias", "displayName": "Media", "description": "A source work: film, series episode, comic issue, or mythological text." },
+    "Watchlist": { "key": "watchlists", "displayName": "Watchlist", "description": "An ordered list of Media, e.g. Disney+'s Countdown to Avengers: Doomsday." }
+  },
+  "enums": {
+    "UniverseKind": { "displayName": "Universe Kind", "usedBy": ["Universe.kind"], "values": { "SACRED_TIMELINE": "Sacred Timeline", "BRANCH": "Branch", "PRUNED_BRANCH": "Pruned Branch", "MAIN_CONTINUITY": "Main Continuity", "MYTHOLOGY": "Mythology", "OUTSIDE_TIME": "Outside Time", "OTHER": "Other", "PARALLEL": "Parallel Universe", "DESTROYED": "Destroyed (incursion)", "REAL_WORLD": "Real world" } },
+    "RealmType": { "displayName": "Realm Type", "usedBy": ["Realm.realmType"], "values": { "REALM": "Realm (Nine Realms)", "DIMENSION": "Dimension", "PLACE": "Place / City", "OUTSIDE_TIME": "Outside Time", "PLANET": "Planet", "OTHER": "Other" } },
+    "EventType": { "displayName": "Event Type", "usedBy": ["Event.type"], "values": { "FIGHT": "Fight", "DEATH": "Death", "BIRTH": "Birth", "ORIGIN": "Origin", "TRANSFORMATION": "Transformation", "CREATION": "Creation / Forging", "DESTRUCTION": "Destruction", "ARREST": "Arrest / Capture", "PRUNING": "Pruning", "TIME_TRAVEL": "Time Travel", "BRANCHING": "Branching", "REVELATION": "Revelation", "OTHER": "Other", "PRODUCTION": "Production", "CAMEO": "Cameo" } },
+    "DatePrecision": { "displayName": "Date Precision", "usedBy": ["Event.datePrecision"], "values": { "EXACT": "Exact", "YEAR": "Year", "ERA": "Era / Approximate", "UNKNOWN": "Unknown", "OUTSIDE_TIME": "Outside Time" } },
+    "SpanKind": { "displayName": "Span Kind", "usedBy": ["Span.kind"], "values": { "ALIGNMENT": "Alignment", "MEMBERSHIP": "Membership / Mantle", "POSSESSION": "Possession", "POWER": "Power", "POWER_GRID": "Power Grid Snapshot", "FORM": "Form / Persona", "INHABITS": "Inhabits (mind in another body)", "DEAD": "Dead (or dusted)", "SUSPENDED": "Suspended (frozen, cryo, stasis)", "JOURNEY": "Journey (a hero's arc)" } },
+    "Alignment": { "displayName": "Alignment", "usedBy": ["Variant.type", "Span.alignment"], "values": { "NEUTRAL": "Neutral", "HERO": "Hero", "ANTIHERO": "Antihero", "VILLAIN": "Villain" } },
+    "Species": { "displayName": "Species", "usedBy": ["Variant.species"], "values": { "ASGARDIAN": "Asgardian", "JOTUN": "Jotun / Frost Giant", "ALLIGATOR": "Alligator", "OTHER": "Other", "HUMAN": "Human", "SYNTHEZOID": "Synthezoid", "AI": "Artificial Intelligence", "PIG": "Pig", "TITAN": "Titan (Eternal)", "COSMIC_ENTITY": "Cosmic Entity", "MUTANT": "Mutant", "ATLANTEAN": "Talokanil / Atlantean" } },
+    "Pronoun": { "displayName": "Pronoun", "usedBy": ["Variant.pronouns"], "values": { "IT_ITS": "it/its", "HE_HIM": "he/him", "SHE_HER": "she/her", "THEY_THEM": "they/them", "UNKNOWN": "Unknown" } },
+    "Sex": { "displayName": "Sex", "usedBy": ["Variant.sex"], "values": { "MALE": "Male", "FEMALE": "Female", "FLUID": "Fluid" } },
+    "RelationshipType": { "displayName": "Relationship Type", "usedBy": ["Relationship.type"], "values": { "MARRIED": "Married", "ADOPTIVE_SIBLING": "Adoptive Sibling", "SWORN_SIBLING": "Sworn Sibling", "FRIEND": "Friend", "RIVAL": "Rival", "ROMANTIC": "Romantic", "SIBLING": "Sibling", "PORTRAYS": "Portrays" } },
+    "ParentageKind": { "displayName": "Parentage Kind", "usedBy": ["Parentage.kind"], "values": { "BIOLOGICAL": "Biological", "ADOPTIVE": "Adoptive", "FOSTER": "Foster", "CREATOR": "Creator", "DERIVED_FROM": "Derived From (mind/code lineage)", "GUARDIAN": "Guardian (aunt/uncle raising)" } },
+    "OrganizationKind": { "displayName": "Organization Kind", "usedBy": ["Organization.kind"], "values": { "TEAM": "Team", "AGENCY": "Agency", "KINGDOM": "Kingdom / Royal House", "OTHER": "Other", "MANTLE": "Mantle (a title held over time)" } },
+    "MediaKind": { "displayName": "Media Kind", "usedBy": ["Media.kind"], "values": { "FILM": "Film", "SERIES_EPISODE": "Series Episode", "COMIC": "Comic", "MYTH": "Myth / Saga", "SERIES": "Series", "RE_RELEASE": "Re-release / new edition" } },
+    "JourneyStage": { "displayName": "Journey Stage (Vogler)", "description": "Christopher Vogler's 12-stage Writer's Journey, condensed from Campbell's monomyth.", "usedBy": ["Beat.journeyStage"], "values": { "ORDINARY_WORLD": "1. Ordinary World", "CALL_TO_ADVENTURE": "2. Call to Adventure", "REFUSAL_OF_THE_CALL": "3. Refusal of the Call", "MEETING_THE_MENTOR": "4. Meeting the Mentor", "CROSSING_THE_THRESHOLD": "5. Crossing the Threshold", "TESTS_ALLIES_ENEMIES": "6. Tests, Allies, Enemies", "APPROACH": "7. Approach to the Inmost Cave", "ORDEAL": "8. The Ordeal", "REWARD": "9. Reward", "THE_ROAD_BACK": "10. The Road Back", "RESURRECTION": "11. Resurrection", "RETURN_WITH_THE_ELIXIR": "12. Return with the Elixir" } },
+    "Archetype": { "displayName": "Archetype (Vogler)", "usedBy": ["Beat.archetype"], "values": { "HERO": "Hero", "MENTOR": "Mentor", "HERALD": "Herald", "THRESHOLD_GUARDIAN": "Threshold Guardian", "SHAPESHIFTER": "Shapeshifter", "SHADOW": "Shadow", "ALLY": "Ally", "TRICKSTER": "Trickster" } },
+    "ParticipationRole": { "displayName": "Participation Role", "usedBy": [], "note": "Defined but unused: canonRole became free text.", "values": { "COMBATANT": "Combatant", "WINNER": "Winner", "LOSER": "Loser", "VICTIM": "Victim", "PERPETRATOR": "Perpetrator", "SUBJECT": "Subject", "WITNESS": "Witness" } }
+  }
+}
