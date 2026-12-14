@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { db, get, designation, variantsOf, isReal } from '../lib/data';
-import { variantHref, eventHref, personHref, journeyHref } from '../lib/links';
+import CharacterCards from '../components/CharacterCards.astro';
+import { db, get, variantsOf, fictionalCharacters, isReal } from '../lib/data';
+import { eventHref, personHref, journeyHref } from '../lib/links';
 
-const characters = db.characters
-  .filter((c) => !c.person)
-  .map((c) => ({ c, vs: variantsOf(c.id) }))
-  .filter(({ vs }) => vs.length)
+const characters = fictionalCharacters()
   .sort((a, b) => b.vs.length - a.vs.length);
 
 const crossovers = db.events
@@ -35,15 +33,7 @@ const counts = [
 
   <section>
     <h2>Characters</h2>
-    <div class="chars">
-      {characters.map(({ c, vs }) => (
-        <div class="card">
-          <span class="k">{vs.length} variant{vs.length === 1 ? '' : 's'}</span>
-          <h3>{c.name}</h3>
-          <div class="vs">{vs.map((v) => <a href={variantHref(v)} title={designation(get.universe(v.universe))}>{v.name}</a>)}</div>
-        </div>
-      ))}
-    </div>
+    <CharacterCards characters={characters} />
   </section>
 
   <div class="grid two">
@@ -59,6 +49,7 @@ const counts = [
       <ul class="plain">
         {journeys.map((j) => <li><a href={journeyHref(j)}>Writer's Journey: {j.label}</a></li>)}
         <li><a href="/universes">The multiverse, as nested containers</a></li>
+        <li><a href="/people">The real people behind the fiction</a></li>
         <li><a href="/watchlist">{db.watchlists[0]?.name}</a></li>
         {db.people.filter((p) => variantsOf(p.character).some((v) => !isReal(get.universe(v.universe)))).map((p) => (
           <li><a href={personHref(p)}>{p.name}</a>: a real person who crosses into the fiction</li>
@@ -74,10 +65,6 @@ const counts = [
   .hero p { max-width: 62ch; color: var(--body); font-size: 17px; margin: 0; }
   .counts { display: flex; flex-wrap: wrap; gap: 32px; margin: 28px 0 24px; }
   .counts b { display: block; font: 700 40px var(--display); color: var(--rust); line-height: 1; }
-  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-  .card { display: grid; gap: 6px; align-content: start; }
-  .vs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  .vs a { font-size: 12.5px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; text-decoration: none; }
   .plain { padding-left: 18px; }
   .plain li { margin: 6px 0; }
 </style>
