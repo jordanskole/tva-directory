@@ -38,7 +38,7 @@ function bound(eventId?: string, partId?: string) {
 }
 const tone: Record<string, string> = { VILLAIN: 'var(--rust)', ANTIHERO: 'var(--mustard)', HERO: 'var(--olive)', NEUTRAL: 'var(--muted)' };
 ---
-<Base title={v.name} description={`Variant file for ${v.name}.`}>
+<Base title={v.name} description={`${v.name}${v.heroName ? ` (${v.heroName})` : ''} of ${designation(universe)}. ${parts.length} appearance${parts.length === 1 ? '' : 's'} on file${parent ? `, branched from ${parent.name}` : ''}${siblings.length ? `, one of ${siblings.length + 1} ${character?.name ?? ''} variants` : ''}.`}>
   <div class="head">
     <div>
       <div class="k">Variant file · {character?.name ?? 'Unknown character'} · {designation(universe)}</div>

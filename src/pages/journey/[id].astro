@@ -25,7 +25,7 @@ const beats = beatsOf(s.id).map((b) => {
 const byStage = (stage: string) => beats.filter((x) => x.b.journeyStage === stage);
 const filled = STAGES.filter((st) => byStage(st).length).length;
 ---
-<Base title={s.label ?? 'Journey'} description={`Writer's Journey for ${hero?.name}.`}>
+<Base title={s.label ?? 'Journey'} description={`${hero?.name ?? 'A hero'} on Vogler's 12-stage Writer's Journey: ${filled} of 12 stages tagged, with the other characters' archetypes at each beat.`}>
   <div class="head">
     <div>
       <div class="k">Journey span · {hero ? <a href={variantHref(hero)}>{hero.name}</a> : 'Unknown'}</div>
