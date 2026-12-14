@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-14T19:15:48.278Z",
+    "exportedAt": "2026-12-14T20:10:14.661Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -2949,6 +2949,7 @@
       "storyDate": "2018-01-01",
       "datePrecision": "YEAR",
       "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxnp9a461n0a07n3nzvk7fhu",
       "sources": [
         "cmxl4yggzai6807k99az6uold"
       ]
@@ -3649,6 +3650,7 @@
       "datePrecision": "YEAR",
       "description": "Time heist, Morag. Rhodey takes the Power Stone back to 2023; Nebula's cybernetics link with her 2014 self, and 2014 Thanos sees her memories.",
       "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxnp9a451n0707n3plaxo5l7",
       "sources": [
         "cmxl4yggzai6807k99az6uold"
       ]
@@ -6616,6 +6618,68 @@
       "label": "Nebula (2014): dead",
       "variant": "cmxmoeng2l6ud07lk24al3ru8",
       "fromEvent": "cmxmoeyqil7cj07lksgyqy773"
+    },
+    {
+      "id": "cmxnpab6h1szh07n8f62mpxtz",
+      "kind": "MEMBERSHIP",
+      "label": "Steve @ SSR",
+      "role": "Test subject, then soldier",
+      "variant": "cmxl4zqd2aiva07k9daiig8mk",
+      "organization": "cmxnp9vjp1o9307n3m08ck6y3",
+      "fromEvent": "cmxl9pr05dkqv07k9gq3npny8",
+      "toEvent": "cmxl9ps73dksv07k9o03zypk0"
+    },
+    {
+      "id": "cmxnpab6n1szs07n87zhodhm4",
+      "kind": "MEMBERSHIP",
+      "label": "Peggy @ SSR",
+      "role": "Agent",
+      "variant": "cmxl9p80qdp8t07lkyo3jarg9",
+      "organization": "cmxnp9vjp1o9307n3m08ck6y3"
+    },
+    {
+      "id": "cmxnpab6r1szz07n8cuxix9zk",
+      "kind": "MEMBERSHIP",
+      "label": "Steve @ S.H.I.E.L.D.",
+      "role": "Agent",
+      "variant": "cmxl4zqd2aiva07k9daiig8mk",
+      "organization": "cmxnp9vjn1o9007n3lvxor0b7",
+      "fromEvent": "cmxl9q326dl0x07k994gais5b",
+      "toEvent": "cmxl9q329dl1507k9sfhmr7p2"
+    },
+    {
+      "id": "cmxnpabwd1t1j07n8j563wu51",
+      "kind": "MEMBERSHIP",
+      "label": "Natasha @ S.H.I.E.L.D.",
+      "role": "Agent",
+      "variant": "cmxl9p982dpa107lk86zo2eic",
+      "organization": "cmxnp9vjn1o9007n3lvxor0b7",
+      "toEvent": "cmxl9q329dl1507k9sfhmr7p2"
+    },
+    {
+      "id": "cmxnpabwj1t1s07n8k3p7qj0t",
+      "kind": "MEMBERSHIP",
+      "label": "Tony @ Stark Industries",
+      "role": "CEO",
+      "variant": "cmxl6k1cibt7j07lk9fjeo2t5",
+      "organization": "cmxnp9w401scm07n8yc1jq2o0"
+    },
+    {
+      "id": "cmxnpabwm1t1z07n89zj1as76",
+      "kind": "MEMBERSHIP",
+      "label": "Gamora @ Guardians",
+      "role": "Member",
+      "variant": "cmxl9pglkdki307k93b44mofe",
+      "organization": "cmxnp9vjp1o9607n3ekll5j79",
+      "toEvent": "cmxl9q3nfdl1p07k9zhs4nflg"
+    },
+    {
+      "id": "cmxnpacgx1t2t07n80m4shuum",
+      "kind": "MEMBERSHIP",
+      "label": "Nebula @ Guardians",
+      "role": "Member",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e",
+      "organization": "cmxnp9vjp1o9607n3ekll5j79"
     }
   ],
   "beats": [
@@ -7509,6 +7573,36 @@
       "id": "cmxmoe3oul5z307lkfu4mip5x",
       "name": "HYDRA",
       "kind": "OTHER"
+    },
+    {
+      "id": "cmxnp9vjn1o9007n3lvxor0b7",
+      "name": "S.H.I.E.L.D.",
+      "kind": "AGENCY"
+    },
+    {
+      "id": "cmxnp9vjp1o9307n3m08ck6y3",
+      "name": "Strategic Scientific Reserve",
+      "kind": "AGENCY"
+    },
+    {
+      "id": "cmxnp9vjp1o9607n3ekll5j79",
+      "name": "Guardians of the Galaxy",
+      "kind": "TEAM"
+    },
+    {
+      "id": "cmxnp9w3z1scj07n8vqjds5qf",
+      "name": "Ravagers",
+      "kind": "OTHER"
+    },
+    {
+      "id": "cmxnp9w401scm07n8yc1jq2o0",
+      "name": "Stark Industries",
+      "kind": "OTHER"
+    },
+    {
+      "id": "cmxnp9w411scp07n886554eov",
+      "name": "Nova Corps",
+      "kind": "AGENCY"
     }
   ],
   "parentages": [
@@ -7797,6 +7891,42 @@
       "id": "cmxl9oqwcdk3307k9b1yvj0ne",
       "name": "Washington, D.C.",
       "realmType": "PLACE"
+    },
+    {
+      "id": "cmxnp9a451n0707n3plaxo5l7",
+      "name": "Morag",
+      "description": "An abandoned, flooded planet. The Power Stone sat in a vault here until Quill took it in 2014, and Rhodey and Nebula got there first on the time heist.",
+      "realmType": "PLANET"
+    },
+    {
+      "id": "cmxnp9a461n0a07n3nzvk7fhu",
+      "name": "The Garden",
+      "description": "The farm planet Thanos retired to after the Snap. He destroyed the stones here; Thor killed him here.",
+      "realmType": "PLANET"
+    },
+    {
+      "id": "cmxnp9a471n0d07n3gxsr44bu",
+      "name": "Quantum Realm",
+      "description": "The subatomic dimension under everything. Time runs differently inside it, which is what made the time heist possible.",
+      "realmType": "DIMENSION"
+    },
+    {
+      "id": "cmxnp9fe51nhn07n3qcq41ecg",
+      "name": "Camp Lehigh",
+      "description": "Army base in New Jersey. Steve trained here in 1943; S.H.I.E.L.D. later hid a bunker under it, and Steve and Tony raided it in 1970 for the Tesseract and Pym Particles.",
+      "realmType": "PLACE"
+    },
+    {
+      "id": "cmxnp9fe61nhq07n3hpw4dmof",
+      "name": "Knowhere",
+      "description": "A mining colony built inside the severed head of a Celestial. The Collector kept the Reality Stone here.",
+      "realmType": "OTHER"
+    },
+    {
+      "id": "cmxnp9fe71nht07n3eb9f4sb5",
+      "name": "Xandar",
+      "description": "Capital world of the Nova Empire and home of the Nova Corps.",
+      "realmType": "PLANET"
     }
   ],
   "canonEvents": [
@@ -8042,6 +8172,90 @@
       "slug": "adamantium",
       "kind": "MATERIAL",
       "description": "A man-made alloy that is close to indestructible. Wolverine's skeleton and claws are bonded with it.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp9ptr1rx107n8dkjbprdq",
+      "name": "Power Stone",
+      "slug": "power-stone",
+      "kind": "OBJECT",
+      "description": "The purple stone. Kept in an orb on Morag; too much raw power for most people to hold.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp9pts1rx407n8z6nwxizq",
+      "name": "Reality Stone",
+      "slug": "reality-stone",
+      "kind": "OBJECT",
+      "description": "The red stone, which takes the liquid form of the Aether. The Asgardians handed it to the Collector on Knowhere for safekeeping.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp9ptt1rx707n8wh7clppd",
+      "name": "Stormbreaker",
+      "slug": "stormbreaker",
+      "kind": "OBJECT",
+      "description": "Thor's axe, forged by Eitri at Nidavellir to replace Mjolnir. Its handle is a branch of Groot.",
+      "madeOf": [
+        "cmxnp2hlb1ebl07n89ktcvzma"
+      ]
+    },
+    {
+      "id": "cmxnp9qd51nuz07n3wpmx2f6a",
+      "name": "Infinity Gauntlet",
+      "slug": "infinity-gauntlet",
+      "kind": "OBJECT",
+      "description": "The glove Eitri forged for Thanos to hold all six stones at once.",
+      "madeOf": [
+        "cmxnp2hlb1ebl07n89ktcvzma"
+      ]
+    },
+    {
+      "id": "cmxnp9qd71nv307n31g40qkyi",
+      "name": "Nano Gauntlet",
+      "slug": "nano-gauntlet",
+      "kind": "OBJECT",
+      "description": "Tony, Bruce and Rocket's copy of the gauntlet, built in 2023 to bring everyone back. Both Bruce and Tony snap with it.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp9qd81nv607n33tic0mc6",
+      "name": "Pym Particles",
+      "slug": "pym-particles",
+      "kind": "SUBSTANCE",
+      "description": "Hank Pym's shrinking and growing particles. Each trip through the Quantum Realm uses a dose, which is why the time heist had to go back for more.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp9qx91nw107n320wremrz",
+      "name": "TemPad",
+      "slug": "tempad",
+      "kind": "OBJECT",
+      "description": "The TVA's handheld time door. Opens a portal to any point in any branch; how most variants in custody slip out.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp9qxa1nw407n3tx9g43at",
+      "name": "Benatar",
+      "slug": "benatar",
+      "kind": "VEHICLE",
+      "description": "The Guardians' second ship. Tony and Nebula drift in it after Titan until Carol tows them home.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp9qxb1nw707n3nymudkt0",
+      "name": "Milano",
+      "slug": "milano",
+      "kind": "VEHICLE",
+      "description": "Peter Quill's first ship, named after a childhood crush. Wrecked on Ego's planet.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnp9rgi1s0i07n8ua7crqkc",
+      "name": "Sanctuary II",
+      "slug": "sanctuary-ii",
+      "kind": "VEHICLE",
+      "description": "Thanos's warship. The 2014 Thanos brings it through time to bomb the Avengers Compound in 2023.",
       "madeOf": []
     }
   ],
