@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db, get } from '../../lib/data';
+import { timelineData } from '../../lib/timeline-data';
+import { layoutTimeline } from '../../lib/timeline-layout';
+import { eventHref, variantHref } from '../../lib/links';
+
+// Every figure in this article comes from the current snapshot, so it stays true after each export.
+const data = timelineData();
+const L = layoutTimeline(data);
+const total = db.events.length;
+const undated = db.events.filter((e) => !e.storyDate).length;
+const tva = db.universes.find((u) => u.designation === 'outside-time');
+const tvaEvents = db.events.filter((e) => e.universe === tva?.id).length;
+const lanes = data.u.length;
+const back = L.hops.filter((h) => h.back).map((h) => ({
+  v: get.variant(h.v),
+  from: get.event(data.e[h.a].id),
+  to: get.event(data.e[h.b].id),
+}));
+const yr = (e?: { storyDate?: string; datePrecision?: string }) =>
+  !e ? '' : e.datePrecision === 'OUTSIDE_TIME' ? 'outside time' : e.storyDate ? e.storyDate.slice(0, 4).replace(/^0+/, '') : 'undated';
+---
+<Base title="Time travel is two clocks disagreeing" description="How tva.directory lays out every event in the multiverse on one line, and why the time trips draw themselves.">
+  <article class="essay">
+    <header>
+      <div class="k">Writing · Draft</div>
+      <h1>Time travel is two clocks disagreeing</h1>
+      <p class="dek">I wanted one picture of every event in the multiverse, past on the left and future on the right. It turned out there was no left. Here's what I used instead, and why the time travel ended up drawing itself.</p>
+    </header>
+
+    <figure class="clocks">
+      <svg viewBox="0 -4 760 254" role="img" aria-labelledby="fig-t">
+        <title id="fig-t">Nebula's life on two clocks: her own steps always move forward, while the universe's years jump back from 2018 to 2014 and then forward to 2023.</title>
+        <text x="20" y="34" class="lab">The universe's clock</text>
+        <line x1="20" y1="70" x2="740" y2="70" class="rail" />
+        <text x="125" y="96" class="yr" text-anchor="middle">2014</text><text x="375" y="96" class="yr" text-anchor="middle">2018</text><text x="625" y="96" class="yr" text-anchor="middle">2023</text>
+        <text x="20" y="196" class="lab">Nebula's own clock</text>
+        <line x1="20" y1="224" x2="740" y2="224" class="rail" />
+        <!-- each step of her life, joined to where it lands in the universe -->
+        <g class="map">
+          <line x1="80" y1="224" x2="330" y2="70" /><line x1="160" y1="224" x2="360" y2="70" /><line x1="240" y1="224" x2="390" y2="70" /><line x1="320" y1="224" x2="420" y2="70" />
+          <line x1="400" y1="224" x2="110" y2="70" class="hot" /><line x1="480" y1="224" x2="140" y2="70" class="hot" />
+          <line x1="560" y1="224" x2="610" y2="70" /><line x1="640" y1="224" x2="640" y2="70" />
+        </g>
+        <path d="M330 70 H420" class="life" /><path d="M140 70 Q375 110 610 70" class="life" /><path d="M610 70 H640" class="life" />
+        <path d="M420 70 Q265 -16 110 70" class="trip" /><path d="M118 62 L110 70 L121 73" class="trip-head" />
+        <text x="265" y="14" class="trip-lab" text-anchor="middle">Morag, 2014: the trip back</text>
+        <g class="dots">
+          {[330, 360, 390, 420, 110, 140, 610, 640].map((x) => <circle cx={x} cy="70" r="6" />)}
+          {[80, 160, 240, 320, 400, 480, 560, 640].map((x, i) => <><circle cx={x} cy="224" r="11" /><text x={x} y="228" text-anchor="middle">{i + 1}</text></>)}
+        </g>
+      </svg>
+      <figcaption>Her own steps never go backwards. Step 4 is the Garden in 2018; step 5 is Morag in 2014. Read along the top and the line doubles back: that jump is the time travel.</figcaption>
+    </figure>
+
+    <h2>There is no shared calendar</h2>
+    <p>The obvious x-axis is the date. It fails right away. Of the {total} events on file, {undated} have no story date at all. The Time Variance Authority has {tvaEvents} events, and none of them has a year, because the TVA sits outside time. When does Loki watch the TVA's orientation video? In years, the question has no answer.</p>
+    <p>Even dated events don't share a calendar. Lamentis-1 happens in 2077 on the Sacred Timeline, but for Loki it's a few minutes after a fight at TVA headquarters. Drawn by date, his life shatters across the board.</p>
+
+    <h2>Order, not dates</h2>
+    <p>The schema ran into this first, and settled it the same way: events need an <em>order</em>, and a date is optional. A date carries a precision (exact, year, era, unknown, outside time), so "we don't know" is never confused with "it never happened". And there are two clocks:</p>
+    <ul>
+      <li><strong>Each universe has its own.</strong> An event's <code>ordinal</code> puts it in order within its universe and means nothing outside it.</li>
+      <li><strong>Each character has their own.</strong> A participation's <code>personalOrdinal</code> puts a moment in order within one variant's life, whatever universe or year it happens in.</li>
+    </ul>
+    <p>That's what the board is built on. The x-axis isn't a date. It's columns of "this comes before that".</p>
+
+    <h2>Four rules, in order</h2>
+    <p>A small solver places all {total} events into columns, {L.ncol} of them across {lanes} universes. It adds rules in order of trust. When a rule would contradict the ones already in place, it's dropped:</p>
+    <ol>
+      <li><strong>Each universe's own order.</strong> These never conflict, because they're one ordering per lane.</li>
+      <li><strong>Story years, across universes.</strong> Something in 1945 comes before something in 2012, wherever each happens.</li>
+      <li><strong>Each character's life.</strong> If Loki goes from his arrest to the TVA, the TVA event comes after the arrest. This is what pulls the dateless lanes into place.</li>
+      <li><strong>Canon events, together.</strong> When the same fated event happens in several universes, its instances share a column if they can.</li>
+    </ol>
+
+    <h2>The steps that don't fit</h2>
+    <p>Rule 3 mostly agrees with the calendar. Of {L.hops.length} steps in characters' lives, {back.length} would break rules 1 and 2. Those get dropped and drawn as dashed lines running backwards:</p>
+    <ul class="trips">
+      {back.map(({ v, from, to }) => (
+        <li>
+          <b>{v ? <a href={variantHref(v)}>{v.name.replace(' (Earth-199999)', '')}</a> : 'Unknown'}</b>
+          <span>{from && <a href={eventHref(from)}>{from.title}</a>} <em>({yr(from)})</em> → {to && <a href={eventHref(to)}>{to.title}</a>} <em>({yr(to)})</em></span>
+        </li>
+      ))}
+    </ul>
+    <p>Every one of them is a real time trip. Nothing in the data says "time travel". The layout found them, because a life that runs backwards through the calendar <em>is</em> time travel. That's the whole idea, and the title: time travel is two clocks disagreeing.</p>
+
+    <h2>Loops</h2>
+    <p>Some trips leave a copy behind. In Endgame, the Nebula of 2023 goes back to 2014. Her 2014 self is captured, comes forward to 2023 in her place, and is killed by the Nebula who went back. Gamora is the same pattern the other way round: she dies on Vormir in 2018, and a 2014 Gamora comes forward and stays.</p>
+    <p>The schema treats each copy as its own variant, branched from the original at the event where they split. Each one gets its own clock. Both Nebulas' lives always move forward; it's only against the universe's calendar that they loop.</p>
+
+    <h2>Where it breaks</h2>
+    <ul>
+      <li><strong>Rewritten events.</strong> In Loki season 2, the Temporal Loom explodes, and then Loki goes back and changes it. The explosion still sits on the board as if it happened. The schema has no way to say "this was overwritten" yet.</li>
+      <li><strong>Canon events in one universe.</strong> Two instances in the same lane can't share a column, so they get a thread instead of a band.</li>
+      <li><strong>Quiet universes.</strong> Most universes have a handful of events, so most lanes are mostly empty.</li>
+    </ul>
+
+    <p class="cta"><a href="/timeline">See the timeline →</a> <span class="sub">The schema and the full crack log are in the <a href="https://github.com/jordanskole/tva-directory/blob/main/docs/design-notes.md">design notes</a>.</span></p>
+  </article>
+</Base>
+
+<style>
+  .essay { max-width: 720px; margin: 0 auto; padding: 40px 0 24px; font-size: 17px; line-height: 1.62; color: var(--body); }
+  .essay header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 28px; }
+  .essay h1 { font-size: clamp(38px, 6.5vw, 58px); color: var(--ink); margin: 8px 0 14px; letter-spacing: -0.01em; }
+  .dek { font-size: 19px; line-height: 1.5; margin: 0; color: var(--ink); }
+  .essay h2 { font-size: 28px; color: var(--ink); margin: 44px 0 10px; }
+  .essay p, .essay ul, .essay ol { margin: 0 0 16px; }
+  .essay li { margin: 6px 0; }
+  .essay code { font: 14px var(--mono); background: var(--tint); padding: 1px 5px; border-radius: 3px; }
+  .essay strong { color: var(--ink); }
+  .clocks { margin: 0 0 8px; }
+  .clocks svg { width: 100%; height: auto; display: block; }
+  .clocks figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .rail { stroke: var(--ink); stroke-width: 2; }
+  .lab { font: 600 14px var(--sans); fill: var(--muted); }
+  .yr { font: 500 14px var(--mono); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+  .map line { stroke: var(--rule); stroke-width: 1.5; }
+  .map .hot { stroke: var(--rust); stroke-width: 2; }
+  .life { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .trip { fill: none; stroke: var(--rust); stroke-width: 3; stroke-dasharray: 7 6; }
+  .trip-head { fill: none; stroke: var(--rust); stroke-width: 3; }
+  .trip-lab { font: 600 13px var(--sans); fill: var(--rust); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+  .dots circle { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+  .dots text { font: 600 12px var(--mono); fill: var(--ink); }
+  .trips { list-style: none; padding: 0; }
+  .trips li { display: grid; grid-template-columns: 11em 1fr; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .trips b { color: var(--ink); }
+  .trips em { font-style: normal; font: 13px var(--mono); color: var(--muted); }
+  .cta { margin-top: 36px; display: grid; gap: 6px; }
+  .cta > a { font: 700 22px var(--display); text-transform: uppercase; color: var(--rust); }
+  @media (max-width: 600px) {
+    .essay { font-size: 16px; }
+    .trips li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

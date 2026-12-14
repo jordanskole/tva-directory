@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Add new pieces here, newest first.
+const pieces = [
+  {
+    href: '/writing/two-clocks',
+    title: 'Time travel is two clocks disagreeing',
+    dek: 'How the timeline lays out every event in the multiverse, and why the time trips draw themselves.',
+    status: 'Draft',
+  },
+];
+---
+<Base title="Writing" description="Notes on modeling a multiverse: schema decisions, edge cases, and the pictures they make.">
+  <div class="head">
+    <div>
+      <div class="k">Notes from the records division</div>
+      <h1>Writing</h1>
+    </div>
+  </div>
+  <ul class="list">
+    {pieces.map((p) => (
+      <li>
+        <a href={p.href}><h2>{p.title}</h2></a>
+        <p>{p.dek}</p>
+        {p.status && <span class="chip hot">{p.status}</span>}
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 24px 0 0; max-width: 760px; }
+  .list li { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .list a { text-decoration: none; }
+  .list h2 { font-size: 30px; margin: 0 0 6px; }
+  .list p { margin: 0 0 8px; color: var(--body); }
+</style>
