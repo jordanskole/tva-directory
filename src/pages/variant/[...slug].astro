@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import WorldlineChart from '../../components/WorldlineChart.astro';
 import {
   db, get, variantsOf, participationsOf, spansOf, relationshipsOf,
   pretty, designation, when, isReal, parentsOf, type Variant,
@@ -52,6 +53,8 @@ const tone: Record<string, string> = { VILLAIN: 'var(--rust)', ANTIHERO: 'var(--
       {person && <div><span class="k">Person</span><b><a href={personHref(person)}>Real · 1218</a></b></div>}
     </div>
   </div>
+
+  <WorldlineChart v={v} />
 
   <div class="grid side">
     <div>

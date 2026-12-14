@@ -1,0 +1,142 @@
+---
+// One variant's life on the timeline: a lane for each universe they visit,
+// events in the same column order as /timeline, joined in the order they
+// lived them. A step that runs backwards is drawn as a time-travel route.
+import { get, participationsOf, designation, when, type Variant } from '../lib/data';
+import { eventHref } from '../lib/links';
+import { board } from '../lib/timeline-board';
+
+interface Props { v: Variant }
+const { v } = Astro.props;
+const { columnOf } = board();
+
+const parts = participationsOf(v.id)
+  .map((p) => ({ p, e: get.event(p.event) }))
+  .filter((x): x is { p: typeof x.p; e: NonNullable<typeof x.e> } => !!x.e && columnOf.has(x.e.id));
+const seen = new Set<string>();
+const stops = parts.filter(({ e }) => (seen.has(e.id) ? false : (seen.add(e.id), true)));
+
+// Lanes in the order this variant first reaches each universe.
+const laneIds: string[] = [];
+for (const { e } of stops) if (e.universe && !laneIds.includes(e.universe)) laneIds.push(e.universe);
+
+// Keep only the columns this variant uses, in the global order.
+const cols = [...new Set(stops.map(({ e }) => columnOf.get(e.id)!))].sort((a, b) => a - b);
+const colIx = new Map(cols.map((c, i) => [c, i]));
+
+const LABEL = 128, CW = 176, CARDW = 152, CARDH = 66, LH = 90, RULER = 28, TOP = 34, PAD = 14;
+const W = PAD * 2 + cols.length * CW, H = RULER + TOP + laneIds.length * LH + 6;
+const at = new Map(stops.map(({ e }) => [e.id, {
+  x: PAD + colIx.get(columnOf.get(e.id)!)! * CW + (CW - CARDW) / 2,
+  y: RULER + TOP + laneIds.indexOf(e.universe!) * LH + (LH - CARDH) / 2,
+}]));
+
+// Years along the top: the earliest dated event in each column, when it changes.
+let last = '';
+const ruler = cols.map((c, i) => {
+  const ys = stops.filter(({ e }) => columnOf.get(e.id) === c && e.storyDate && e.datePrecision !== 'UNKNOWN').map(({ e }) => +e.storyDate!.slice(0, 4));
+  if (!ys.length) return null;
+  const label = String(Math.min(...ys)); if (label === last) return null; last = label;
+  return { x: PAD + i * CW + (CW - CARDW) / 2, label };
+}).filter(Boolean) as { x: number; label: string }[];
+
+// The life, step by step.
+const placed = parts.filter(({ p }) => p.personalOrdinal != null);
+const R = 9;
+const paths: { d: string; back: boolean; under?: boolean; lx?: number; ly?: number }[] = [];
+for (let k = 1; k < placed.length; k++) {
+  const a = at.get(placed[k - 1].e.id)!, b = at.get(placed[k].e.id)!;
+  if (a === b) continue;
+  // Cards sitting between the two stops in the source lane would hide a straight run.
+  const blocked = stops.some(({ e }) => { const c = at.get(e.id)!; return c.y === a.y && c.x > a.x && c.x < b.x; });
+  if (b.x > a.x && blocked) {
+    // Detour through the gap under the cards, then turn into the target.
+    const lanesUsed = paths.filter((q) => q.under).length;
+    const x1 = a.x + CARDW / 2, yc = a.y + CARDH + 6 + (lanesUsed % 2) * 6, xm = b.x - 14, x2 = b.x - 2, y2 = b.y + CARDH / 2;
+    const r = Math.min(R, 5), s = Math.sign(y2 - yc) || 1;
+    const d = `M${x1} ${a.y + CARDH} V${yc - r} Q${x1} ${yc} ${x1 + r} ${yc} H${xm - r} Q${xm} ${yc} ${xm} ${yc + s * r} V${y2 - s * r} Q${xm} ${y2} ${xm + r} ${y2} H${x2}`;
+    paths.push({ d: `${d} M${x2 - 7} ${y2 - 5} L${x2} ${y2} L${x2 - 7} ${y2 + 5}`, back: false, under: true });
+  } else if (b.x > a.x) {
+    const x1 = a.x + CARDW, y1 = a.y + CARDH / 2, x2 = b.x - 2, y2 = b.y + CARDH / 2, xm = x2 - 14;
+    const r = Math.min(R, Math.abs(y2 - y1) / 2, xm - x1);
+    const s = Math.sign(y2 - y1);
+    const d = y1 === y2 ? `M${x1} ${y1} H${x2}` : `M${x1} ${y1} H${xm - r} Q${xm} ${y1} ${xm} ${y1 + s * r} V${y2 - s * r} Q${xm} ${y2} ${xm + r} ${y2} H${x2}`;
+    paths.push({ d: `${d} M${x2 - 7} ${y2 - 5} L${x2} ${y2} L${x2 - 7} ${y2 + 5}`, back: false });
+  } else {
+    const x1 = a.x + CARDW / 2 + 6, x2 = b.x + CARDW / 2 - 6, yc = Math.min(a.y, b.y) - 14;
+    const r = Math.min(R, (Math.min(a.y, b.y) - yc) / 2, Math.abs(x1 - x2) / 2);
+    const d = `M${x1} ${a.y} V${yc + r} Q${x1} ${yc} ${x1 - r} ${yc} H${x2 + r} Q${x2} ${yc} ${x2} ${yc + r} V${b.y - 2} M${x2 - 5} ${b.y - 9} L${x2} ${b.y - 2} L${x2 + 5} ${b.y - 9}`;
+    paths.push({ d, back: true, lx: (x1 + x2) / 2, ly: yc - 6 });
+  }
+}
+const trips = paths.filter((p) => p.back).length;
+const lane = (id: string) => get.universe(id);
+const short = (id: string) => {
+  const u = lane(id); if (!u) return 'Unknown';
+  return u.designation === 'outside-time' ? 'Outside time' : designation(u);
+};
+---
+{stops.length > 1 && (
+  <section class="wl">
+    <div class="wl-head">
+      <h2>On the timeline</h2>
+      <p class="sub">
+        {`${stops.length} events in ${laneIds.length} ${laneIds.length === 1 ? 'universe' : 'universes'}, in the same order as the `}<a href="/timeline">full timeline</a>.
+        {trips > 0 && <> The dashed {trips === 1 ? 'route is' : 'routes are'} where {v.name.replace(/\s*\(.*\)/, '')} travels back in time.</>}
+      </p>
+    </div>
+    <div class="wl-scroll" tabindex="0" aria-label={`${v.name}'s events on the timeline, scroll sideways`}>
+      <div class="wl-board">
+        <div class="wl-labels" style={`width:${LABEL}px;height:${H}px`}>
+          {laneIds.map((id, i) => (
+            <div class="wl-lab" style={`top:${RULER + TOP + i * LH}px;height:${LH}px`}><b>{short(id)}</b></div>
+          ))}
+        </div>
+        <div class="wl-plane" style={`width:${W}px;height:${H}px`}>
+          <svg width={W} height={H} aria-hidden="true">
+            {laneIds.map((_, i) => <rect x="0" y={RULER + TOP + i * LH} width={W} height={LH} class={i % 2 ? 'odd' : 'even'} />)}
+            {ruler.map((t) => <><line x1={t.x} x2={t.x} y1={RULER - 6} y2={H} class="tick" /><text x={t.x + 4} y={RULER - 10} class="yr">{t.label}</text></>)}
+            {paths.map((p) => <path d={p.d} class={p.back ? 'back' : 'fwd'} />)}
+            {paths.filter((p) => p.back).map((p) => <text x={p.lx} y={p.ly} text-anchor="middle" class="trip">↶ travels back</text>)}
+          </svg>
+          {stops.map(({ p, e }) => {
+            const { x, y } = at.get(e.id)!;
+            return (
+              <a class={`wl-card${p.personalOrdinal == null ? ' unplaced' : ''}${e.type === 'DEATH' ? ' death' : ''}`} href={eventHref(e)} style={`left:${x}px;top:${y}px;width:${CARDW}px;height:${CARDH}px`}>
+                <b>{e.title}</b>
+                <small>{p.personalOrdinal != null ? `#${p.personalOrdinal} · ` : 'unplaced · '}{when(e)}</small>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .wl { margin-top: 32px; }
+  .wl-head p { margin: -4px 0 12px; max-width: 80ch; }
+  .wl-scroll { overflow-x: auto; overflow-y: hidden; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--tint); }
+  .wl-board { position: relative; display: flex; width: max-content; }
+  .wl-labels { position: sticky; left: 0; z-index: 3; flex: none; background: var(--paper); border-right: 1.5px solid var(--ink); }
+  .wl-lab { position: absolute; left: 0; right: 0; display: flex; align-items: center; padding: 0 10px; border-top: 1px solid var(--rule); }
+  .wl-lab b { font: 600 16px/1.05 var(--display); text-transform: uppercase; }
+  .wl-plane { position: relative; flex: none; }
+  .wl-plane svg { position: absolute; inset: 0; overflow: visible; }
+  .even { fill: color-mix(in srgb, var(--card) 50%, transparent); }
+  .odd { fill: transparent; }
+  .tick { stroke: var(--rule); stroke-dasharray: 2 4; }
+  .yr { font: 500 12px var(--mono); fill: var(--muted); }
+  .fwd { fill: none; stroke: var(--rust); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .back { fill: none; stroke: var(--rust); stroke-width: 2.8; stroke-dasharray: 7 5; stroke-linecap: round; stroke-linejoin: round; }
+  .trip { font: 600 12px var(--sans); fill: var(--rust); paint-order: stroke; stroke: var(--tint); stroke-width: 4px; }
+  .wl-card { position: absolute; display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 7px; text-decoration: none; font-size: 12.5px; line-height: 1.25; overflow: hidden; }
+  .wl-card b { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wl-card small { font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
+  .wl-card:hover, .wl-card:focus-visible { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust); }
+  .wl-card.unplaced { border-style: dashed; }
+  .wl-card.death { background: var(--ink); color: var(--paper); }
+  .wl-card.death small { color: color-mix(in srgb, var(--paper) 70%, var(--ink)); }
+  @media (max-width: 600px) { .wl-labels { width: 92px !important; } .wl-lab b { font-size: 14px; } }
+</style>
