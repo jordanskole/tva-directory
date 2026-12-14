@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-14T20:10:14.661Z",
+    "exportedAt": "2026-12-14T20:40:30.362Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -7927,6 +7927,12 @@
       "name": "Xandar",
       "description": "Capital world of the Nova Empire and home of the Nova Corps.",
       "realmType": "PLANET"
+    },
+    {
+      "id": "cmxnqkp8v3uy807n8uevhf7vh",
+      "name": "Midgard",
+      "description": "Earth, as the Asgardians count it: one of the Nine Realms. Earth's cities and countries sit inside it.",
+      "realmType": "REALM"
     }
   ],
   "canonEvents": [
@@ -8257,6 +8263,38 @@
       "kind": "VEHICLE",
       "description": "Thanos's warship. The 2014 Thanos brings it through time to bomb the Avengers Compound in 2023.",
       "madeOf": []
+    },
+    {
+      "id": "cmxnqk7313pd307n38qefekzh",
+      "name": "Space Stone",
+      "slug": "space-stone",
+      "kind": "OBJECT",
+      "description": "The blue stone. Spent most of its history sealed inside the Tesseract, which is how Earth ended up with it.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnqk7343pd807n30okirin6",
+      "name": "Loki's Scepter",
+      "slug": "lokis-scepter",
+      "kind": "OBJECT",
+      "description": "The staff Thanos gave Loki for the 2012 invasion. The Mind Stone sat in its tip until HYDRA's experiments and Ultron's body got it out.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnqk7363pdd07n3t6alm0ef",
+      "name": "The Orb",
+      "slug": "the-orb",
+      "kind": "OBJECT",
+      "description": "The metal sphere that sealed the Power Stone in its vault on Morag. Opening it the wrong way is fatal.",
+      "madeOf": []
+    },
+    {
+      "id": "cmxnqk7ne3pdq07n3scifqy9c",
+      "name": "Eye of Agamotto",
+      "slug": "eye-of-agamotto",
+      "kind": "OBJECT",
+      "description": "The amulet the Masters of the Mystic Arts use to keep the Time Stone. Strange gives it up to Thanos on Titan.",
+      "madeOf": []
     }
   ],
   "citations": [
@@ -8343,6 +8381,26 @@
         {
           "type": "Macguffin",
           "id": "cmxnp9rgi1s0i07n8ua7crqkc"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnqk7313pd307n38qefekzh"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnqk7343pd807n30okirin6"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnqk7363pdd07n3t6alm0ef"
+        },
+        {
+          "type": "Macguffin",
+          "id": "cmxnqk7ne3pdq07n3scifqy9c"
+        },
+        {
+          "type": "Realm",
+          "id": "cmxnqkp8v3uy807n8uevhf7vh"
         }
       ]
     },
