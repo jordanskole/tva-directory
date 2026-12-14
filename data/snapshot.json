@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-14T20:40:30.362Z",
+    "exportedAt": "2026-12-14T21:31:23.923Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -7867,7 +7867,8 @@
     },
     {
       "id": "cmxl8w2zcd29607k97wd66d49",
-      "name": "New York Sanctum",
+      "name": "Sanctum Sanctorum",
+      "description": "The New York Sanctum, at 177A Bleecker Street in Greenwich Village. One of three sanctums shielding Earth, and Strange's home. In 2012 it is still the Ancient One's, which is how Bruce ends up talking timelines with her on its roof instead of finding Strange.",
       "realmType": "PLACE",
       "parent": "cmxl4y5f2anpt07lkr3xuxmku"
     },
