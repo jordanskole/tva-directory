@@ -1,0 +1,302 @@
+---
+import Base from '../layouts/Base.astro';
+import { timelineData } from '../lib/timeline-data';
+
+// Escape "<" so no title can close the script tag early.
+const json = JSON.stringify(timelineData()).replace(/</g, '\\u003c');
+---
+<Base title="Timeline" description="Every event in every universe, past to future, with each character's life drawn as a line between them.">
+  <div id="tl">
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Multiverse timeline</h1>
+      <p class="lede">Every event on file, past on the left, future on the right. Each universe keeps its own clock, so columns are order, not dates: story years line up across lanes, and characters' lives pull the timeless lanes into place.</p>
+    </div>
+    <div class="key">
+      <span><svg width="34" height="12"><path d="M2 9 Q17 1 30 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 2 L31 6 L25 9" fill="none" stroke="currentColor" stroke-width="2"/></svg>a life, in order</span>
+      <span><svg width="34" height="12"><path d="M30 9 Q17 1 4 6" fill="none" stroke="var(--rust)" stroke-width="2.4" stroke-dasharray="5 4"/></svg>time travel</span>
+      <span><svg width="14" height="14"><rect x="3" y="0" width="8" height="14" rx="2" fill="var(--mustard)" opacity=".5"/></svg>canon event</span>
+      <span><svg width="34" height="12"><path d="M2 2 Q8 11 30 10" fill="none" stroke="var(--olive)" stroke-width="3"/></svg>branch</span>
+    </div>
+  </div>
+  <div class="ctl">
+    <div class="chips" id="chips" aria-label="Show a character's worldline"></div>
+    <div class="seg" id="seg" role="group" aria-label="Line style"><span>Lines</span><button data-s="metro">Metro</button><button data-s="curve">Curve</button><button data-s="arc">Arc</button></div>
+    <div class="jump" id="jump"><span>Jump</span></div>
+  </div>
+</div>
+
+<div class="scroller" id="scroller" tabindex="0" aria-label="Timeline, scroll sideways">
+  <div class="board" id="board">
+    <div class="labels" id="labels"></div>
+    <div class="plane" id="plane"></div>
+  </div>
+</div>
+
+<div class="band">
+  <section class="case" id="tl-case" aria-live="polite"></section>
+  <p class="foot" id="tl-foot"></p>
+</div>
+
+  </div>
+  <script type="application/json" id="tl-data" set:html={json} />
+</Base>
+
+<style is:global>
+#tl{--bg:var(--paper)}
+#tl{margin-inline:calc(50% - 50vw)}
+#tl h1{font:700 clamp(32px,5vw,46px)/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:0}
+#tl *{box-sizing:border-box;min-width:0}
+#tl .chip{text-transform:none;letter-spacing:normal;white-space:nowrap}
+#tl .jump span,#tl .seg span{flex:none}
+#tl .band{padding-block:20px 14px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+#tl .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px}
+#tl .lede{margin:6px 0 0;color:var(--muted);max-width:62ch;font-size:14px}
+#tl .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+#tl .key svg{vertical-align:-3px;margin-right:6px}
+#tl .ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:12px}
+#tl .chips{display:flex;flex-wrap:wrap;gap:6px}
+#tl .chip{font:500 13px 'IBM Plex Sans',sans-serif;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px 5px 9px;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:7px}
+#tl .chip i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+#tl .chip[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+#tl .chip[aria-pressed=true] i{background:var(--c)}
+#tl .chip:focus-visible,#tl .jump button:focus-visible,#tl .card:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#tl .seg{display:flex;align-items:center;gap:0;font:13px 'IBM Plex Mono',monospace;color:var(--muted)}
+#tl .seg span{margin-right:6px}
+#tl .seg button{font:500 13px 'IBM Plex Sans',sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--rule);padding:5px 11px;min-height:32px;cursor:pointer;margin-left:-1px}
+#tl .seg button:first-of-type{border-radius:4px 0 0 4px}.seg button:last-of-type{border-radius:0 4px 4px 0}
+#tl .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tl .seg button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#tl .jump{display:flex;gap:4px;align-items:center;font:13px 'IBM Plex Mono',monospace;color:var(--muted)}
+#tl .jump button{font:500 13px 'IBM Plex Mono',monospace;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:4px;padding:4px 8px;cursor:pointer;min-height:32px}
+#tl .scroller{overflow-x:auto;overflow-y:hidden;border-block:1px solid var(--rule);background:var(--tint);scroll-behavior:smooth;overscroll-behavior-x:contain}
+#tl .board{position:relative;display:flex;width:max-content}
+#tl .labels{position:sticky;left:0;z-index:5;flex:none;background:var(--bg);border-right:1.5px solid var(--ink);box-shadow:4px 0 8px -6px rgba(0,0,0,.25)}
+#tl .lab{position:absolute;left:0;right:0;padding:0 10px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--rule)}
+#tl .lab b{font:600 16px/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tl .lab span{font-size:12px;color:var(--muted);line-height:1.25;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tl .lab.real{background:color-mix(in srgb,var(--olive) 12%,var(--bg))}
+#tl .plane{position:relative;flex:none}
+#tl .plane>svg{position:absolute;inset:0;overflow:visible}
+#tl .card{position:absolute;background:var(--card);border:1.5px solid var(--ink);border-radius:7px;padding:6px 8px;font-size:12.5px;line-height:1.25;cursor:pointer;text-align:left;color:var(--ink);font-family:inherit;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:opacity .15s}
+#tl .card b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tl .card small{font:11px 'IBM Plex Mono',monospace;color:var(--muted);white-space:nowrap}
+#tl .card.death{background:var(--ink);color:var(--bg)}.card.death small{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+#tl .card.travel{border-color:var(--rust);border-width:2px}
+#tl .card.on{box-shadow:0 0 0 3px var(--rust)}
+#tl .dim .card:not(.hot){opacity:.35}
+#tl .arrows path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tl .arrows .back{stroke-dasharray:6 5;stroke-width:2.6}
+#tl .arrows text{font:600 12px 'IBM Plex Sans',sans-serif;paint-order:stroke;stroke:var(--tint);stroke-width:4px}
+#tl .ruler text{font:500 12px 'IBM Plex Mono',monospace;fill:var(--muted)}
+#tl .case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 40px;padding-top:18px}
+#tl .case h2{font:700 28px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:4px 0 8px}
+#tl .case .meta{font:13px 'IBM Plex Mono',monospace;color:var(--muted)}
+#tl .case ul{list-style:none;padding:0;margin:0}
+#tl .case li{padding:7px 0;border-bottom:1px solid var(--rule);display:flex;gap:10px;justify-content:space-between}
+#tl .case li em{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
+#tl .case a{color:var(--rust)}
+#tl .foot{font-size:13px;color:var(--muted)}
+@media(max-width:700px){#tl .case{grid-template-columns:minmax(0,1fr)}#tl .key{display:none}#tl .ctl{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}#tl .chips,#tl .jump,#tl .seg{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#tl .chip,#tl .jump button{flex:none;white-space:nowrap}#tl .lede{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#tl .scroller{scroll-behavior:auto}#tl .card{transition:none}}
+</style>
+
+<script>
+// @ts-nocheck
+import { layoutTimeline } from '../lib/timeline-layout';
+const d = JSON.parse(document.getElementById('tl-data').textContent);
+const L = layoutTimeline(d);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const byId = (arr) => new Map(arr.map(x => [x.id, x]));
+const U = byId(d.u), V = byId(d.v), C = byId(d.c), MED = byId(d.m);
+
+// Lane order: the TVA above time, the Sacred Timeline and its branches, other universes, our world last.
+const count = new Map(); d.e.forEach(e => count.set(e.u, (count.get(e.u) || 0) + 1));
+const rank = u => u.d === 'outside-time' ? 0 : u.d === 'earth-199999' ? 1 : u.b ? 2 : u.k === 'REAL_WORLD' ? 9 : u.k === 'MYTHOLOGY' ? 3 : 5;
+const lanes = [...d.u].sort((a, b) => rank(a) - rank(b) || count.get(b.id) - count.get(a.id));
+const laneIx = new Map(lanes.map((u, i) => [u.id, i]));
+const short = u => u.d.startsWith('earth-') ? 'Earth-' + u.d.slice(6) : u.d === 'outside-time' ? 'Outside time' : u.b ? 'Branch: ' + u.d.slice(7).replace(/-/g, ' ') : u.n.replace(/\s*\(.*\)/, '').replace(/'s (escape |origin )?branch$/i, ' branch').replace(/ universe$/i, '');
+const sub = u => u.d.startsWith('earth-') ? u.n.replace(/\s*\(.*\)/, '') : u.b ? 'branch of ' + short(U.get(u.b)) : (u.k || '').toLowerCase().replace(/_/g, ' ');
+
+const narrow = matchMedia('(max-width:600px)').matches;
+const LW = narrow ? 104 : 150, CW = narrow ? 150 : 170, CARDW = CW - 22, CARDH = 66, RULER = 34, PAD = 16;
+// Busy universes get room; quiet ones (three events or fewer) get a slimmer lane.
+const laneH = lanes.map(u => count.get(u.id) > 3 ? 92 : 78);
+const laneY = laneH.reduce((acc, h, i) => (acc.push(i ? acc[i - 1] + laneH[i - 1] : RULER), acc), []);
+const W = L.ncol * CW + PAD * 2, H = laneY.at(-1) + laneH.at(-1) + 8;
+const pos = d.e.map((e, i) => { const k = laneIx.get(e.u); return { x: PAD + L.col[i] * CW + 11, y: laneY[k] + (laneH[k] - CARDH) / 2, e, i }; });
+
+const labels = document.getElementById('labels'), plane = document.getElementById('plane'), board = document.getElementById('board');
+labels.style.cssText = `width:${LW}px;height:${H}px`;
+plane.style.cssText = `width:${W}px;height:${H}px`;
+labels.innerHTML = `<div class="lab" style="top:0;height:${RULER}px;border:0"><span>story year</span></div>` + lanes.map((u, i) =>
+  `<div class="lab${u.k === 'REAL_WORLD' ? ' real' : ''}" style="top:${laneY[i]}px;height:${laneH[i]}px"><b>${esc(short(u))}</b><span>${esc(sub(u))}</span></div>`).join('');
+
+// Ruler: the story year of each column, shown when it changes.
+const colYear = Array.from({ length: L.ncol }, () => []);
+d.e.forEach((e, i) => { if (e.y != null && e.pr !== 'UNKNOWN') colYear[L.col[i]].push(e.y); });
+let lastLab = '';
+const ticks = colYear.map((ys, c) => {
+  if (!ys.length) return '';
+  const lab = String(Math.min(...ys)); if (lab === lastLab) return ''; lastLab = lab;
+  return `<line x1="${PAD + c * CW}" x2="${PAD + c * CW}" y1="${RULER - 8}" y2="${H}" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="${PAD + c * CW + 4}" y="${RULER - 12}">${esc(lab)}</text>`;
+}).join('');
+
+const laneBg = lanes.map((u, i) => `<rect x="0" y="${laneY[i]}" width="${W}" height="${laneH[i]}" fill="${i % 2 ? 'transparent' : 'color-mix(in srgb, var(--card) 45%, transparent)'}"/>` +
+  (u.k === 'REAL_WORLD' ? `<rect x="0" y="${laneY[i]}" width="${W}" height="${laneH[i]}" fill="color-mix(in srgb, var(--olive) 10%, transparent)"/><line x1="0" x2="${W}" y1="${laneY[i]}" y2="${laneY[i]}" stroke="var(--olive)" stroke-width="2"/>` : '')).join('');
+
+// Canon events: aligned instances get one tall band; the rest a thread between them.
+let canon = '';
+for (const [c, is] of L.canon) {
+  if (is.length < 2) continue;
+  const ps = is.map(i => pos[i]).sort((a, b) => a.y - b.y);
+  if (L.aligned.has(c)) {
+    canon += `<rect x="${ps[0].x - 6}" y="${ps[0].y - 16}" width="${CARDW + 12}" height="${ps.at(-1).y - ps[0].y + CARDH + 22}" rx="10" fill="var(--mustard)" opacity=".28"/><text x="${ps[0].x}" y="${ps[0].y - 4}" style="font:600 11px 'IBM Plex Sans';fill:var(--muted)">canon: ${esc(C.get(c)?.n)}</text>`;
+  } else for (let k = 1; k < ps.length; k++) {
+    const a = ps[k - 1], b = ps[k];
+    canon += `<path d="M${a.x + CARDW / 2} ${a.y + CARDH} C${a.x + CARDW / 2} ${a.y + CARDH + 40} ${b.x + CARDW / 2} ${b.y - 40} ${b.x + CARDW / 2} ${b.y}" fill="none" stroke="var(--mustard)" stroke-width="4" opacity=".3" stroke-linecap="round"><title>canon: ${esc(C.get(c)?.n)}</title></path>`;
+  }
+}
+
+// Branches: from the event that made the branch to the branch's first event.
+let branches = '';
+for (const u of lanes) {
+  if (!u.b) continue;
+  const first = pos.filter(p => p.e.u === u.id).sort((a, b) => a.x - b.x)[0]; if (!first) continue;
+  const via = d.p.filter(p => p.e === first.e.id).map(p => V.get(p.v)?.be).find(Boolean);
+  const from = pos.find(p => p.e.id === via); if (!from) continue;
+  const x1 = from.x + CARDW / 2, y1 = from.y + CARDH, x2 = first.x, y2 = first.y + CARDH / 2;
+  branches += `<path d="M${x1} ${y1} C${x1} ${y2} ${x1} ${y2} ${x2} ${y2}" fill="none" stroke="var(--olive)" stroke-width="4" stroke-linecap="round"/>`;
+}
+
+plane.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"><g>${laneBg}</g><g class="ruler">${ticks}</g><g>${canon}</g><g>${branches}</g></svg><svg class="arrows" id="arrows" width="${W}" height="${H}" aria-hidden="true" style="pointer-events:none"></svg>` +
+  pos.map(p => {
+    const cls = p.e.ty === 'DEATH' ? 'death' : p.e.ty === 'TIME_TRAVEL' || p.e.ty === 'BRANCHING' ? 'travel' : '';
+    const when = p.e.pr === 'OUTSIDE_TIME' ? 'outside time' : p.e.y != null ? (p.e.pr === 'ERA' ? 'c. ' : '') + p.e.y : 'undated';
+    return `<button class="card ${cls}" data-i="${p.i}" style="left:${p.x}px;top:${p.y}px;width:${CARDW}px;height:${CARDH}px"><b>${esc(p.e.t)}</b><small>${esc(when)} · ${esc(p.e.ty.toLowerCase().replace(/_/g, ' '))}</small></button>`;
+  }).join('');
+
+// Worldlines, drawn like Plot's arrow mark: a circular arc with a bend, open head.
+const PALETTE = ['#c4441b', '#2f6db5', '#3f8a4a', '#9a4fb0', '#c99a2e', '#1b8a8a'];
+const lives = new Map(); for (const h of L.hops) (lives.get(h.v) || lives.set(h.v, []).get(h.v)).push(h);
+const people = [...lives.keys()].sort((a, b) => lives.get(b).length - lives.get(a).length);
+const colorOf = new Map(people.map((v, k) => [v, PALETTE[k % PALETTE.length]]));
+const shown = new Set(people.slice(0, 3));
+function arc(x1, y1, x2, y2, bendDeg, maxRise) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+  // Cap the arc's rise so a long jump doesn't sweep across every lane.
+  const cap = (maxRise ?? 34) * 4 / len, b = Math.sign(bendDeg) * Math.min(Math.abs(bendDeg) * Math.PI / 180, cap);
+  const r = len / (2 * Math.sin(Math.abs(b))), sweep = b > 0 ? 1 : 0;
+  const ang = Math.atan2(dy, dx) - b, hl = 9;
+  const head = `M${x2 - hl * Math.cos(ang - .45)} ${y2 - hl * Math.sin(ang - .45)} L${x2} ${y2} L${x2 - hl * Math.cos(ang + .45)} ${y2 - hl * Math.sin(ang + .45)}`;
+  return `M${x1} ${y1} A${Math.abs(r)} ${Math.abs(r)} 0 0 ${sweep} ${x2} ${y2} ${head}`;
+}
+// Three ways to draw a step in someone's life. Metro: straight runs with rounded
+// turns, each person on their own track. Curve: an S-shaped Bezier. Arc: Plot's bend.
+let style = 'metro';
+try { style = localStorage.getItem('tl-lines') || 'metro'; } catch {}
+const R = 9;
+function elbow(x1, y1, xm, y2, x2) {
+  if (Math.abs(y2 - y1) < 1) return `M${x1} ${y1} H${x2}`;
+  const r = Math.min(R, Math.abs(y2 - y1) / 2, Math.abs(xm - x1), Math.abs(x2 - xm) || R), s = Math.sign(y2 - y1);
+  return `M${x1} ${y1} H${xm - r} Q${xm} ${y1} ${xm} ${y1 + s * r} V${y2 - s * r} Q${xm} ${y2} ${xm + r} ${y2} H${x2}`;
+}
+function backRoute(x1, y1, yc, x2, y2) {
+  // Up out of the card, back along a channel, down into the target.
+  const r = Math.min(R, Math.abs(y1 - yc) / 2, Math.abs(x1 - x2) / 2);
+  return `M${x1} ${y1} V${yc + r} Q${x1} ${yc} ${x1 - r} ${yc} H${x2 + r} Q${x2} ${yc} ${x2} ${yc + r} V${y2}`;
+}
+const headRight = (x, y) => `M${x - 7} ${y - 5} L${x} ${y} L${x - 7} ${y + 5}`;
+const headDown = (x, y) => `M${x - 5} ${y - 7} L${x} ${y} L${x + 5} ${y - 7}`;
+function drawArrows(extra) {
+  const set = [...new Set([...shown, ...(extra || [])])];
+  let out = '';
+  set.forEach((v, k) => {
+    const col = colorOf.get(v) || 'var(--ink)', off = (k - (set.length - 1) / 2) * 5;
+    for (const h of lives.get(v) || []) {
+      const a = pos[h.a], b = pos[h.b];
+      if (h.back) {
+        const name = esc(V.get(v)?.n.replace(/\s*\(.*\)/, ''));
+        if (style === 'arc') {
+          const x1 = a.x + CARDW / 2, x2 = b.x + CARDW / 2, y1 = a.y, y2 = b.y - 2;
+          const room = Math.max(24, Math.min(y1, y2) - 18), rise = Math.min(Math.abs(x1 - x2) * .19, room);
+          out += `<path class="back" d="${arc(x1, y1, x2, y2, -42, room)}" stroke="${col}"/><text x="${(x1 + x2) / 2}" y="${Math.max(14, Math.min(y1, y2) - rise - 6)}" text-anchor="middle" fill="${col}">↶ ${name} travels back</text>`;
+        } else {
+          const x1 = a.x + CARDW / 2 + off, x2 = b.x + CARDW / 2 + off, yc = Math.min(a.y, b.y) - 7 + off * .6;
+          out += `<path class="back" d="${backRoute(x1, a.y, yc, x2, b.y - 2)} ${headDown(x2, b.y - 2)}" stroke="${col}"/><text x="${(x1 + x2) / 2}" y="${yc - 5}" text-anchor="middle" fill="${col}">↶ ${name} travels back</text>`;
+        }
+        continue;
+      }
+      const x1 = a.x + CARDW, x2 = b.x - 3, y1 = a.y + CARDH / 2 + off, y2 = b.y + CARDH / 2 + off;
+      let d;
+      if (style === 'arc') d = arc(x1, y1, x2, y2, y2 === y1 ? 18 : 14);
+      else if (style === 'curve') { const m = Math.max(30, (x2 - x1) / 2); d = `M${x1} ${y1} C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2} ${headRight(x2, y2)}`; }
+      else d = `${elbow(x1, y1, x2 - 14 - k * 4, y2, x2)} ${headRight(x2, y2)}`;
+      out += `<path d="${d}" stroke="${col}"/>`;
+    }
+  });
+  document.getElementById('arrows').innerHTML = out;
+}
+
+const chips = document.getElementById('chips');
+chips.innerHTML = people.map(v => `<button class="chip" style="--c:${colorOf.get(v)}" data-v="${v}" aria-pressed="${shown.has(v)}"><i></i>${esc(V.get(v)?.n.replace(' (Earth-199999)', ''))}</button>`).join('');
+chips.addEventListener('click', ev => {
+  const b = ev.target.closest('.chip'); if (!b) return;
+  const v = b.dataset.v; shown.has(v) ? shown.delete(v) : shown.add(v);
+  b.setAttribute('aria-pressed', shown.has(v)); drawArrows();
+});
+
+// Hover a card: light up everyone in it and their lives. Click: open its case file.
+const hotFor = i => new Set(d.p.filter(p => p.e === d.e[i].id).map(p => p.v));
+plane.addEventListener('pointerover', ev => {
+  const c = ev.target.closest('.card'); if (!c) return;
+  const vs = hotFor(+c.dataset.i), evs = new Set([+c.dataset.i]);
+  for (const v of vs) for (const h of lives.get(v) || []) { evs.add(h.a); evs.add(h.b); }
+  plane.querySelectorAll('.card').forEach(el => el.classList.toggle('hot', evs.has(+el.dataset.i)));
+  board.classList.add('dim'); drawArrows(vs);
+});
+plane.addEventListener('pointerleave', () => { board.classList.remove('dim'); drawArrows(); });
+plane.addEventListener('click', ev => { const c = ev.target.closest('.card'); if (c) select(+c.dataset.i); });
+
+function select(i) {
+  const e = d.e[i], u = U.get(e.u);
+  plane.querySelectorAll('.card.on').forEach(el => el.classList.remove('on'));
+  plane.querySelector(`.card[data-i="${i}"]`)?.classList.add('on');
+  const ps = d.p.filter(p => p.e === e.id);
+  const src = MED.get(e.s);
+  document.getElementById('tl-case').innerHTML = `<div>
+      <div class="meta">${esc(short(u))} · ${esc(e.pr === 'OUTSIDE_TIME' ? 'outside time' : e.y ?? 'undated')} · ordinal ${esc(e.o ?? '—')} · column ${L.col[i] + 1}</div>
+      <h2>${esc(e.t)}</h2>
+      ${e.ds ? `<p>${esc(e.ds)}</p>` : ''}
+      ${e.c ? `<p class="meta">Instance of canon event: ${esc(C.get(e.c)?.n)}</p>` : ''}
+      ${src ? `<p class="meta">Seen in ${esc(src.t)}${src.y ? ' (' + esc(src.y) + ')' : ''}</p>` : ''}
+      <p><a href="/event/${encodeURIComponent(e.id)}">Open the case file →</a></p>
+    </div><div><div class="meta">${ps.length} on file</div><ul>${ps.map(p => {
+      const v = V.get(p.v); const home = v && v.u !== e.u ? ' · from ' + short(U.get(v.u)) : '';
+      return `<li><span>${esc(v?.n ?? p.l)}</span><em>${esc([p.r, p.po != null ? 'their #' + p.po : '', home.slice(3)].filter(Boolean).join(' · '))}</em></li>`;
+    }).join('') || '<li><em>No participants yet</em></li>'}</ul></div>`;
+}
+
+// Jump buttons land on the first column at or after a story year.
+const scroller = document.getElementById('scroller');
+const jumpTo = c => scroller.scrollTo({ left: Math.max(0, PAD + c * CW - 40) });
+const firstCol = y => { for (let c = 0; c < L.ncol; c++) if (colYear[c].some(v => v >= y)) return c; return L.ncol - 1; };
+const jump = document.getElementById('jump');
+for (const [lab, y] of [['965', 0], ['1890s', 1890], ['1940s', 1940], ['2012', 2012], ['2018', 2018], ['2023', 2023]]) {
+  const b = document.createElement('button'); b.textContent = lab; b.onclick = () => jumpTo(firstCol(y)); jump.append(b);
+}
+const end = document.createElement('button'); end.textContent = 'end →'; end.onclick = () => jumpTo(L.ncol); jump.append(end);
+scroller.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); scroller.scrollBy({ left: (ev.key === 'ArrowRight' ? 1 : -1) * CW * 3 }); } });
+
+const seg = document.getElementById('seg');
+const paintSeg = () => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === style));
+seg.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; style = b.dataset.s; try { localStorage.setItem('tl-lines', style); } catch {} paintSeg(); drawArrows(); });
+paintSeg();
+drawArrows();
+const start = d.e.findIndex(e => /time heist/i.test(e.t));
+select(start >= 0 ? start : 0);
+jumpTo(Math.max(0, L.col[start >= 0 ? start : 0] - 2));
+document.getElementById('tl-foot').textContent = `${d.e.length} events in ${lanes.length} universes, laid out in ${L.ncol} columns. ${L.hops.filter(h => h.back).length} of ${L.hops.length} worldline steps run backwards: those are the time travel. Snapshot ${d.exported.slice(0, 10)}.`;
+
+</script>

@@ -44,6 +44,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 15px/1.5 var(--sans);
+  overflow-x: clip;
 }
 a { color: inherit; text-decoration-color: var(--rust); text-underline-offset: 3px; }
 a:hover { color: var(--rust); }
