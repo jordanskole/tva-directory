@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-13T22:34:15.970Z",
+    "exportedAt": "2026-12-14T19:15:48.278Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -171,6 +171,15 @@
         "Real world"
       ],
       "description": "The real world, per Marvel's official designation. Marvel heroes are fiction here. Every Media record is made here."
+    },
+    {
+      "id": "cmxmfqhiub4zr07lka2obkohs",
+      "name": "A.D. Doug's Branch",
+      "designation": "branch-ad-doug",
+      "kind": "BRANCH",
+      "aliases": [],
+      "description": "The branch O.B. came from: 1994 Pasadena, where he is A.D. Doug, a Caltech physics teacher and failed sci-fi author. The Loom's explosion resets him here.",
+      "branchedFrom": "cmxl4xrnsahu807k97hx513h4"
     }
   ],
   "characters": [
@@ -625,6 +634,25 @@
       "name": "Ravonna Renslayer",
       "slug": "ravonna-renslayer",
       "description": "TVA judge. After He Who Remains dies, she and Miss Minutes try to install his variant Victor Timely in his place."
+    },
+    {
+      "id": "cmxmfqn6bb54407lk0mt9amzq",
+      "name": "Ouroboros",
+      "slug": "ouroboros",
+      "description": "\"O.B.\" The TVA's technician and author of its Handbook. Back on his own branch he is A.D. Doug."
+    },
+    {
+      "id": "cmxmfqsf7b6u107k9phhk0n0b",
+      "name": "Ke Huy Quan",
+      "slug": "ke-huy-quan",
+      "description": "Plays Ouroboros in Loki season 2.",
+      "person": "cmxmfqsf7b6u007k9aslec0d2"
+    },
+    {
+      "id": "cmxmoe4kbl60107lkq2f7647h",
+      "name": "Nebula",
+      "slug": "nebula",
+      "description": "Thanos's adopted daughter, rebuilt piece by piece into a cyborg. Two of her meet in 2023, and only one leaves."
     }
   ],
   "people": [
@@ -662,6 +690,12 @@
       "name": "Kevin Feige",
       "born": "1973-06-02",
       "character": "cmxlcjpmafagl07k9arwhejk7"
+    },
+    {
+      "id": "cmxmfqsf7b6u007k9aslec0d2",
+      "name": "Ke Huy Quan",
+      "born": "1971-08-20",
+      "character": "cmxmfqsf7b6u107k9phhk0n0b"
     }
   ],
   "variants": [
@@ -673,6 +707,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "FLUID",
       "type": [],
       "character": "cmxl4yrshaidt07k9oylkuq1q",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -685,6 +720,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "FLUID",
       "type": [],
       "character": "cmxl4yrshaidt07k9oylkuq1q",
       "universe": "cmxl4xrnsahu807k97hx513h4",
@@ -699,6 +735,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl4yrshaidt07k9oylkuq1q",
       "universe": "cmxl4xz78anlr07lkigtnwths",
@@ -713,6 +750,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "FLUID",
       "type": [],
       "character": "cmxl4yrshaidt07k9oylkuq1q",
       "universe": "cmxl4xz7aanlw07lkrk92dxff",
@@ -727,6 +765,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "FLUID",
       "type": [],
       "character": "cmxl4yrshaidt07k9oylkuq1q",
       "universe": "cmxl4xrnuahue07k9q6o63w9o"
@@ -739,6 +778,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4yrsiaidw07k92xcafvay",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -751,6 +791,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4yrsjaidz07k95hk7kudd",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -763,6 +804,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4yrsjaidz07k95hk7kudd",
       "universe": "cmxl4xrnuahue07k9q6o63w9o"
@@ -775,6 +817,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4yrsjaie207k9ks4dn8ui",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -787,6 +830,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl4yrsjaie207k9ks4dn8ui",
       "universe": "cmxl4xrnuahue07k9q6o63w9o"
@@ -799,6 +843,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4yrskaie507k9vf5m743v",
       "universe": "cmxl4xrnuahue07k9q6o63w9o"
@@ -811,6 +856,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl4ysdeao1z07lk9ud3r4tn",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -823,6 +869,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4ysdfao2207lk8meoa3o1",
       "universe": "cmxl4xrnuahuh07k9aii5mxjo"
@@ -835,6 +882,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4ysdfao2507lkvui0a4cf",
       "universe": "cmxl4xrnuahuh07k9aii5mxjo"
@@ -847,6 +895,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl4ysdgao2807lknwzp5dln",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -859,6 +908,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4ysdgao2b07lk0ylpcqrx",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -871,6 +921,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4ywhbaigh07k90pc0gnoj",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -883,6 +934,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6jthqbnis07k9veofhh3o",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -895,6 +947,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6jthrbniv07k9ie9kxico",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -944,6 +997,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6ju2cbsz807lkn02w1u4w",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -957,6 +1011,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6ju2cbsz807lkn02w1u4w",
       "universe": "cmxl6jm30bsiq07lkd07cqgef"
@@ -970,6 +1025,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6ju2cbsz807lkn02w1u4w",
       "universe": "cmxl6jm30bsit07lk26roc9sd"
@@ -983,6 +1039,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6ju2dbszb07lk10g8tn53",
       "universe": "cmxl6jm31bsiw07lk4re5i1kb"
@@ -996,6 +1053,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl6ju2ebsze07lk3mka2ght",
       "universe": "cmxl6jm32bsiz07lkzoq373vq"
@@ -1008,6 +1066,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl6ju2ebsze07lk3mka2ght",
       "universe": "cmxl6jm30bsit07lk26roc9sd"
@@ -1021,6 +1080,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6ju2ebszh07lkw2cxalew",
       "universe": "cmxl6jm30bsiq07lkd07cqgef"
@@ -1034,6 +1094,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6ju2fbszk07lk3b1yrhjt",
       "universe": "cmxl6jm30bsit07lk26roc9sd"
@@ -1046,6 +1107,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl6junmbszp07lkzmunnvy7",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1058,6 +1120,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6junnbszs07lkfrovobke",
       "universe": "cmxl6jm30bsiq07lkd07cqgef"
@@ -1070,6 +1133,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl6junobszv07lkwfkd3c39",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1083,6 +1147,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6junpbt0107lk313dnshg",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1121,6 +1186,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl78mtsc29l07k9sfy996hu",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1134,6 +1200,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl78mttc29o07k91717wvh7",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1146,6 +1213,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl4yrsiaidw07k92xcafvay",
       "universe": "cmxl4xrnuahue07k9q6o63w9o"
@@ -1158,6 +1226,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl78rfcc2c607k99erb2x9h",
       "universe": "cmxl4xrnuahue07k9q6o63w9o"
@@ -1183,6 +1252,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl78rfec2cc07k9v9rtkk3r",
       "universe": "cmxl6jm31bsiw07lk4re5i1kb"
@@ -1196,6 +1266,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6ju2cbsz807lkn02w1u4w",
       "universe": "cmxl6jm32bsiz07lkzoq373vq"
@@ -1209,6 +1280,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl8w45ld2a807k9zpbsof97",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1221,6 +1293,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl8w45md2ab07k9gfy47y4w",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1233,6 +1306,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl8w45nd2ae07k9otodf28i",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1246,6 +1320,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl8w45nd2ae07k9otodf28i",
       "universe": "cmxl8vx3ud6sd07lkrsqyw3u5"
@@ -1270,6 +1345,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl8w45od2ak07k9w9r54pbm",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1282,6 +1358,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl8wc03d78d07lk21mk88n6",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1294,6 +1371,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl8wc03d78g07lkkqkn1pci",
       "universe": "cmxl8w2zbd29007k9ilw1hgnb"
@@ -1307,6 +1385,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl8wc04d78j07lkom6i27jb",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1319,6 +1398,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl8wc04d78j07lkom6i27jb",
       "universe": "cmxl8vx3ud6sd07lkrsqyw3u5"
@@ -1331,6 +1411,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6junpbt0107lk313dnshg",
       "universe": "cmxl8vx3ud6sd07lkrsqyw3u5"
@@ -1343,6 +1424,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6junpbt0107lk313dnshg",
       "universe": "cmxl8vx3vd6sg07lky1qmzuq7"
@@ -1355,6 +1437,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl6junpbt0107lk313dnshg",
       "universe": "cmxl8vx3vd6sj07lkulr68rx5"
@@ -1367,6 +1450,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl8w45od2ak07k9w9r54pbm",
       "universe": "cmxl4xrnsahu807k97hx513h4",
@@ -1381,6 +1465,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl9ozjydozg07lkt26urym3",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1394,6 +1479,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl9ozjydozg07lkt26urym3",
       "universe": "cmxl8vx3ud6sd07lkrsqyw3u5"
@@ -1407,6 +1493,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl9ozjzdozj07lk7gapvx15",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1419,6 +1506,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl9ozk0dozm07lk2eob7zm2",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1432,6 +1520,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl9ozk1dozp07lk2w6cnjif",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1445,6 +1534,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl9ozk1dozs07lkqeicas02",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1458,6 +1548,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxl9p05tdk8z07k9b7bltk2d",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1470,6 +1561,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxl9p05udk9207k931tq3qow",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1483,6 +1575,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlaclv1e33207lkjfjkxogr",
       "universe": "cmxlacddfdyuo07k9tnv1uur7"
@@ -1496,6 +1589,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlaclv2e33507lki8tqde5w",
       "universe": "cmxlacddfdyuo07k9tnv1uur7"
@@ -1509,6 +1603,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlaclv2e33807lkulfepvh1",
       "universe": "cmxlacddfdyuo07k9tnv1uur7"
@@ -1521,6 +1616,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxlaclv3e33b07lkwt3m5ccv",
       "universe": "cmxlacddfdyuo07k9tnv1uur7"
@@ -1534,6 +1630,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacmgldyz907k9yibcd8q1",
       "universe": "cmxlacddfdyuo07k9tnv1uur7"
@@ -1547,6 +1644,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacmgmdyzc07k9nii156pp",
       "universe": "cmxlacddfdyuo07k9tnv1uur7"
@@ -1560,6 +1658,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlaclv2e33807lkulfepvh1",
       "universe": "cmxlacddgdyuu07k9o3upu2k4"
@@ -1573,6 +1672,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacmgmdyzf07k9tfnm035s",
       "universe": "cmxlacddfdyuo07k9tnv1uur7"
@@ -1585,6 +1685,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxlacmgndyzi07k93ve89o27",
       "universe": "cmxlacddfdyuo07k9tnv1uur7"
@@ -1597,6 +1698,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacmgndyzl07k9k9t2mzjg",
       "universe": "cmxl4xrnuahuh07k9aii5mxjo"
@@ -1610,6 +1712,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacts0e37t07lkeqb8oiuc"
     },
@@ -1621,6 +1724,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacts1e37w07lk97q7vn05",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1633,6 +1737,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacts2e37z07lkt6h60l7d",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1646,6 +1751,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxlacts3e38207lkro2ceiv8",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1659,6 +1765,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacts4e38507lkxrah67xb",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1671,6 +1778,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxlacudwdz3507k95xiw246i",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1683,6 +1791,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacudxdz3807k9zrrhzoon",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1695,6 +1804,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacudydz3b07k9tr6nrcj2",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1708,6 +1818,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacudzdz3e07k9awzb6hgp",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1721,6 +1832,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacudzdz3h07k9t0qx8t42",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1733,6 +1845,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxlacv00e39307lk39h2kpj6",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1746,6 +1859,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacv01e39607lknyfabayt",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1759,6 +1873,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacv01e39907lkuk3e6uqt",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1771,6 +1886,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxlacv02e39c07lk4mjrmlg8",
       "universe": "cmxl4xrnsahu807k97hx513h4"
@@ -1784,6 +1900,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacv03e39f07lkd49yw3jj",
       "universe": "cmxlacddfdyur07k90aitti2k"
@@ -1797,6 +1914,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxlaczimdz7a07k9o7l9zc1n",
       "universe": "cmxlacddfdyur07k90aitti2k"
@@ -1810,6 +1928,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlaczindz7d07k9w9tjxlmz",
       "universe": "cmxlacddfdyur07k90aitti2k"
@@ -1823,6 +1942,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlaczindz7g07k96fmy3lkz",
       "universe": "cmxlacddfdyur07k90aitti2k"
@@ -1835,6 +1955,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlacziodz7j07k9ecdotyn2",
       "universe": "cmxlacddfdyur07k90aitti2k"
@@ -1860,6 +1981,7 @@
       "pronouns": [
         "SHE_HER"
       ],
+      "sex": "FEMALE",
       "type": [],
       "character": "cmxlad03ye3cu07lkhru3uf4i",
       "universe": "cmxlacddfdyur07k90aitti2k"
@@ -1873,6 +1995,7 @@
       "pronouns": [
         "HE_HIM"
       ],
+      "sex": "MALE",
       "type": [],
       "character": "cmxlad03ze3cx07lk8b0cblej",
       "universe": "cmxlacddfdyur07k90aitti2k"
@@ -2030,6 +2153,98 @@
       ],
       "character": "cmxmf1npha9ee07lk5r0d4dqh",
       "universe": "cmxl4xrnuahuh07k9aii5mxjo"
+    },
+    {
+      "id": "cmxmfqn6bb54507lkh6ee91nh",
+      "name": "A.D. Doug",
+      "slug": "ouroboros/branch-ad-doug/doug",
+      "species": "HUMAN",
+      "pronouns": [
+        "HE_HIM"
+      ],
+      "type": [
+        "NEUTRAL"
+      ],
+      "character": "cmxmfqn6bb54407lk0mt9amzq",
+      "universe": "cmxmfqhiub4zr07lka2obkohs"
+    },
+    {
+      "id": "cmxmfqsf4b6tr07k9b48pb7ht",
+      "name": "Ouroboros (O.B.)",
+      "slug": "ouroboros/outside-time/ob",
+      "heroName": "O.B.",
+      "species": "HUMAN",
+      "pronouns": [
+        "HE_HIM"
+      ],
+      "type": [
+        "NEUTRAL"
+      ],
+      "character": "cmxmfqn6bb54407lk0mt9amzq",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "branchedFrom": "cmxmfqn6bb54507lkh6ee91nh"
+    },
+    {
+      "id": "cmxmfqsf7b6u207k95vddkw7b",
+      "name": "Ke Huy Quan (Earth-1218)",
+      "slug": "ke-huy-quan-1218",
+      "species": "HUMAN",
+      "pronouns": [
+        "HE_HIM"
+      ],
+      "type": [
+        "NEUTRAL"
+      ],
+      "character": "cmxmfqsf7b6u107k9phhk0n0b",
+      "universe": "cmxlcj225fa2p07k9m53xquhr"
+    },
+    {
+      "id": "cmxmoebkbl69g07lkrj5uy14e",
+      "name": "Nebula (Earth-199999)",
+      "slug": "nebula/earth-199999/prime",
+      "heroName": "Nebula",
+      "species": "OTHER",
+      "pronouns": [
+        "SHE_HER"
+      ],
+      "type": [
+        "ANTIHERO"
+      ],
+      "character": "cmxmoe4kbl60107lkq2f7647h",
+      "universe": "cmxl4xrnsahu807k97hx513h4"
+    },
+    {
+      "id": "cmxmoeng2l6ud07lk24al3ru8",
+      "name": "Nebula (2014)",
+      "slug": "nebula/earth-199999/2014",
+      "heroName": "Nebula",
+      "species": "OTHER",
+      "pronouns": [
+        "SHE_HER"
+      ],
+      "type": [
+        "VILLAIN"
+      ],
+      "character": "cmxmoe4kbl60107lkq2f7647h",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "branchedFrom": "cmxmoebkbl69g07lkrj5uy14e",
+      "branchEvent": "cmxmoeia8l6o107lkbt1cgjvl"
+    },
+    {
+      "id": "cmxmpatnalzhq07k94erjbkpq",
+      "name": "Gamora (2014)",
+      "slug": "gamora/earth-199999/2014",
+      "species": "OTHER",
+      "pronouns": [
+        "SHE_HER"
+      ],
+      "type": [
+        "ANTIHERO"
+      ],
+      "character": "cmxl9p05udk9207k931tq3qow",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "branchedFrom": "cmxl9pglkdki307k93b44mofe",
+      "branchEvent": "cmxl8yvrfd8xg07lki053uguj"
     }
   ],
   "events": [
@@ -3325,6 +3540,144 @@
       "sources": [
         "cmxmf1n3fa98s07lk4rxf8hl8"
       ]
+    },
+    {
+      "id": "cmxmfr0ylb76f07k90empc6rn",
+      "title": "O.B. diagnoses Loki's time slipping",
+      "type": "REVELATION",
+      "ordinal": 43,
+      "datePrecision": "OUTSIDE_TIME",
+      "description": "Loki keeps slipping between past and future. O.B. traces it to the branching timelines overloading the Temporal Loom, and talks Mobius through the Temporal Aura Extractor to pull him out.",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "sources": [
+        "cmxmfqhiwb4zw07lkz1s45ugw"
+      ]
+    },
+    {
+      "id": "cmxmfr0ytb77507k9u3p71rqf",
+      "title": "The Handbook paradox",
+      "type": "REVELATION",
+      "ordinal": 46.5,
+      "datePrecision": "OUTSIDE_TIME",
+      "description": "O.B. realizes his ideas came from Timely, and Timely's came from O.B.'s TVA Handbook: an ontological loop with no origin. O.B. also switches off Miss Minutes.",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "sources": [
+        "cmxmfqi6gb6m607k9ir8tpvx2"
+      ]
+    },
+    {
+      "id": "cmxmfrer2b5ub07lkw76bvubi",
+      "title": "The Temporal Loom explodes",
+      "type": "DESTRUCTION",
+      "ordinal": 47,
+      "datePrecision": "OUTSIDE_TIME",
+      "description": "Timely steps out to install the Throughput Multiplier and is spaghettified by the Loom's radiation. The Loom explodes toward the TVA. Loki later slips back to before this moment, so treat it as the version of events he sets out to rewrite.",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "sources": [
+        "cmxmfqi6gb6m607k9ir8tpvx2"
+      ]
+    },
+    {
+      "id": "cmxmfrerdb5vb07lk1n96nn9x",
+      "title": "Loki finds A.D. Doug in 1994 Pasadena",
+      "type": "OTHER",
+      "ordinal": 10,
+      "storyDate": "1994-01-01",
+      "datePrecision": "YEAR",
+      "description": "Reset to his branch life, O.B. is Doug again and remembers nothing. Loki recruits him; Doug builds a TemPad from Loki's copy of the Handbook before his workshop spaghettifies.",
+      "universe": "cmxmfqhiub4zr07lka2obkohs",
+      "sources": [
+        "cmxmfqi6hb6mb07k99umojsa0"
+      ]
+    },
+    {
+      "id": "cmxmfrfemb7ix07k9lzp9dhum",
+      "title": "Loki slips back to before the explosion",
+      "type": "TIME_TRAVEL",
+      "ordinal": 46.9,
+      "datePrecision": "OUTSIDE_TIME",
+      "description": "Loki finally controls his time slipping by focusing on O.B., and lands just before the Loom explodes. He is going to rewrite the story.",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "sources": [
+        "cmxl4yk9janws07lkcjlbmege"
+      ]
+    },
+    {
+      "id": "cmxmfrferb7jh07k99mum5u8a",
+      "title": "O.B. writes a new TVA Handbook",
+      "type": "CREATION",
+      "ordinal": 51,
+      "datePrecision": "OUTSIDE_TIME",
+      "description": "After Loki takes his place at the heart of Yggdrasil, O.B. switches a now-friendly Miss Minutes back on and writes a new Handbook, crediting Timely as co-author.",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "sources": [
+        "cmxl4yk9janws07lkcjlbmege"
+      ]
+    },
+    {
+      "id": "cmxmoe3ovl5z607lkwkucl17z",
+      "title": "Schmidt takes the Tesseract at Tønsberg",
+      "type": "OTHER",
+      "ordinal": 10.9,
+      "storyDate": "1942-01-01",
+      "datePrecision": "YEAR",
+      "description": "Norway. HYDRA's leader, already disfigured by an early version of Erskine's serum, takes the Tesseract from a church crypt.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxl9oyzxdoyv07lk8k77ssem"
+      ]
+    },
+    {
+      "id": "cmxmoeia2l6nd07lk277xizq7",
+      "title": "Thanos tortures Nebula aboard the Sanctuary II",
+      "type": "OTHER",
+      "ordinal": 40.4,
+      "storyDate": "2018-01-01",
+      "datePrecision": "YEAR",
+      "description": "To spare her sister, Gamora tells Thanos where the Soul Stone is. Nebula later escapes and heads for Titan.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxl4yggzai6507k96kogtsd1"
+      ]
+    },
+    {
+      "id": "cmxmoeia8l6o107lkbt1cgjvl",
+      "title": "Nebula and Rhodey take the Power Stone (2014)",
+      "type": "TIME_TRAVEL",
+      "ordinal": 26.85,
+      "storyDate": "2014-01-01",
+      "datePrecision": "YEAR",
+      "description": "Time heist, Morag. Rhodey takes the Power Stone back to 2023; Nebula's cybernetics link with her 2014 self, and 2014 Thanos sees her memories.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxl4yggzai6807k99az6uold"
+      ]
+    },
+    {
+      "id": "cmxmoeng6l6uo07lkm29w0z8g",
+      "title": "Tony and Nebula adrift in the Benatar",
+      "type": "OTHER",
+      "ordinal": 43.5,
+      "storyDate": "2018-01-01",
+      "datePrecision": "YEAR",
+      "description": "After the Snap, the two survivors of Titan drift toward Earth with no power, playing paper football.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxl4yggzai6807k99az6uold"
+      ]
+    },
+    {
+      "id": "cmxmoeyqil7cj07lksgyqy773",
+      "title": "Nebula kills her 2014 self",
+      "type": "DEATH",
+      "ordinal": 59.8,
+      "storyDate": "2023-01-01",
+      "datePrecision": "YEAR",
+      "description": "At the Avengers compound, the Nebula who changed shoots the Nebula who didn't, after failing to talk her out of it.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxl4yggzai6807k99az6uold"
+      ]
     }
   ],
   "participations": [
@@ -4117,6 +4470,7 @@
       "id": "cmxl9qmkddlbf07k98mu8phj9",
       "label": "Red Skull @ Valkyrie (teleported away)",
       "side": "HYDRA",
+      "personalOrdinal": 20,
       "event": "cmxl9prlcdkry07k9dtlgvgxq",
       "variant": "cmxl9p8midp9a07lk7pn22h4d"
     },
@@ -4204,6 +4558,7 @@
       "label": "Red Skull guides Clint and Natasha",
       "canonRole": "the Stonekeeper",
       "form": "Stonekeeper",
+      "personalOrdinal": 30,
       "event": "cmxl9q3ncdl1f07k9y8bt9srg",
       "variant": "cmxl9p8midp9a07lk7pn22h4d"
     },
@@ -4212,6 +4567,7 @@
       "label": "Red Skull guides Thanos",
       "canonRole": "the Stonekeeper",
       "form": "Stonekeeper",
+      "personalOrdinal": 40,
       "event": "cmxl9q3nfdl1p07k9zhs4nflg",
       "variant": "cmxl9p8midp9a07lk7pn22h4d"
     },
@@ -4219,6 +4575,7 @@
       "id": "cmxl9qzbsdq8l07lkvv9ag6es",
       "label": "Gamora is thrown",
       "canonRole": "the sacrifice",
+      "personalOrdinal": 20,
       "event": "cmxl9q3nfdl1p07k9zhs4nflg",
       "variant": "cmxl9pglkdki307k93b44mofe"
     },
@@ -4806,6 +5163,257 @@
       "personalOrdinal": 50,
       "event": "cmxmf27axacev07lkmrje3h74",
       "variant": "cmxmez41da3b707lkqc5lviyx"
+    },
+    {
+      "id": "cmxmfr0ymb76j07k9xsm6sx5b",
+      "label": "O.B. diagnoses the time slipping",
+      "personalOrdinal": 10,
+      "event": "cmxmfr0ylb76f07k90empc6rn",
+      "variant": "cmxmfqsf4b6tr07k9b48pb7ht"
+    },
+    {
+      "id": "cmxmfr0yob76p07k9u027n675",
+      "label": "Loki 2012 time slipping",
+      "personalOrdinal": 75,
+      "event": "cmxmfr0ylb76f07k90empc6rn",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2"
+    },
+    {
+      "id": "cmxmfr0yqb76v07k9t8ka55ua",
+      "label": "Mobius uses the Temporal Aura Extractor",
+      "event": "cmxmfr0ylb76f07k90empc6rn",
+      "variant": "cmxl4zp4iaiu607k9p8grno5n"
+    },
+    {
+      "id": "cmxmfr0yub77907k9zb2yz1ad",
+      "label": "O.B. meets the man his Handbook taught",
+      "personalOrdinal": 20,
+      "event": "cmxmfr0ytb77507k9u3p71rqf",
+      "variant": "cmxmfqsf4b6tr07k9b48pb7ht"
+    },
+    {
+      "id": "cmxmfr0ywb77f07k9ehp3g2cv",
+      "label": "Timely meets the author of his Handbook",
+      "personalOrdinal": 40,
+      "event": "cmxmfr0ytb77507k9u3p71rqf",
+      "variant": "cmxmf1n3ga98z07lk1a00vn4h"
+    },
+    {
+      "id": "cmxmfrer4b5uf07lkfvm08anb",
+      "label": "Timely spaghettified on the gangway",
+      "personalOrdinal": 50,
+      "event": "cmxmfrer2b5ub07lkw76bvubi",
+      "variant": "cmxmf1n3ga98z07lk1a00vn4h"
+    },
+    {
+      "id": "cmxmfrer5b5ul07lk4w6yls5v",
+      "label": "Loki 2012 caught in the blast",
+      "personalOrdinal": 84,
+      "event": "cmxmfrer2b5ub07lkw76bvubi",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2"
+    },
+    {
+      "id": "cmxmfrer7b5ur07lko69ahxj0",
+      "label": "O.B. caught in the blast",
+      "personalOrdinal": 30,
+      "event": "cmxmfrer2b5ub07lkw76bvubi",
+      "variant": "cmxmfqsf4b6tr07k9b48pb7ht"
+    },
+    {
+      "id": "cmxmfrer9b5ux07lkj0mriqjy",
+      "label": "Mobius caught in the blast",
+      "event": "cmxmfrer2b5ub07lkw76bvubi",
+      "variant": "cmxl4zp4iaiu607k9p8grno5n"
+    },
+    {
+      "id": "cmxmfrerab5v307lkebv5mros",
+      "label": "Sylvie caught in the blast",
+      "event": "cmxmfrer2b5ub07lkw76bvubi",
+      "variant": "cmxl4zc8laimk07k9glup59na"
+    },
+    {
+      "id": "cmxmfrereb5vf07lk0wxt0myv",
+      "label": "Doug builds a TemPad",
+      "personalOrdinal": 10,
+      "event": "cmxmfrerdb5vb07lk1n96nn9x",
+      "variant": "cmxmfqn6bb54507lkh6ee91nh"
+    },
+    {
+      "id": "cmxmfrerfb5vl07lk2hcrba9m",
+      "label": "Loki 2012 recruits Doug",
+      "personalOrdinal": 85,
+      "event": "cmxmfrerdb5vb07lk1n96nn9x",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2"
+    },
+    {
+      "id": "cmxmfrfenb7j107k97xre4dwy",
+      "label": "Loki 2012 slips back, anchored on O.B.",
+      "personalOrdinal": 88,
+      "effectiveOrdinal": 46.9,
+      "event": "cmxmfrfemb7ix07k9lzp9dhum",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2"
+    },
+    {
+      "id": "cmxmfrfeob7j707k94wv7s281",
+      "label": "O.B., the anchor Loki focuses on",
+      "event": "cmxmfrfemb7ix07k9lzp9dhum",
+      "variant": "cmxmfqsf4b6tr07k9b48pb7ht"
+    },
+    {
+      "id": "cmxmfrfesb7jl07k9obkdc5xc",
+      "label": "O.B. writes the new Handbook",
+      "personalOrdinal": 40,
+      "event": "cmxmfrferb7jh07k99mum5u8a",
+      "variant": "cmxmfqsf4b6tr07k9b48pb7ht"
+    },
+    {
+      "id": "cmxmfrfeub7jr07k92cm6jtg8",
+      "label": "Miss Minutes, back on and friendly",
+      "personalOrdinal": 60,
+      "event": "cmxmfrferb7jh07k99mum5u8a",
+      "variant": "cmxmez41da3b707lkqc5lviyx"
+    },
+    {
+      "id": "cmxmfrtawb7ub07k9h5b7nuvg",
+      "label": "Ke Huy Quan as Ouroboros (season 2)",
+      "canonRole": "ACTOR",
+      "event": "cmxlck6whfam907k9ovaoi43y",
+      "variant": "cmxmfqsf7b6u207k95vddkw7b"
+    },
+    {
+      "id": "cmxmoe3owl5za07lkeoves6xl",
+      "label": "Red Skull takes the Tesseract",
+      "personalOrdinal": 10,
+      "event": "cmxmoe3ovl5z607lkwkucl17z",
+      "variant": "cmxl9p8midp9a07lk7pn22h4d"
+    },
+    {
+      "id": "cmxmoeia3l6nh07lk6pcrxdx6",
+      "label": "Nebula tortured",
+      "personalOrdinal": 10,
+      "event": "cmxmoeia2l6nd07lk277xizq7",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e"
+    },
+    {
+      "id": "cmxmoeia4l6nn07lkoua24evx",
+      "label": "Thanos interrogates",
+      "event": "cmxmoeia2l6nd07lk277xizq7",
+      "variant": "cmxl8wk6nd7dh07lkgws50lf1"
+    },
+    {
+      "id": "cmxmoeia6l6nt07lkudfive3h",
+      "label": "Gamora gives up the Soul Stone",
+      "personalOrdinal": 10,
+      "event": "cmxmoeia2l6nd07lk277xizq7",
+      "variant": "cmxl9pglkdki307k93b44mofe"
+    },
+    {
+      "id": "cmxmoeia9l6o507lkevo0jv20",
+      "label": "Nebula (from 2023) on Morag",
+      "personalOrdinal": 50,
+      "effectiveOrdinal": 58,
+      "event": "cmxmoeia8l6o107lkbt1cgjvl",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e"
+    },
+    {
+      "id": "cmxmoeiabl6ob07lkmqgb113v",
+      "label": "Rhodey takes the Power Stone",
+      "effectiveOrdinal": 58,
+      "event": "cmxmoeia8l6o107lkbt1cgjvl",
+      "variant": "cmxl4zpq2aiv107k9z8pwo3fo"
+    },
+    {
+      "id": "cmxmoeng7l6us07lkhnfptuwd",
+      "label": "Nebula adrift with Tony",
+      "personalOrdinal": 30,
+      "event": "cmxmoeng6l6uo07lkm29w0z8g",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e"
+    },
+    {
+      "id": "cmxmoeng8l6uy07lk9mdz26ee",
+      "label": "Tony adrift with Nebula",
+      "event": "cmxmoeng6l6uo07lkm29w0z8g",
+      "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
+    },
+    {
+      "id": "cmxmoeyqjl7cn07lkon0hoeay",
+      "label": "Nebula (2023) shoots her past self",
+      "personalOrdinal": 70,
+      "event": "cmxmoeyqil7cj07lksgyqy773",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e"
+    },
+    {
+      "id": "cmxmoeyqkl7ct07lkqj4br9b0",
+      "label": "Nebula (2014) is killed",
+      "personalOrdinal": 30,
+      "event": "cmxmoeyqil7cj07lksgyqy773",
+      "variant": "cmxmoeng2l6ud07lk24al3ru8"
+    },
+    {
+      "id": "cmxmoeyqml7d107lksm3dsz9o",
+      "label": "Nebula on Titan",
+      "personalOrdinal": 20,
+      "event": "cmxl8xgd6d36h07k9l7a62b4f",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e"
+    },
+    {
+      "id": "cmxmoeyqol7d807lk56lubizw",
+      "label": "Nebula leads the Avengers to the Garden",
+      "personalOrdinal": 40,
+      "event": "cmxl8yvrcd8xa07lki924nrgf",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e"
+    },
+    {
+      "id": "cmxmoezdtl9fh07k9okk6gsd4",
+      "label": "2014 Nebula's memories link to her future self",
+      "personalOrdinal": 10,
+      "event": "cmxmoeia8l6o107lkbt1cgjvl",
+      "variant": "cmxmoeng2l6ud07lk24al3ru8"
+    },
+    {
+      "id": "cmxmoezdvl9fo07k96qpmdbx2",
+      "label": "2014 Nebula travels to 2023 in her place",
+      "personalOrdinal": 20,
+      "effectiveOrdinal": 58,
+      "event": "cmxl8yvrfd8xg07lki053uguj",
+      "variant": "cmxmoeng2l6ud07lk24al3ru8"
+    },
+    {
+      "id": "cmxmoezdxl9fv07k9dvqp3cew",
+      "label": "Nebula captured, left behind in 2014",
+      "personalOrdinal": 60,
+      "effectiveOrdinal": 58,
+      "event": "cmxl8yvrfd8xg07lki053uguj",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e"
+    },
+    {
+      "id": "cmxmoezdzl9g207k988dpbb94",
+      "label": "Nebula at the Battle of Earth",
+      "personalOrdinal": 80,
+      "event": "cmxl50ryaajjj07k9si1uspaf",
+      "variant": "cmxmoebkbl69g07lkrj5uy14e"
+    },
+    {
+      "id": "cmxmpatnclzhv07k9z2fp18ie",
+      "label": "2014 Gamora is brought to 2023 on Thanos's ship",
+      "personalOrdinal": 10,
+      "effectiveOrdinal": 58,
+      "event": "cmxl8yvrfd8xg07lki053uguj",
+      "variant": "cmxmpatnalzhq07k94erjbkpq"
+    },
+    {
+      "id": "cmxmpatndlzi107k9s8pzfbst",
+      "label": "2014 Gamora sides with the Nebula who changed",
+      "personalOrdinal": 20,
+      "event": "cmxmoeyqil7cj07lksgyqy773",
+      "variant": "cmxmpatnalzhq07k94erjbkpq"
+    },
+    {
+      "id": "cmxmpatnelzi707k94alpro0i",
+      "label": "2014 Gamora at the Battle of Earth",
+      "personalOrdinal": 30,
+      "event": "cmxl50ryaajjj07k9si1uspaf",
+      "variant": "cmxmpatnalzhq07k94erjbkpq"
     }
   ],
   "spans": [
@@ -5600,6 +6208,7 @@
       "label": "Red Skull holds the Tesseract",
       "variant": "cmxl9p8midp9a07lk7pn22h4d",
       "macguffin": "cmxl4z0x2ao5c07lkear191yl",
+      "fromEvent": "cmxmoe3ovl5z607lkwkucl17z",
       "toEvent": "cmxl9prlcdkry07k9dtlgvgxq"
     },
     {
@@ -5691,7 +6300,8 @@
     {
       "id": "cmxl9sgyodmcv07k9zy8eoohy",
       "kind": "DEAD",
-      "label": "Gamora: dead (a 2014 Gamora survives, separately)",
+      "label": "Gamora: dead",
+      "note": "Her 2014 self comes to 2023 on Thanos's ship and survives. See Gamora (2014).",
       "variant": "cmxl9pglkdki307k93b44mofe",
       "fromEvent": "cmxl9q3nfdl1p07k9zhs4nflg"
     },
@@ -5953,6 +6563,59 @@
       "variant": "cmxmez41da3b707lkqc5lviyx",
       "fromEvent": "cmxmf1z5vab3m07lkidkboxnu",
       "toEvent": "cmxmf27axacev07lkmrje3h74"
+    },
+    {
+      "id": "cmxmfrso0b66507lk8eewhqz7",
+      "kind": "SUSPENDED",
+      "label": "Miss Minutes switched off (by O.B.)",
+      "note": "O.B. deactivates her in Heart of the TVA; he switches her back on after the finale, friendlier.",
+      "variant": "cmxmez41da3b707lkqc5lviyx",
+      "fromEvent": "cmxmfr0ytb77507k9u3p71rqf",
+      "toEvent": "cmxmfrferb7jh07k99mum5u8a"
+    },
+    {
+      "id": "cmxmfrso4b66e07lkfo2kj8o6",
+      "kind": "MEMBERSHIP",
+      "label": "O.B. @ TVA",
+      "note": "Start unknown: taken from his branch as A.D. Doug at some point before we meet him.",
+      "role": "Technician; Handbook author",
+      "variant": "cmxmfqsf4b6tr07k9b48pb7ht",
+      "organization": "cmxl4y2ukai2007k9sgivk3lq"
+    },
+    {
+      "id": "cmxmjlpd9fyk707k9wx60ptja",
+      "kind": "POSSESSION",
+      "label": "Victor Timely holds the Handbook",
+      "note": "From the 1868 drop. It shapes everything he builds.",
+      "variant": "cmxmf1n3ga98z07lk1a00vn4h",
+      "macguffin": "cmxmjlinrfxgb07lk4a26d46t",
+      "fromEvent": "cmxmf1z5oab2y07lk86xetqry"
+    },
+    {
+      "id": "cmxmjlpdcfykg07k9tvneznrq",
+      "kind": "POSSESSION",
+      "label": "Loki holds a copy of the Handbook",
+      "note": "Start unknown. Ends when Doug builds a TemPad from it.",
+      "variant": "cmxl4zbn3ao9807lkcfrmi6y2",
+      "macguffin": "cmxmjlinufxgm07lk5lnccdbs",
+      "toEvent": "cmxmfrerdb5vb07lk1n96nn9x"
+    },
+    {
+      "id": "cmxmoeaucl86v07k9gukor0xz",
+      "kind": "MEMBERSHIP",
+      "label": "Red Skull leads HYDRA",
+      "note": "Start unknown; ends when the Tesseract takes him off the Valkyrie.",
+      "role": "Leader",
+      "variant": "cmxl9p8midp9a07lk7pn22h4d",
+      "organization": "cmxmoe3oul5z307lkfu4mip5x",
+      "toEvent": "cmxl9prlcdkry07k9dtlgvgxq"
+    },
+    {
+      "id": "cmxmof7k6l7kq07lkym3tsntn",
+      "kind": "DEAD",
+      "label": "Nebula (2014): dead",
+      "variant": "cmxmoeng2l6ud07lk24al3ru8",
+      "fromEvent": "cmxmoeyqil7cj07lksgyqy773"
     }
   ],
   "beats": [
@@ -6155,6 +6818,22 @@
       "archetype": "ALLY",
       "journey": "cmxlb5f6rem4807lkq1ox3ow2",
       "participation": "cmxl7ag9pc86o07lkn1yt187l"
+    },
+    {
+      "id": "cmxmfrtzub7uq07k9jc1tf8zc",
+      "label": "Loki: The Road Back (time slipping through the TVA)",
+      "journeyStage": "THE_ROAD_BACK",
+      "archetype": "HERO",
+      "journey": "cmxlb5f6mem3q07lkz2fql8qb",
+      "participation": "cmxmfr0yob76p07k9u027n675"
+    },
+    {
+      "id": "cmxmfrtzwb7ux07k98dw6mjtq",
+      "label": "O.B. as Ally (the one who understands the machine)",
+      "journeyStage": "THE_ROAD_BACK",
+      "archetype": "ALLY",
+      "journey": "cmxlb5f6mem3q07lkz2fql8qb",
+      "participation": "cmxmfr0ymb76j07k9xsm6sx5b"
     }
   ],
   "relationships": [
@@ -6372,6 +7051,26 @@
         "cmxmf1n3ga98z07lk1a00vn4h"
       ],
       "startEvent": "cmxmf1z5vab3m07lkidkboxnu"
+    },
+    {
+      "id": "cmxmfrtayb7ui07k9jmsgjk3r",
+      "type": "PORTRAYS",
+      "label": "Ke Huy Quan portrays Ouroboros",
+      "characters": [
+        "cmxmfqsf7b6u207k95vddkw7b",
+        "cmxmfqsf4b6tr07k9b48pb7ht",
+        "cmxmfqn6bb54507lkh6ee91nh"
+      ]
+    },
+    {
+      "id": "cmxmof7k9l7kx07lkdbf7bqe5",
+      "type": "ADOPTIVE_SIBLING",
+      "label": "Nebula & Gamora (adoptive sisters)",
+      "note": "Raised by Thanos as rivals; Gamora gives up the Soul Stone to save her.",
+      "characters": [
+        "cmxmoebkbl69g07lkrj5uy14e",
+        "cmxl9pglkdki307k93b44mofe"
+      ]
     }
   ],
   "medias": [
@@ -6694,6 +7393,30 @@
       "releaseYear": 2023,
       "releaseDate": "2023-10-19",
       "parent": "cmxlaazhcdy0k07k9l49d6sca"
+    },
+    {
+      "id": "cmxmfqhiwb4zw07lkz1s45ugw",
+      "title": "Loki S2E1 - Ouroboros",
+      "kind": "SERIES_EPISODE",
+      "releaseYear": 2023,
+      "releaseDate": "2023-10-05",
+      "parent": "cmxlaazhcdy0k07k9l49d6sca"
+    },
+    {
+      "id": "cmxmfqi6gb6m607k9ir8tpvx2",
+      "title": "Loki S2E4 - Heart of the TVA",
+      "kind": "SERIES_EPISODE",
+      "releaseYear": 2023,
+      "releaseDate": "2023-10-26",
+      "parent": "cmxlaazhcdy0k07k9l49d6sca"
+    },
+    {
+      "id": "cmxmfqi6hb6mb07k99umojsa0",
+      "title": "Loki S2E5 - Science/Fiction",
+      "kind": "SERIES_EPISODE",
+      "releaseYear": 2023,
+      "releaseDate": "2023-11-02",
+      "parent": "cmxlaazhcdy0k07k9l49d6sca"
     }
   ],
   "watchlists": [
@@ -6781,6 +7504,11 @@
       "id": "cmxlagoeqe2iy07k9pwn4cebg",
       "name": "Fantastic Four",
       "kind": "TEAM"
+    },
+    {
+      "id": "cmxmoe3oul5z307lkfu4mip5x",
+      "name": "HYDRA",
+      "kind": "OTHER"
     }
   ],
   "parentages": [
@@ -6944,6 +7672,13 @@
       "kind": "CREATOR",
       "parent": "cmxl4zp4jaiud07k9852kyfke",
       "child": "cmxmez41da3b707lkqc5lviyx"
+    },
+    {
+      "id": "cmxmof7kal7l207lk2vywdwke",
+      "label": "Thanos -> Nebula (adoptive)",
+      "kind": "ADOPTIVE",
+      "parent": "cmxl8wk6nd7dh07lkgws50lf1",
+      "child": "cmxmoebkbl69g07lkrj5uy14e"
     }
   ],
   "realms": [
@@ -7244,6 +7979,12 @@
       "id": "cmxlad03ze3d007lkspx6f2wc",
       "name": "The Ten Rings",
       "slug": "ten-rings"
+    },
+    {
+      "id": "cmxmjl6zpfxmt07k91q51ws5a",
+      "name": "The TVA Handbook",
+      "slug": "tva-handbook",
+      "description": "The TVA's manual. O.B. wrote it from Timely's ideas; Timely got his ideas from the Handbook. No one wrote it first."
     }
   ],
   "macguffinVariants": [
@@ -7397,6 +8138,43 @@
       "slug": "ten-rings/earth-199999/original",
       "macguffin": "cmxlad03ze3d007lkspx6f2wc",
       "universe": "cmxl4xrnsahu807k97hx513h4"
+    },
+    {
+      "id": "cmxmjlc7wfy2j07k9akwdt29d",
+      "name": "TVA Handbook (O.B.'s original)",
+      "slug": "tva-handbook/outside-time/original",
+      "description": "Written by O.B. No creation event: its origin is the paradox.",
+      "macguffin": "cmxmjl6zpfxmt07k91q51ws5a",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo"
+    },
+    {
+      "id": "cmxmjlc7zfy2q07k9u97jghag",
+      "name": "TVA Handbook (new edition)",
+      "slug": "tva-handbook/outside-time/new-edition",
+      "description": "Rewritten by O.B. after the finale, with Timely credited as co-author.",
+      "macguffin": "cmxmjl6zpfxmt07k91q51ws5a",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "createdAtEvent": "cmxmfrferb7jh07k99mum5u8a"
+    },
+    {
+      "id": "cmxmjlinrfxgb07lk4a26d46t",
+      "name": "TVA Handbook (Timely's copy)",
+      "slug": "tva-handbook/earth-199999/timely",
+      "description": "Carried back to 1868 Chicago by Renslayer and Miss Minutes for a young Victor Timely to find.",
+      "macguffin": "cmxmjl6zpfxmt07k91q51ws5a",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "branchedFrom": "cmxmjlc7wfy2j07k9akwdt29d",
+      "branchEvent": "cmxmf1z5oab2y07lk86xetqry"
+    },
+    {
+      "id": "cmxmjlinufxgm07lk5lnccdbs",
+      "name": "TVA Handbook (Loki's copy)",
+      "slug": "tva-handbook/outside-time/loki",
+      "description": "The copy Loki kept. In 1994, Doug turns it into a working TemPad.",
+      "macguffin": "cmxmjl6zpfxmt07k91q51ws5a",
+      "universe": "cmxl4xrnuahuh07k9aii5mxjo",
+      "destroyedAtEvent": "cmxmfrerdb5vb07lk1n96nn9x",
+      "branchedFrom": "cmxmjlc7wfy2j07k9akwdt29d"
     }
   ]
 }
