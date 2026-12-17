@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-17T15:50:58.758Z",
+    "exportedAt": "2026-12-17T15:53:25.872Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -4272,6 +4272,7 @@
       "id": "cmxl7a1kgc31h07k91i7cdsy3",
       "label": "Tony @ Sokovia",
       "side": "Avengers",
+      "personalOrdinal": 10,
       "event": "cmxl79do7c7ny07lk96viamjh",
       "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
     },
@@ -4286,6 +4287,7 @@
       "id": "cmxl7a7w5c33307k9cxklx6u1",
       "label": "Tony @ airport",
       "side": "Team Iron Man",
+      "personalOrdinal": 20,
       "event": "cmxl79ea5c2nu07k9zky2durt",
       "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
     },
@@ -4336,6 +4338,7 @@
       "id": "cmxl7afo8c86807lkuz16sn28",
       "label": "Tony @ Siberia",
       "side": "Tony",
+      "personalOrdinal": 25,
       "event": "cmxl79ea7c2o207k93o3uowz4",
       "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
     },
@@ -4536,6 +4539,7 @@
       "id": "cmxl8y5i8d8bt07lksy6wlsrc",
       "label": "Tony @ Titan",
       "side": "Avengers & Guardians",
+      "personalOrdinal": 30,
       "event": "cmxl8xgd6d36h07k9l7a62b4f",
       "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
     },
@@ -5612,6 +5616,7 @@
     {
       "id": "cmxmoeng8l6uy07lk9mdz26ee",
       "label": "Tony adrift with Nebula",
+      "personalOrdinal": 40,
       "event": "cmxmoeng6l6uo07lkm29w0z8g",
       "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
     },
@@ -5698,6 +5703,7 @@
     {
       "id": "cmxrqh9qfk5uw07n2dheiszmh",
       "label": "Tony meets his father",
+      "personalOrdinal": 50,
       "event": "cmxrqh9qck5uq07n2rsl7qkqk",
       "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
     },
@@ -5717,6 +5723,7 @@
     {
       "id": "cmxrqh9qtk5vm07n2sfed9s14",
       "label": "Tony Stark dies",
+      "personalOrdinal": 70,
       "event": "cmxrqh9qqk5vg07n24xcegtma",
       "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
     },
@@ -5741,6 +5748,7 @@
     {
       "id": "cmxrqh9r7k5wc07n29gl7ue49",
       "label": "Iron Man @ Battle of Earth",
+      "personalOrdinal": 60,
       "event": "cmxl50ryaajjj07k9si1uspaf",
       "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
     },
