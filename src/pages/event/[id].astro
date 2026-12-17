@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { eventDescription } from '../../lib/describe';
+import { isSpoiler, safeTitle } from '../../lib/spoilers';
 import Sources from '../../components/Sources.astro';
 import {
   db, get, participantsIn, productionsOf, eventsIn, neighbours, deadAt,
@@ -22,9 +23,9 @@ const dead = deadAt(e);
 const made = productionsOf(e.id);
 const real = isReal(universe);
 ---
-<Base title={e.title} description={eventDescription(e)}>
+<Base title={safeTitle(e)} description={eventDescription(e)}>
   <div class="head">
-    <div>
+    <div data-nosnippet={isSpoiler(e) ? '' : undefined}>
       <div class="k">Case file · {pretty(e.type)} · {designation(universe)}</div>
       <h1>{e.title}</h1>
       {e.description && <p class="lede">{e.description}</p>}
@@ -39,7 +40,7 @@ const real = isReal(universe);
     <div class="tile"><span class="k">Home universes</span><b>{homeUniverses.size}</b></div>
   </div>
 
-  <section>
+  <section data-nosnippet={isSpoiler(e) ? '' : undefined}>
     <h2>{real ? 'Credits' : 'Participants'}</h2>
     {parts.length ? (
       <div class="scroll-x"><table>

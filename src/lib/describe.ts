@@ -2,6 +2,7 @@
 // Each page gets sentences in priority order; lower-priority ones are dropped
 // until the whole thing fits, so the most specific facts survive.
 import { board } from './timeline-board';
+import { isSpoiler, sourceLabel } from './spoilers';
 import { get, participationsOf, participantsIn, variantsOf, pretty, when, type Variant, type Event } from './data';
 
 const LIMIT = 165;
@@ -57,17 +58,21 @@ export function variantDescription(v: Variant): string {
   const parent = get.variant(v.branchedFrom);
   const siblings = character ? variantsOf(character.id).length - 1 : 0;
 
-  const first = events[0], last = events[events.length - 1];
+  // Spoilers stay out of the snippet: no recent deaths, and the range only names safe events.
+  const shown = death?.e && isSpoiler(death.e) ? undefined : death;
+  const named = events.filter((e) => !isSpoiler(e));
+  const first = named[0], last = named[named.length - 1];
   // Don't name the death twice: when it's the last event, the range stops short of it.
-  const endsInDeath = !!death?.e && last?.id === death.e.id;
+  const endsInDeath = !!shown?.e && last?.id === shown.e.id;
   const span = events.length === 0 || (events.length === 1 && endsInDeath) ? []
+    : named.length === 0 ? [`${events.length} event${events.length === 1 ? '' : 's'} on file.`]
     : events.length === 1 ? [`On file for ${quote(first.title)}.`]
     : endsInDeath ? [
         `${events.length} events on file, starting with ${quote(first.title)}.`,
         `${events.length} events on file.`,
       ]
     : [
-        `${events.length} events on file, from ${quote(first.title)} to ${quote(last.title)}.`,
+        ...(first.id !== last.id ? [`${events.length} events on file, from ${quote(first.title)} to ${quote(last.title)}.`] : []),
         `${events.length} events on file, ending with ${quote(last.title)}.`,
         `${events.length} events on file.`,
       ];
@@ -75,7 +80,7 @@ export function variantDescription(v: Variant): string {
   return fit([
     `${who}${where}.`,
     backs > 0 && `Travels back in time ${backs === 1 ? 'once' : `${backs} times`}.`,
-    death?.e && `Dies in ${quote(death.e.title)}.`,
+    shown?.e && `Dies in ${quote(shown.e.title)}.`,
     character?.description,
     span,
     parent && `Branched from ${bare(parent.name)}.`,
@@ -84,6 +89,11 @@ export function variantDescription(v: Variant): string {
 }
 
 export function eventDescription(e: Event): string {
+  if (isSpoiler(e)) {
+    const from = sourceLabel(e);
+    const universe = get.universe(e.universe);
+    return fit([`A major moment${from ? ` from ${from}` : ''}${universe ? `, in ${universe.name}` : ''}.`, 'Spoilers are on the page, not here.']);
+  }
   if (e.description && e.description.length > 60) return fit([e.description]);
   const universe = get.universe(e.universe);
   const names = [...new Set(participantsIn(e.id).map((p) => get.variant(p.variant)).filter(Boolean).map((v) => bare(v!.name)))];

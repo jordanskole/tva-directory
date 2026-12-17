@@ -1,6 +1,7 @@
 // Link-preview cards (Open Graph images), rendered at build time.
 // One 1200x630 PNG per page, drawn with satori and rasterised with resvg.
 import { readFileSync } from 'node:fs';
+import { isSpoiler, safeTitle } from './spoilers';
 import { join } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
@@ -69,8 +70,8 @@ export function allCards(): { path: string; card: Card }[] {
     out.push({
       path: `event/${e.id}`,
       card: {
-        kicker: `Case file · ${pretty(e.type)} · ${designation(u)}`,
-        title: e.title,
+        kicker: isSpoiler(e) ? `Case file · Spoiler · ${designation(u)}` : `Case file · ${pretty(e.type)} · ${designation(u)}`,
+        title: safeTitle(e),
         sub: [when(e), made && `made ${made.title}`, ps.length && `${ps.length} on file${homes.size > 1 ? ` from ${homes.size} universes` : ''}`].filter(Boolean).join(' · '),
         dots: ps.slice(0, 16).map((p) => universeColor(get.variant(p.variant)?.universe)),
         dotsLabel: homes.size > 1 ? 'One colour per home universe' : undefined,
