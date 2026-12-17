@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-14T21:31:23.923Z",
+    "exportedAt": "2026-12-17T15:50:58.758Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -653,6 +653,30 @@
       "name": "Nebula",
       "slug": "nebula",
       "description": "Thanos's adopted daughter, rebuilt piece by piece into a cyborg. Two of her meet in 2023, and only one leaves."
+    },
+    {
+      "id": "cmxrqhl1uk6j708n3vaams1dy",
+      "name": "Black Bolt",
+      "slug": "black-bolt",
+      "description": "King of the Inhumans. His voice is the weapon: a whisper can level a city, so he doesn't speak."
+    },
+    {
+      "id": "cmxrqhlpnk6cc07n2691gnhme",
+      "name": "Maria Rambeau",
+      "slug": "maria-rambeau",
+      "description": "Air Force pilot and Carol Danvers's best friend; Monica's mother. On Earth-838 she is the one who became Captain Marvel."
+    },
+    {
+      "id": "cmxrqja0wk9rr08n3gb0lbjyh",
+      "name": "Ava Starr",
+      "slug": "ava-starr",
+      "description": "Ghost. A lab accident left her phasing in and out of solid matter; she sells that skill as a spy for hire."
+    },
+    {
+      "id": "cmxrqja11k9s108n35gk90me1",
+      "name": "Antonia Dreykov",
+      "slug": "antonia-dreykov",
+      "description": "Taskmaster. Dreykov's daughter, turned into a mimic who copies any fighting style she sees."
     }
   ],
   "people": [
@@ -2245,6 +2269,89 @@
       "universe": "cmxl4xrnsahu807k97hx513h4",
       "branchedFrom": "cmxl9pglkdki307k93b44mofe",
       "branchEvent": "cmxl8yvrfd8xg07lki053uguj"
+    },
+    {
+      "id": "cmxrqhl1mk6it08n3t1czo5s2",
+      "name": "Reed Richards (Earth-838)",
+      "slug": "reed-richards/earth-838/prime",
+      "heroName": "Mister Fantastic",
+      "species": "HUMAN",
+      "pronouns": [
+        "HE_HIM"
+      ],
+      "sex": "MALE",
+      "type": [],
+      "character": "cmxlacv03e39f07lkd49yw3jj",
+      "universe": "cmxl8vx3ud6sd07lkrsqyw3u5"
+    },
+    {
+      "id": "cmxrqhl1qk6j008n3jfv6nxyp",
+      "name": "Charles Xavier (Earth-838)",
+      "slug": "charles-xavier/earth-838/prime",
+      "heroName": "Professor X",
+      "species": "MUTANT",
+      "pronouns": [
+        "HE_HIM"
+      ],
+      "sex": "MALE",
+      "type": [],
+      "character": "cmxlaclv1e33207lkjfjkxogr",
+      "universe": "cmxl8vx3ud6sd07lkrsqyw3u5"
+    },
+    {
+      "id": "cmxrqhl1uk6j808n3k6krvekg",
+      "name": "Black Bolt (Earth-838)",
+      "slug": "black-bolt/earth-838/prime",
+      "species": "OTHER",
+      "pronouns": [
+        "HE_HIM"
+      ],
+      "sex": "MALE",
+      "type": [],
+      "character": "cmxrqhl1uk6j708n3vaams1dy",
+      "universe": "cmxl8vx3ud6sd07lkrsqyw3u5"
+    },
+    {
+      "id": "cmxrqhlpnk6cd07n2x4pci3v0",
+      "name": "Maria Rambeau (Earth-838)",
+      "slug": "maria-rambeau/earth-838/prime",
+      "heroName": "Captain Marvel",
+      "species": "HUMAN",
+      "pronouns": [
+        "SHE_HER"
+      ],
+      "sex": "FEMALE",
+      "type": [],
+      "character": "cmxrqhlpnk6cc07n2691gnhme",
+      "universe": "cmxl8vx3ud6sd07lkrsqyw3u5"
+    },
+    {
+      "id": "cmxrqja0wk9rs08n3vh99pgr0",
+      "name": "Ava Starr (Earth-199999)",
+      "slug": "ava-starr/earth-199999/prime",
+      "heroName": "Ghost",
+      "species": "HUMAN",
+      "pronouns": [
+        "SHE_HER"
+      ],
+      "sex": "FEMALE",
+      "type": [],
+      "character": "cmxrqja0wk9rr08n3gb0lbjyh",
+      "universe": "cmxl4xrnsahu807k97hx513h4"
+    },
+    {
+      "id": "cmxrqja11k9s208n3iyfbpjny",
+      "name": "Antonia Dreykov (Earth-199999)",
+      "slug": "antonia-dreykov/earth-199999/prime",
+      "heroName": "Taskmaster",
+      "species": "HUMAN",
+      "pronouns": [
+        "SHE_HER"
+      ],
+      "sex": "FEMALE",
+      "type": [],
+      "character": "cmxrqja11k9s108n35gk90me1",
+      "universe": "cmxl4xrnsahu807k97hx513h4"
     }
   ],
   "events": [
@@ -3679,6 +3786,177 @@
       "universe": "cmxl4xrnsahu807k97hx513h4",
       "sources": [
         "cmxl4yggzai6807k99az6uold"
+      ]
+    },
+    {
+      "id": "cmxrqh9qck5uq07n2rsl7qkqk",
+      "title": "Steve and Tony raid Camp Lehigh (1970)",
+      "type": "TIME_TRAVEL",
+      "ordinal": 11.9,
+      "storyDate": "1970-01-01",
+      "datePrecision": "YEAR",
+      "description": "After the 2012 grab fails, Steve and Tony jump to 1970 for the Tesseract and more Pym Particles. Tony runs into his father, who is waiting for Tony to be born.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxnp9fe51nhn07n3qcq41ecg",
+      "sources": [
+        "cmxl4yggzai6807k99az6uold"
+      ]
+    },
+    {
+      "id": "cmxrqh9qqk5vg07n24xcegtma",
+      "title": "Tony snaps with the stones and dies",
+      "type": "DEATH",
+      "ordinal": 60.5,
+      "storyDate": "2023-01-01",
+      "datePrecision": "YEAR",
+      "description": "Tony takes the stones from Thanos's gauntlet into his own armor and snaps. Thanos's army turns to dust, and the strain kills him.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxl4yck0ans407lkj5iw0jkz",
+      "sources": [
+        "cmxl4yggzai6807k99az6uold"
+      ]
+    },
+    {
+      "id": "cmxrqi2esk6yu07n2pc9g1tp0",
+      "title": "Strange and Wong save America from Gargantos",
+      "type": "FIGHT",
+      "ordinal": 74.1,
+      "storyDate": "2024-01-01",
+      "datePrecision": "YEAR",
+      "description": "A giant one-eyed creature chases a teenage girl through Manhattan. She can open doors between universes, and something is hunting her for it.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxl4y5f2anpt07lkr3xuxmku",
+      "sources": [
+        "cmxl8w3lfd6y607lk6etol5cr"
+      ]
+    },
+    {
+      "id": "cmxrqi2f6k6zk07n26h648gzn",
+      "title": "The Scarlet Witch attacks Kamar-Taj",
+      "type": "FIGHT",
+      "ordinal": 74.2,
+      "storyDate": "2024-01-01",
+      "datePrecision": "YEAR",
+      "description": "Wanda, corrupted by the Darkhold, wants America's power to reach a universe where her sons are real. Most of Kamar-Taj's sorcerers die holding her off.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxl8w2zcd29307k904rohqs3",
+      "sources": [
+        "cmxl8w3lfd6y607lk6etol5cr"
+      ]
+    },
+    {
+      "id": "cmxrqi2fnk70g07n2xr65gjbg",
+      "title": "America opens a star-shaped door and falls through the multiverse",
+      "type": "OTHER",
+      "ordinal": 74.3,
+      "storyDate": "2024-01-01",
+      "datePrecision": "YEAR",
+      "description": "Panicking, America opens a portal by accident. She and Strange tumble through universe after universe before landing on Earth-838.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxl8w2zcd29307k904rohqs3",
+      "sources": [
+        "cmxl8w3lfd6y607lk6etol5cr"
+      ]
+    },
+    {
+      "id": "cmxrqibtsk80408n3bxoq4mrm",
+      "title": "Strange and America arrive on Earth-838",
+      "type": "OTHER",
+      "ordinal": 5,
+      "datePrecision": "UNKNOWN",
+      "description": "A city where green means stop and the food is free. Strange learns his counterpart here died, and that this universe has its own heroes.",
+      "universe": "cmxl8vx3ud6sd07lkrsqyw3u5",
+      "sources": [
+        "cmxl8w3lfd6y607lk6etol5cr"
+      ]
+    },
+    {
+      "id": "cmxrqibu2k80m08n3t2ds9k6w",
+      "title": "The Illuminati put Strange on trial",
+      "type": "ARREST",
+      "ordinal": 8,
+      "datePrecision": "UNKNOWN",
+      "description": "Mordo brings Strange before the Illuminati, who blame Strange-838's use of the Darkhold for an incursion that destroyed a universe.",
+      "universe": "cmxl8vx3ud6sd07lkrsqyw3u5",
+      "sources": [
+        "cmxl8w3lfd6y607lk6etol5cr"
+      ]
+    },
+    {
+      "id": "cmxrqiko4k8ew08n3pb45lso5",
+      "title": "Wanda brings down Wundagore and every Darkhold",
+      "type": "DESTRUCTION",
+      "ordinal": 30,
+      "datePrecision": "UNKNOWN",
+      "description": "Seeing her sons on Earth-838 afraid of her, Wanda stops. She pulls the mountain down on herself, destroying the Darkhold in every universe.",
+      "universe": "cmxl8vx3ud6sd07lkrsqyw3u5",
+      "realm": "cmxrqiko5k8ez08n3wb0afw5w",
+      "sources": [
+        "cmxl8w3lfd6y607lk6etol5cr"
+      ]
+    },
+    {
+      "id": "cmxrqikomk8fv08n3o8bqrwh1",
+      "title": "Strange sends America home; she trains at Kamar-Taj",
+      "type": "OTHER",
+      "ordinal": 75.5,
+      "storyDate": "2024-01-01",
+      "datePrecision": "YEAR",
+      "description": "America opens a door home for both of them and stays on Earth-199999 to train at Kamar-Taj with Wong. Strange grows a third eye, a side effect of the Darkhold.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxl8w2zcd29307k904rohqs3",
+      "sources": [
+        "cmxl8w3lfd6y607lk6etol5cr"
+      ]
+    },
+    {
+      "id": "cmxrqjhftka6d08n3267mtjyg",
+      "title": "Valentina sends her operatives to the O.X.E. vault to kill each other",
+      "type": "FIGHT",
+      "ordinal": 85.1,
+      "datePrecision": "UNKNOWN",
+      "description": "Facing impeachment, Valentina cleans house: Yelena, Walker, Ghost and Taskmaster are each sent to the same vault to destroy evidence, each expecting the others as targets. A confused man named Bob is in there too.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxrqjhfuka6g08n3smh8cpba",
+      "sources": [
+        "cmxlacl8bdyyu07k9xp8yzfgq"
+      ]
+    },
+    {
+      "id": "cmxrqjhgkka7o08n3oh61vfy3",
+      "title": "Ghost kills Taskmaster",
+      "type": "DEATH",
+      "ordinal": 85.2,
+      "datePrecision": "UNKNOWN",
+      "description": "The first casualty in the vault, before anyone works out they've all been set up.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "realm": "cmxrqjhfuka6g08n3smh8cpba",
+      "sources": [
+        "cmxlacl8bdyyu07k9xp8yzfgq"
+      ]
+    },
+    {
+      "id": "cmxrqjr8ok9y907n2imegb7jk",
+      "title": "Bucky pulls the team together",
+      "type": "OTHER",
+      "ordinal": 85.3,
+      "datePrecision": "UNKNOWN",
+      "description": "Now a congressman investigating Valentina, Bucky catches up with the vault survivors and Red Guardian. The misfits start working as a team.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxlacl8bdyyu07k9xp8yzfgq"
+      ]
+    },
+    {
+      "id": "cmxrqjr9ak9z907n2y3xgbedu",
+      "title": "Bob becomes the Sentry",
+      "type": "TRANSFORMATION",
+      "ordinal": 85.4,
+      "datePrecision": "UNKNOWN",
+      "description": "Bob is the one survivor of Valentina's Sentry program, built to give her a superhero she controls. His powers wake, and so does his dark side: the Void.",
+      "universe": "cmxl4xrnsahu807k97hx513h4",
+      "sources": [
+        "cmxlacl8bdyyu07k9xp8yzfgq"
       ]
     }
   ],
@@ -5416,6 +5694,368 @@
       "personalOrdinal": 30,
       "event": "cmxl50ryaajjj07k9si1uspaf",
       "variant": "cmxmpatnalzhq07k94erjbkpq"
+    },
+    {
+      "id": "cmxrqh9qfk5uw07n2dheiszmh",
+      "label": "Tony meets his father",
+      "event": "cmxrqh9qck5uq07n2rsl7qkqk",
+      "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
+    },
+    {
+      "id": "cmxrqh9qik5v207n2aiivw5oo",
+      "label": "Steve sees Peggy through a window",
+      "personalOrdinal": 55,
+      "event": "cmxrqh9qck5uq07n2rsl7qkqk",
+      "variant": "cmxl4zqd2aiva07k9daiig8mk"
+    },
+    {
+      "id": "cmxrqh9qmk5v807n2e2dob5jn",
+      "label": "Howard talks fatherhood with a stranger",
+      "event": "cmxrqh9qck5uq07n2rsl7qkqk",
+      "variant": "cmxl9p8mkdp9h07lkns6hidh4"
+    },
+    {
+      "id": "cmxrqh9qtk5vm07n2sfed9s14",
+      "label": "Tony Stark dies",
+      "event": "cmxrqh9qqk5vg07n24xcegtma",
+      "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
+    },
+    {
+      "id": "cmxrqh9qwk5vs07n2llhza3fy",
+      "label": "2014 Thanos and his army turn to dust",
+      "event": "cmxrqh9qqk5vg07n24xcegtma",
+      "variant": "cmxl8z05vd8yy07lkf3dg5gfe"
+    },
+    {
+      "id": "cmxrqh9qzk5vy07n24i9d5u0k",
+      "label": "Pepper stays with him",
+      "event": "cmxrqh9qqk5vg07n24xcegtma",
+      "variant": "cmxl4zpq0aiuu07k9ay04ewlm"
+    },
+    {
+      "id": "cmxrqh9r3k5w407n20ekp8set",
+      "label": "Peter reaches Tony first",
+      "event": "cmxrqh9qqk5vg07n24xcegtma",
+      "variant": "cmxl6l5o1btu607lknq3jn4y0"
+    },
+    {
+      "id": "cmxrqh9r7k5wc07n29gl7ue49",
+      "label": "Iron Man @ Battle of Earth",
+      "event": "cmxl50ryaajjj07k9si1uspaf",
+      "variant": "cmxl6k1cibt7j07lk9fjeo2t5"
+    },
+    {
+      "id": "cmxrqi2evk6z007n2js5zdhpq",
+      "label": "Strange leaves a wedding to fight",
+      "personalOrdinal": 62,
+      "event": "cmxrqi2esk6yu07n2pc9g1tp0",
+      "variant": "cmxl6leuqbtws07lkjqd07oxm"
+    },
+    {
+      "id": "cmxrqi2eyk6z607n2ndvaf46v",
+      "label": "Wong fights Gargantos",
+      "event": "cmxrqi2esk6yu07n2pc9g1tp0",
+      "variant": "cmxl8wcn7d79107lkiuwp46kw"
+    },
+    {
+      "id": "cmxrqi2f1k6zc07n2s9z88n6e",
+      "label": "America lands on Earth-199999",
+      "event": "cmxrqi2esk6yu07n2pc9g1tp0",
+      "variant": "cmxl8wkrud7fd07lkkp6dpwqc"
+    },
+    {
+      "id": "cmxrqi2f9k6zq07n2vvsnau6y",
+      "label": "Wanda comes for America's power",
+      "event": "cmxrqi2f6k6zk07n26h648gzn",
+      "variant": "cmxl8wldxd2os07k9uk6lpbga"
+    },
+    {
+      "id": "cmxrqi2fck6zw07n2n89kukad",
+      "label": "Strange defends Kamar-Taj",
+      "personalOrdinal": 64,
+      "event": "cmxrqi2f6k6zk07n26h648gzn",
+      "variant": "cmxl6leuqbtws07lkjqd07oxm"
+    },
+    {
+      "id": "cmxrqi2ffk70207n20m5djhaq",
+      "label": "Wong holds the line",
+      "event": "cmxrqi2f6k6zk07n26h648gzn",
+      "variant": "cmxl8wcn7d79107lkiuwp46kw"
+    },
+    {
+      "id": "cmxrqi2fik70807n2vpkrlot8",
+      "label": "America is the target",
+      "event": "cmxrqi2f6k6zk07n26h648gzn",
+      "variant": "cmxl8wkrud7fd07lkkp6dpwqc"
+    },
+    {
+      "id": "cmxrqi2fpk70m07n2lfeaniml",
+      "label": "Strange is pulled along",
+      "personalOrdinal": 65,
+      "event": "cmxrqi2fnk70g07n2xr65gjbg",
+      "variant": "cmxl6leuqbtws07lkjqd07oxm"
+    },
+    {
+      "id": "cmxrqi2ftk70s07n2z2yscyxg",
+      "label": "America opens the door",
+      "event": "cmxrqi2fnk70g07n2xr65gjbg",
+      "variant": "cmxl8wkrud7fd07lkkp6dpwqc"
+    },
+    {
+      "id": "cmxrqibtuk80808n36yozgadh",
+      "label": "Strange arrives",
+      "personalOrdinal": 66,
+      "event": "cmxrqibtsk80408n3bxoq4mrm",
+      "variant": "cmxl6leuqbtws07lkjqd07oxm"
+    },
+    {
+      "id": "cmxrqibtyk80e08n3i9yko7ul",
+      "label": "America arrives",
+      "event": "cmxrqibtsk80408n3bxoq4mrm",
+      "variant": "cmxl8wkrud7fd07lkkp6dpwqc"
+    },
+    {
+      "id": "cmxrqibu4k80q08n38ymjkqb0",
+      "label": "Strange on trial for his counterpart",
+      "personalOrdinal": 68,
+      "event": "cmxrqibu2k80m08n3t2ds9k6w",
+      "variant": "cmxl6leuqbtws07lkjqd07oxm"
+    },
+    {
+      "id": "cmxrqibu8k80w08n3tvt1xt14",
+      "label": "Mordo brings him in",
+      "event": "cmxrqibu2k80m08n3t2ds9k6w",
+      "variant": "cmxl8wd9nd79h07lk0kuwtsti"
+    },
+    {
+      "id": "cmxrqibuck81208n3by4nb5x7",
+      "label": "Captain Carter sits in judgment",
+      "event": "cmxrqibu2k80m08n3t2ds9k6w",
+      "variant": "cmxl9p80sdp9007lkfnxsqcxq"
+    },
+    {
+      "id": "cmxrqibufk81808n32dpwvsna",
+      "label": "Reed Richards sits in judgment",
+      "event": "cmxrqibu2k80m08n3t2ds9k6w",
+      "variant": "cmxrqhl1mk6it08n3t1czo5s2"
+    },
+    {
+      "id": "cmxrqibujk81e08n35la51qm8",
+      "label": "Professor X sits in judgment",
+      "event": "cmxrqibu2k80m08n3t2ds9k6w",
+      "variant": "cmxrqhl1qk6j008n3jfv6nxyp"
+    },
+    {
+      "id": "cmxrqibunk81k08n3jro210n3",
+      "label": "Black Bolt sits in judgment",
+      "event": "cmxrqibu2k80m08n3t2ds9k6w",
+      "variant": "cmxrqhl1uk6j808n3k6krvekg"
+    },
+    {
+      "id": "cmxrqibuqk81q08n3r1ha6s6c",
+      "label": "Captain Marvel sits in judgment",
+      "event": "cmxrqibu2k80m08n3t2ds9k6w",
+      "variant": "cmxrqhlpnk6cd07n2x4pci3v0"
+    },
+    {
+      "id": "cmxrqichfk7qp07n2o1kbldxo",
+      "label": "Reed Richards killed",
+      "event": "cmxl9qb65dpwe07lkg9gbnudr",
+      "variant": "cmxrqhl1mk6it08n3t1czo5s2"
+    },
+    {
+      "id": "cmxrqichjk7qv07n29z4mgra0",
+      "label": "Black Bolt killed",
+      "event": "cmxl9qb65dpwe07lkg9gbnudr",
+      "variant": "cmxrqhl1uk6j808n3k6krvekg"
+    },
+    {
+      "id": "cmxrqichmk7r107n2opojl5f5",
+      "label": "Maria Rambeau killed",
+      "event": "cmxl9qb65dpwe07lkg9gbnudr",
+      "variant": "cmxrqhlpnk6cd07n2x4pci3v0"
+    },
+    {
+      "id": "cmxrqichqk7r707n2gcl3ty9y",
+      "label": "Xavier killed",
+      "event": "cmxl9qb65dpwe07lkg9gbnudr",
+      "variant": "cmxrqhl1qk6j008n3jfv6nxyp"
+    },
+    {
+      "id": "cmxrqiko7k8f408n3xjwzejn9",
+      "label": "Wanda brings the mountain down on herself",
+      "event": "cmxrqiko4k8ew08n3pb45lso5",
+      "variant": "cmxl8wldxd2os07k9uk6lpbga"
+    },
+    {
+      "id": "cmxrqikobk8fa08n3n5ed6j3q",
+      "label": "America turns her power on Wanda",
+      "event": "cmxrqiko4k8ew08n3pb45lso5",
+      "variant": "cmxl8wkrud7fd07lkkp6dpwqc"
+    },
+    {
+      "id": "cmxrqikoek8fg08n31q0c79xy",
+      "label": "Wanda-838 shields her sons",
+      "event": "cmxrqiko4k8ew08n3pb45lso5",
+      "variant": "cmxl8wldzd2oz07k9ly8has3f"
+    },
+    {
+      "id": "cmxrqikohk8fm08n3tcfkyex4",
+      "label": "Strange, back in his own body, reaches Wundagore",
+      "personalOrdinal": 85,
+      "event": "cmxrqiko4k8ew08n3pb45lso5",
+      "variant": "cmxl6leuqbtws07lkjqd07oxm"
+    },
+    {
+      "id": "cmxrqikopk8g108n3y7df7swn",
+      "label": "Strange comes home with a third eye",
+      "personalOrdinal": 90,
+      "event": "cmxrqikomk8fv08n3o8bqrwh1",
+      "variant": "cmxl6leuqbtws07lkjqd07oxm"
+    },
+    {
+      "id": "cmxrqikosk8g708n3ch7w9pj3",
+      "label": "America starts training",
+      "event": "cmxrqikomk8fv08n3o8bqrwh1",
+      "variant": "cmxl8wkrud7fd07lkkp6dpwqc"
+    },
+    {
+      "id": "cmxrqikowk8gd08n3j5w5348f",
+      "label": "Wong rebuilds Kamar-Taj",
+      "event": "cmxrqikomk8fv08n3o8bqrwh1",
+      "variant": "cmxl8wcn7d79107lkiuwp46kw"
+    },
+    {
+      "id": "cmxrqjhfxka6l08n3rlrqhitn",
+      "label": "Yelena on her last job for Valentina",
+      "event": "cmxrqjhftka6d08n3267mtjyg",
+      "variant": "cmxladxbbdzsi07k9ezxjf634"
+    },
+    {
+      "id": "cmxrqjhg1ka6r08n3sl3r2e85",
+      "label": "Walker sent to the vault",
+      "event": "cmxrqjhftka6d08n3267mtjyg",
+      "variant": "cmxl9p97ydp9u07lkfbq9wy2s"
+    },
+    {
+      "id": "cmxrqjhg4ka6x08n3y0zn34c9",
+      "label": "Ghost sent to the vault",
+      "event": "cmxrqjhftka6d08n3267mtjyg",
+      "variant": "cmxrqja0wk9rs08n3vh99pgr0"
+    },
+    {
+      "id": "cmxrqjhg8ka7308n3hgzhy3h6",
+      "label": "Taskmaster sent to the vault",
+      "event": "cmxrqjhftka6d08n3267mtjyg",
+      "variant": "cmxrqja11k9s208n3iyfbpjny"
+    },
+    {
+      "id": "cmxrqjhgbka7908n385rt5l5c",
+      "label": "Bob wakes up in the vault",
+      "event": "cmxrqjhftka6d08n3267mtjyg",
+      "variant": "cmxladxwee42v07lk1q8rfrbt"
+    },
+    {
+      "id": "cmxrqjhgfka7f08n3gcd179sj",
+      "label": "Valentina gives the orders",
+      "event": "cmxrqjhftka6d08n3267mtjyg",
+      "variant": "cmxladxwhe43907lk7e8q76ie"
+    },
+    {
+      "id": "cmxrqjhgmka7s08n31sswm9p9",
+      "label": "Ghost takes the shot",
+      "event": "cmxrqjhgkka7o08n3oh61vfy3",
+      "variant": "cmxrqja0wk9rs08n3vh99pgr0"
+    },
+    {
+      "id": "cmxrqjhgqka7y08n3gj4b903n",
+      "label": "Taskmaster killed",
+      "event": "cmxrqjhgkka7o08n3oh61vfy3",
+      "variant": "cmxrqja11k9s208n3iyfbpjny"
+    },
+    {
+      "id": "cmxrqjr8qk9yd07n2hxgmnray",
+      "label": "Congressman Barnes joins them",
+      "event": "cmxrqjr8ok9y907n2imegb7jk",
+      "variant": "cmxl791jwc7if07lk7z4z6667"
+    },
+    {
+      "id": "cmxrqjr8uk9yj07n2h8tuph10",
+      "label": "Yelena leads the escape",
+      "event": "cmxrqjr8ok9y907n2imegb7jk",
+      "variant": "cmxladxbbdzsi07k9ezxjf634"
+    },
+    {
+      "id": "cmxrqjr8xk9yp07n2zapnx1ii",
+      "label": "Walker joins, reluctantly",
+      "event": "cmxrqjr8ok9y907n2imegb7jk",
+      "variant": "cmxl9p97ydp9u07lkfbq9wy2s"
+    },
+    {
+      "id": "cmxrqjr91k9yv07n2rdz40elz",
+      "label": "Ghost joins",
+      "event": "cmxrqjr8ok9y907n2imegb7jk",
+      "variant": "cmxrqja0wk9rs08n3vh99pgr0"
+    },
+    {
+      "id": "cmxrqjr95k9z107n23hjgp7m9",
+      "label": "Red Guardian drives the getaway",
+      "event": "cmxrqjr8ok9y907n2imegb7jk",
+      "variant": "cmxladxwge43207lkzuijik0z"
+    },
+    {
+      "id": "cmxrqjr9bk9zd07n247bafpab",
+      "label": "Bob turns into the Sentry",
+      "event": "cmxrqjr9ak9z907n2y3xgbedu",
+      "variant": "cmxladxwee42v07lk1q8rfrbt"
+    },
+    {
+      "id": "cmxrqjr9fk9zj07n25v9n015s",
+      "label": "Valentina gets the hero she built",
+      "event": "cmxrqjr9ak9z907n2y3xgbedu",
+      "variant": "cmxladxwhe43907lk7e8q76ie"
+    },
+    {
+      "id": "cmxrqjyjlkaha07n2059qfc7r",
+      "label": "Ghost with the Thunderbolts",
+      "event": "cmxlaeymce4wf07lk1zp5o9j4",
+      "variant": "cmxrqja0wk9rs08n3vh99pgr0"
+    },
+    {
+      "id": "cmxrqjyjqkahi07n28bpujfvg",
+      "label": "Yelena on stage",
+      "event": "cmxlaf5mve50107lkexjlepdv",
+      "variant": "cmxladxbbdzsi07k9ezxjf634"
+    },
+    {
+      "id": "cmxrqjyjukaho07n2x4tshrau",
+      "label": "Bucky on stage",
+      "event": "cmxlaf5mve50107lkexjlepdv",
+      "variant": "cmxl791jwc7if07lk7z4z6667"
+    },
+    {
+      "id": "cmxrqjyjxkahu07n2qwk6jvhd",
+      "label": "Walker on stage",
+      "event": "cmxlaf5mve50107lkexjlepdv",
+      "variant": "cmxl9p97ydp9u07lkfbq9wy2s"
+    },
+    {
+      "id": "cmxrqjyk0kai207n2t8yk3lyu",
+      "label": "Ghost on stage",
+      "event": "cmxlaf5mve50107lkexjlepdv",
+      "variant": "cmxrqja0wk9rs08n3vh99pgr0"
+    },
+    {
+      "id": "cmxrqjyk4kai807n21eschr2r",
+      "label": "Red Guardian on stage",
+      "event": "cmxlaf5mve50107lkexjlepdv",
+      "variant": "cmxladxwge43207lkzuijik0z"
+    },
+    {
+      "id": "cmxrqjyk7kaie07n2i9o4rifq",
+      "label": "Bob on stage",
+      "event": "cmxlaf5mve50107lkexjlepdv",
+      "variant": "cmxladxwee42v07lk1q8rfrbt"
     }
   ],
   "spans": [
@@ -6680,6 +7320,84 @@
       "role": "Member",
       "variant": "cmxmoebkbl69g07lkrj5uy14e",
       "organization": "cmxnp9vjp1o9607n3ekll5j79"
+    },
+    {
+      "id": "cmxrqiz4mk8qx07n2n4702v0z",
+      "kind": "MEMBERSHIP",
+      "label": "Captain Carter @ Illuminati",
+      "role": "Member",
+      "variant": "cmxl9p80sdp9007lkfnxsqcxq",
+      "organization": "cmxrqhlptk6cm07n25t461l5h",
+      "toEvent": "cmxl9qb65dpwe07lkg9gbnudr"
+    },
+    {
+      "id": "cmxrqiz4rk8rb07n2xvwkuinu",
+      "kind": "MEMBERSHIP",
+      "label": "Reed Richards @ Illuminati",
+      "role": "Member",
+      "variant": "cmxrqhl1mk6it08n3t1czo5s2",
+      "organization": "cmxrqhlptk6cm07n25t461l5h",
+      "toEvent": "cmxl9qb65dpwe07lkg9gbnudr"
+    },
+    {
+      "id": "cmxrqiz4wk8rk07n2x0yh7qd4",
+      "kind": "MEMBERSHIP",
+      "label": "Professor X @ Illuminati",
+      "role": "Member",
+      "variant": "cmxrqhl1qk6j008n3jfv6nxyp",
+      "organization": "cmxrqhlptk6cm07n25t461l5h",
+      "toEvent": "cmxl9qb65dpwe07lkg9gbnudr"
+    },
+    {
+      "id": "cmxrqizs3k8tf07n2atwowauk",
+      "kind": "MEMBERSHIP",
+      "label": "Black Bolt @ Illuminati",
+      "role": "Member",
+      "variant": "cmxrqhl1uk6j808n3k6krvekg",
+      "organization": "cmxrqhlptk6cm07n25t461l5h",
+      "toEvent": "cmxl9qb65dpwe07lkg9gbnudr"
+    },
+    {
+      "id": "cmxrqizs8k8to07n2mp4v6gop",
+      "kind": "MEMBERSHIP",
+      "label": "Captain Marvel @ Illuminati",
+      "role": "Member",
+      "variant": "cmxrqhlpnk6cd07n2x4pci3v0",
+      "organization": "cmxrqhlptk6cm07n25t461l5h",
+      "toEvent": "cmxl9qb65dpwe07lkg9gbnudr"
+    },
+    {
+      "id": "cmxrqizsdk8tx07n2yb9pmtzj",
+      "kind": "MEMBERSHIP",
+      "label": "Mordo @ Illuminati",
+      "role": "Sorcerer Supreme (after Strange-838)",
+      "variant": "cmxl8wd9nd79h07lk0kuwtsti",
+      "organization": "cmxrqhlptk6cm07n25t461l5h"
+    },
+    {
+      "id": "cmxrqj0c9k8wf07n25hclrimj",
+      "kind": "MEMBERSHIP",
+      "label": "Strange-838 @ Illuminati",
+      "role": "Founder; executed by the others",
+      "variant": "cmxl8wsepd2sy07k9fff10tb5",
+      "organization": "cmxrqhlptk6cm07n25t461l5h"
+    },
+    {
+      "id": "cmxrqjykckain07n23rr5g5ap",
+      "kind": "MEMBERSHIP",
+      "label": "Ghost, New Avengers",
+      "role": "Member",
+      "variant": "cmxrqja0wk9rs08n3vh99pgr0",
+      "organization": "cmxlagntfe6k807lkrl56y83x",
+      "fromEvent": "cmxlaf5mve50107lkexjlepdv"
+    },
+    {
+      "id": "cmxrqjz62kajp07n21ztu4yo3",
+      "kind": "MEMBERSHIP",
+      "label": "Valentina @ O.X.E. Group",
+      "role": "Head",
+      "variant": "cmxladxwhe43907lk7e8q76ie",
+      "organization": "cmxrqja16k9sb08n319k18gso"
     }
   ],
   "beats": [
@@ -7603,6 +8321,16 @@
       "id": "cmxnp9w411scp07n886554eov",
       "name": "Nova Corps",
       "kind": "AGENCY"
+    },
+    {
+      "id": "cmxrqhlptk6cm07n25t461l5h",
+      "name": "Illuminati",
+      "kind": "TEAM"
+    },
+    {
+      "id": "cmxrqja16k9sb08n319k18gso",
+      "name": "O.X.E. Group",
+      "kind": "OTHER"
     }
   ],
   "parentages": [
@@ -7947,6 +8675,18 @@
       "name": "Midgard",
       "description": "Earth, as the Asgardians count it: one of the Nine Realms. Earth's cities and countries sit inside it.",
       "realmType": "REALM"
+    },
+    {
+      "id": "cmxrqiko5k8ez08n3wb0afw5w",
+      "name": "Mount Wundagore",
+      "description": "The mountain where the Darkhold's spells were first carved, and the throne of the Scarlet Witch.",
+      "realmType": "PLACE"
+    },
+    {
+      "id": "cmxrqjhfuka6g08n3smh8cpba",
+      "name": "O.X.E. vault",
+      "description": "A remote O.X.E. Group facility with an incinerator, built to make evidence and people disappear.",
+      "realmType": "PLACE"
     }
   ],
   "canonEvents": [
