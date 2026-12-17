@@ -57,11 +57,18 @@ export function variantDescription(v: Variant): string {
   const parent = get.variant(v.branchedFrom);
   const siblings = character ? variantsOf(character.id).length - 1 : 0;
 
-  const span = events.length === 0 ? []
-    : events.length === 1 ? [`On file for ${quote(events[0].title)}.`]
+  const first = events[0], last = events[events.length - 1];
+  // Don't name the death twice: when it's the last event, the range stops short of it.
+  const endsInDeath = !!death?.e && last?.id === death.e.id;
+  const span = events.length === 0 || (events.length === 1 && endsInDeath) ? []
+    : events.length === 1 ? [`On file for ${quote(first.title)}.`]
+    : endsInDeath ? [
+        `${events.length} events on file, starting with ${quote(first.title)}.`,
+        `${events.length} events on file.`,
+      ]
     : [
-        `${events.length} events on file, from ${quote(events[0].title)} to ${quote(events[events.length - 1].title)}.`,
-        `${events.length} events on file, ending with ${quote(events[events.length - 1].title)}.`,
+        `${events.length} events on file, from ${quote(first.title)} to ${quote(last.title)}.`,
+        `${events.length} events on file, ending with ${quote(last.title)}.`,
         `${events.length} events on file.`,
       ];
 
