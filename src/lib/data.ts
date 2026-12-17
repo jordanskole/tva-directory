@@ -9,7 +9,7 @@ export interface Universe { id: Id; name: string; designation: string; kind?: st
 export interface Character { id: Id; name: string; slug: string; description?: string; person?: Id }
 export interface Person { id: Id; name: string; born?: string; died?: string; wikidataId?: string; imdbId?: string; character: Id }
 export interface Variant { id: Id; name: string; slug: string; heroName?: string; species?: string; pronouns?: string[]; type?: string[]; character?: Id; universe?: Id; branchedFrom?: Id; branchEvent?: Id }
-export interface Event { id: Id; title: string; type: string; ordinal?: number; storyDate?: string; datePrecision: string; description?: string; universe?: Id; sources?: Id[]; canonEvent?: Id; realm?: Id }
+export interface Event { id: Id; slug?: string; title: string; type: string; ordinal?: number; storyDate?: string; datePrecision: string; description?: string; universe?: Id; sources?: Id[]; canonEvent?: Id; realm?: Id }
 export interface Participation { id: Id; label?: string; canonRole?: string; side?: string; form?: string; personalOrdinal?: number; effectiveOrdinal?: number; event?: Id; variant?: Id }
 export interface Span { id: Id; kind: string; label?: string; note?: string; role?: string; level?: number; form?: string; alignment?: string; variant?: Id; host?: Id; organization?: Id; power?: Id; macguffin?: Id; fromEvent?: Id; toEvent?: Id; fromParticipation?: Id; toParticipation?: Id }
 export interface Beat { id: Id; label?: string; journeyStage?: string; archetype?: string; journey?: Id; participation?: Id }

@@ -2357,6 +2357,7 @@
   "events": [
     {
       "id": "cmxl507zoaose07lkk0wtyj30",
+      "slug": "odin-takes-infant-loki-from-jotunheim",
       "title": "Odin takes infant Loki from Jotunheim",
       "type": "ORIGIN",
       "ordinal": 10,
@@ -2370,6 +2371,7 @@
     },
     {
       "id": "cmxl507zqaosm07lkwwo9mpg1",
+      "slug": "battle-of-new-york",
       "title": "Battle of New York",
       "type": "FIGHT",
       "ordinal": 20,
@@ -2383,6 +2385,7 @@
     },
     {
       "id": "cmxl508ktaot507lk2p70320d",
+      "slug": "loki-escapes-with-the-tesseract-2012-time-heist",
       "title": "Loki escapes with the Tesseract (2012 time heist)",
       "type": "BRANCHING",
       "ordinal": 20.5,
@@ -2397,6 +2400,7 @@
     },
     {
       "id": "cmxl508kwaotd07lkrr7o75aq",
+      "slug": "tva-arrests-loki-in-the-gobi-desert",
       "title": "TVA arrests Loki in the Gobi Desert",
       "type": "ARREST",
       "ordinal": 1,
@@ -2410,6 +2414,7 @@
     },
     {
       "id": "cmxl509a0aj5w07k992lbtgky",
+      "slug": "mobius-recruits-loki-to-hunt-a-variant",
       "title": "Mobius recruits Loki to hunt a variant",
       "type": "OTHER",
       "ordinal": 10,
@@ -2422,6 +2427,7 @@
     },
     {
       "id": "cmxl509a3aj6407k90g12oz6p",
+      "slug": "loki-vs-sylvie-at-tva-headquarters",
       "title": "Loki vs Sylvie at TVA Headquarters",
       "type": "FIGHT",
       "ordinal": 20,
@@ -2434,6 +2440,7 @@
     },
     {
       "id": "cmxl50i5uap0k07lkcemvmo65",
+      "slug": "loki-and-sylvie-bond-on-lamentis-1",
       "title": "Loki and Sylvie bond on Lamentis-1",
       "type": "OTHER",
       "ordinal": 90,
@@ -2448,6 +2455,7 @@
     },
     {
       "id": "cmxl50i5wap0s07lktqae95wp",
+      "slug": "classic-lokis-sacrifice-in-the-void",
       "title": "Classic Loki's sacrifice in the Void",
       "type": "DEATH",
       "ordinal": 30,
@@ -2460,6 +2468,7 @@
     },
     {
       "id": "cmxl50itgap1o07lkrrz9av93",
+      "slug": "sylvie-kills-he-who-remains",
       "title": "Sylvie kills He Who Remains",
       "type": "DEATH",
       "ordinal": 40,
@@ -2473,6 +2482,7 @@
     },
     {
       "id": "cmxl50itiap1w07lk2qkfo2mn",
+      "slug": "loki-becomes-the-heart-of-yggdrasil",
       "title": "Loki becomes the heart of Yggdrasil",
       "type": "TRANSFORMATION",
       "ordinal": 50,
@@ -2485,6 +2495,7 @@
     },
     {
       "id": "cmxl50jeuap2e07lkxhghvaxd",
+      "slug": "thanos-kills-loki-aboard-the-statesman",
       "title": "Thanos kills Loki aboard the Statesman",
       "type": "DEATH",
       "ordinal": 40,
@@ -2497,6 +2508,7 @@
     },
     {
       "id": "cmxl50jevap2k07lkuydipzud",
+      "slug": "mjolnir-forged-in-nidavellir",
       "title": "Mjolnir forged in Nidavellir",
       "type": "CREATION",
       "ordinal": 5,
@@ -2509,6 +2521,7 @@
     },
     {
       "id": "cmxl50ry8ajjb07k9cs1nfey4",
+      "slug": "hela-destroys-mjolnir",
       "title": "Hela destroys Mjolnir",
       "type": "DESTRUCTION",
       "ordinal": 35,
@@ -2522,6 +2535,7 @@
     },
     {
       "id": "cmxl50ryaajjj07k9si1uspaf",
+      "slug": "battle-of-earth",
       "title": "Battle of Earth",
       "type": "FIGHT",
       "ordinal": 60,
@@ -2535,6 +2549,7 @@
     },
     {
       "id": "cmxl50skpajk307k9arfts5wz",
+      "slug": "thor-retrieves-mjolnir-from-2013-asgard",
       "title": "Thor retrieves Mjolnir from 2013 Asgard",
       "type": "TIME_TRAVEL",
       "ordinal": 25,
@@ -2549,6 +2564,7 @@
     },
     {
       "id": "cmxl50skrajkb07k95ho5gd5p",
+      "slug": "rhodes-takes-the-mark-ii-armor-war-machine",
       "title": "Rhodes takes the Mark II armor (War Machine)",
       "type": "ORIGIN",
       "ordinal": 15,
@@ -2561,6 +2577,7 @@
     },
     {
       "id": "cmxl50t5iajkj07k9ood1h3lo",
+      "slug": "pepper-is-injected-with-extremis",
       "title": "Pepper is injected with Extremis",
       "type": "TRANSFORMATION",
       "ordinal": 22,
@@ -2573,6 +2590,7 @@
     },
     {
       "id": "cmxl50t5kajkp07k9cq3ui08l",
+      "slug": "tony-cures-pepper-of-extremis",
       "title": "Tony cures Pepper of Extremis",
       "type": "TRANSFORMATION",
       "ordinal": 23,
@@ -2585,6 +2603,7 @@
     },
     {
       "id": "cmxl512r3ajry07k9k0h2nsxn",
+      "slug": "loki-and-odin-swear-blood-brotherhood",
       "title": "Loki and Odin swear blood brotherhood",
       "type": "OTHER",
       "ordinal": 1,
@@ -2598,6 +2617,7 @@
     },
     {
       "id": "cmxl5nr25b49807lkam1qgqvh",
+      "slug": "sylvies-timeline-diverges-childhood",
       "title": "Sylvie's timeline diverges (childhood)",
       "type": "BRANCHING",
       "datePrecision": "UNKNOWN",
@@ -2607,6 +2627,7 @@
     },
     {
       "id": "cmxl6k8ujbtc907lkotafq3ss",
+      "slug": "tony-and-bruce-bring-ultron-online",
       "title": "Tony and Bruce bring Ultron online",
       "type": "CREATION",
       "ordinal": 29,
@@ -2620,6 +2641,7 @@
     },
     {
       "id": "cmxl6k8umbtch07lke9yfeiqi",
+      "slug": "vision-is-born-from-the-cradle",
       "title": "Vision is born from the Cradle",
       "type": "ORIGIN",
       "ordinal": 30,
@@ -2634,6 +2656,7 @@
     },
     {
       "id": "cmxl6k9f7bnx907k9u7s8k6c9",
+      "slug": "thanos-tears-the-mind-stone-from-vision",
       "title": "Thanos tears the Mind Stone from Vision",
       "type": "DEATH",
       "ordinal": 42,
@@ -2646,6 +2669,7 @@
     },
     {
       "id": "cmxl6lov9bojh07k9qopujqg2",
+      "slug": "uncle-ben-is-killed",
       "title": "Uncle Ben is killed",
       "type": "DEATH",
       "ordinal": 10,
@@ -2660,6 +2684,7 @@
     },
     {
       "id": "cmxl6lovcbojp07k9l4fft2rj",
+      "slug": "gwen-stacy-falls-from-the-clock-tower",
       "title": "Gwen Stacy falls from the clock tower",
       "type": "DEATH",
       "ordinal": 10,
@@ -2674,6 +2699,7 @@
     },
     {
       "id": "cmxl6lpjtbojz07k9ie7gspbl",
+      "slug": "miles-is-bitten-by-a-radioactive-spider",
       "title": "Miles is bitten by a radioactive spider",
       "type": "ORIGIN",
       "ordinal": 10,
@@ -2686,6 +2712,7 @@
     },
     {
       "id": "cmxl6lpjvbok707k9eqmcyolt",
+      "slug": "stranges-forgetting-spell-goes-wrong",
       "title": "Strange's forgetting spell goes wrong",
       "type": "OTHER",
       "ordinal": 70,
@@ -2700,6 +2727,7 @@
     },
     {
       "id": "cmxl6lq5jbokh07k954atc39v",
+      "slug": "may-parker-is-killed-by-the-green-goblin",
       "title": "May Parker is killed by the Green Goblin",
       "type": "DEATH",
       "ordinal": 71,
@@ -2714,6 +2742,7 @@
     },
     {
       "id": "cmxl6lq5lbokp07k9yg4oxekl",
+      "slug": "battle-at-the-statue-of-liberty",
       "title": "Battle at the Statue of Liberty",
       "type": "FIGHT",
       "ordinal": 72,
@@ -2728,6 +2757,7 @@
     },
     {
       "id": "cmxl6lxinbon307k9ff8bmosz",
+      "slug": "the-world-forgets-peter-parker",
       "title": "The world forgets Peter Parker",
       "type": "OTHER",
       "ordinal": 73,
@@ -2742,6 +2772,7 @@
     },
     {
       "id": "cmxl71sm6c3b107lkxgmx438g",
+      "slug": "kingpins-collider-pulls-spider-people-into-earth-1610",
       "title": "Kingpin's collider pulls Spider-people into Earth-1610",
       "type": "FIGHT",
       "ordinal": 20,
@@ -2754,6 +2785,7 @@
     },
     {
       "id": "cmxl79do5c7nq07lk8uoil83l",
+      "slug": "hulk-smashes-loki-puny-god",
       "title": "Hulk smashes Loki ('puny god')",
       "type": "FIGHT",
       "ordinal": 20.2,
@@ -2767,6 +2799,7 @@
     },
     {
       "id": "cmxl79do7c7ny07lk96viamjh",
+      "slug": "battle-of-sokovia",
       "title": "Battle of Sokovia",
       "type": "FIGHT",
       "ordinal": 31,
@@ -2780,6 +2813,7 @@
     },
     {
       "id": "cmxl79ea5c2nu07k9zky2durt",
+      "slug": "airport-battle",
       "title": "Airport battle",
       "type": "FIGHT",
       "ordinal": 33,
@@ -2794,6 +2828,7 @@
     },
     {
       "id": "cmxl79ea7c2o207k93o3uowz4",
+      "slug": "tony-vs-steve-and-bucky-in-siberia",
       "title": "Tony vs Steve and Bucky in Siberia",
       "type": "FIGHT",
       "ordinal": 33.5,
@@ -2807,6 +2842,7 @@
     },
     {
       "id": "cmxl79nkzc2rd07k9k2rr15xj",
+      "slug": "thor-vs-hulk-in-the-sakaar-arena",
       "title": "Thor vs Hulk in the Sakaar arena",
       "type": "FIGHT",
       "ordinal": 35.5,
@@ -2820,6 +2856,7 @@
     },
     {
       "id": "cmxl79nl1c2rl07k9a5y7y4uv",
+      "slug": "surtur-destroys-asgard",
       "title": "Surtur destroys Asgard",
       "type": "DESTRUCTION",
       "ordinal": 36,
@@ -2835,6 +2872,7 @@
     },
     {
       "id": "cmxl79o8bc7r507lk3xntxv8n",
+      "slug": "ragnarok-myth",
       "title": "Ragnarok (myth)",
       "type": "FIGHT",
       "ordinal": 100,
@@ -2848,6 +2886,7 @@
     },
     {
       "id": "cmxl79o8ec7rd07lkx1bpbu1p",
+      "slug": "train-fight",
       "title": "Train fight",
       "type": "FIGHT",
       "ordinal": 20,
@@ -2861,6 +2900,7 @@
     },
     {
       "id": "cmxl79owuc2rx07k9gaqf11ku",
+      "slug": "times-square-vs-electro",
       "title": "Times Square vs Electro",
       "type": "FIGHT",
       "ordinal": 9,
@@ -2874,6 +2914,7 @@
     },
     {
       "id": "cmxl79owwc2s507k9b52akg8f",
+      "slug": "peter-parker-earth-65-dies-as-the-lizard",
       "title": "Peter Parker (Earth-65) dies as the Lizard",
       "type": "DEATH",
       "ordinal": 10,
@@ -2886,6 +2927,7 @@
     },
     {
       "id": "cmxl7b6pvc8op07lkocrn4gwe",
+      "slug": "old-steve-gives-sam-the-shield",
       "title": "Old Steve gives Sam the shield",
       "type": "OTHER",
       "ordinal": 61,
@@ -2898,6 +2940,7 @@
     },
     {
       "id": "cmxl8x6r7d30q07k993ta9f0r",
+      "slug": "stephen-stranges-car-crash",
       "title": "Stephen Strange's car crash",
       "type": "ORIGIN",
       "ordinal": 32,
@@ -2910,6 +2953,7 @@
     },
     {
       "id": "cmxl8x6r8d30w07k9lo8ahrxx",
+      "slug": "kaecilius-mortally-wounds-the-ancient-one",
       "title": "Kaecilius mortally wounds the Ancient One",
       "type": "DEATH",
       "ordinal": 32.6,
@@ -2922,6 +2966,7 @@
     },
     {
       "id": "cmxl8x7g2d31807k90hacgs2c",
+      "slug": "strange-bargains-with-dormammu-time-loop",
       "title": "Strange bargains with Dormammu (time loop)",
       "type": "FIGHT",
       "ordinal": 32.7,
@@ -2935,6 +2980,7 @@
     },
     {
       "id": "cmxl8x7g4d31g07k9l5z50w8y",
+      "slug": "mordo-turns-his-back-on-the-masters",
       "title": "Mordo turns his back on the Masters",
       "type": "OTHER",
       "ordinal": 32.8,
@@ -2948,6 +2994,7 @@
     },
     {
       "id": "cmxl8xgd6d36h07k9l7a62b4f",
+      "slug": "battle-on-titan",
       "title": "Battle on Titan",
       "type": "FIGHT",
       "ordinal": 41,
@@ -2962,6 +3009,7 @@
     },
     {
       "id": "cmxl8xgd8d36p07k98dw20r2a",
+      "slug": "the-snap",
       "title": "The Snap",
       "type": "OTHER",
       "ordinal": 43,
@@ -2976,6 +3024,7 @@
     },
     {
       "id": "cmxl8xh09d7up07lkup1cr766",
+      "slug": "thanos-destroys-the-infinity-stones",
       "title": "Thanos destroys the Infinity Stones",
       "type": "DESTRUCTION",
       "ordinal": 44,
@@ -2988,6 +3037,7 @@
     },
     {
       "id": "cmxl8xh0bd7uv07lkwi9c8lrd",
+      "slug": "the-ancient-one-gives-bruce-the-time-stone-2012",
       "title": "The Ancient One gives Bruce the Time Stone (2012)",
       "type": "TIME_TRAVEL",
       "ordinal": 20.6,
@@ -3002,6 +3052,7 @@
     },
     {
       "id": "cmxl8xhl6d38k07k98qsr1ddp",
+      "slug": "defender-strange-dies-protecting-america",
       "title": "Defender Strange dies protecting America",
       "type": "DEATH",
       "ordinal": 10,
@@ -3013,6 +3064,7 @@
     },
     {
       "id": "cmxl8xhl8d38q07k971zsnl01",
+      "slug": "wanda-dreamwalks-into-wanda-838",
       "title": "Wanda dreamwalks into Wanda-838",
       "type": "OTHER",
       "ordinal": 10,
@@ -3025,6 +3077,7 @@
     },
     {
       "id": "cmxl8xprrd81p07lkzt1lyidl",
+      "slug": "strange-vs-sinister-strange",
       "title": "Strange vs Sinister Strange",
       "type": "FIGHT",
       "ordinal": 20,
@@ -3037,6 +3090,7 @@
     },
     {
       "id": "cmxl8xprtd81v07lkth4gj7wm",
+      "slug": "strange-dreamwalks-into-defender-stranges-corpse",
       "title": "Strange dreamwalks into Defender Strange's corpse",
       "type": "OTHER",
       "ordinal": 75,
@@ -3050,6 +3104,7 @@
     },
     {
       "id": "cmxl8yvrcd8xa07lki924nrgf",
+      "slug": "thor-kills-thanos-at-the-garden",
       "title": "Thor kills Thanos at the Garden",
       "type": "DEATH",
       "ordinal": 45,
@@ -3063,6 +3118,7 @@
     },
     {
       "id": "cmxl8yvrfd8xg07lki053uguj",
+      "slug": "2014-thanos-follows-the-avengers-to-2023",
       "title": "2014 Thanos follows the Avengers to 2023",
       "type": "TIME_TRAVEL",
       "ordinal": 27,
@@ -3076,6 +3132,7 @@
     },
     {
       "id": "cmxl9fyljdjku07lkqrr4eug5",
+      "slug": "the-blip-hulks-snap-brings-everyone-back",
       "title": "The Blip: Hulk's snap brings everyone back",
       "type": "OTHER",
       "ordinal": 59,
@@ -3088,6 +3145,7 @@
     },
     {
       "id": "cmxl9pr05dkqv07k9gq3npny8",
+      "slug": "steve-receives-the-super-soldier-serum",
       "title": "Steve receives the Super-Soldier Serum",
       "type": "ORIGIN",
       "ordinal": 11,
@@ -3101,6 +3159,7 @@
     },
     {
       "id": "cmxl9prladkrs07k9ry5r402j",
+      "slug": "bucky-falls-from-the-train",
       "title": "Bucky falls from the train",
       "type": "OTHER",
       "ordinal": 11.4,
@@ -3114,6 +3173,7 @@
     },
     {
       "id": "cmxl9prlcdkry07k9dtlgvgxq",
+      "slug": "steve-vs-red-skull-aboard-the-valkyrie",
       "title": "Steve vs Red Skull aboard the Valkyrie",
       "type": "FIGHT",
       "ordinal": 11.45,
@@ -3127,6 +3187,7 @@
     },
     {
       "id": "cmxl9ps73dksv07k9o03zypk0",
+      "slug": "steve-crashes-the-valkyrie-into-the-arctic",
       "title": "Steve crashes the Valkyrie into the Arctic",
       "type": "OTHER",
       "ordinal": 11.5,
@@ -3140,6 +3201,7 @@
     },
     {
       "id": "cmxl9ps75dkt307k9b8de6wiw",
+      "slug": "the-winter-soldier-kills-howard-and-maria-stark",
       "title": "The Winter Soldier kills Howard and Maria Stark",
       "type": "DEATH",
       "ordinal": 12,
@@ -3152,6 +3214,7 @@
     },
     {
       "id": "cmxl9q326dl0x07k994gais5b",
+      "slug": "steve-is-thawed-out",
       "title": "Steve is thawed out",
       "type": "OTHER",
       "ordinal": 16,
@@ -3165,6 +3228,7 @@
     },
     {
       "id": "cmxl9q329dl1507k9sfhmr7p2",
+      "slug": "battle-of-the-helicarriers-project-insight",
       "title": "Battle of the helicarriers (Project Insight)",
       "type": "FIGHT",
       "ordinal": 26,
@@ -3178,6 +3242,7 @@
     },
     {
       "id": "cmxl9q3ncdl1f07k9y8bt9srg",
+      "slug": "natasha-sacrifices-herself-on-vormir-2014",
       "title": "Natasha sacrifices herself on Vormir (2014)",
       "type": "DEATH",
       "ordinal": 26.8,
@@ -3193,6 +3258,7 @@
     },
     {
       "id": "cmxl9q3nfdl1p07k9zhs4nflg",
+      "slug": "thanos-sacrifices-gamora-on-vormir",
       "title": "Thanos sacrifices Gamora on Vormir",
       "type": "DEATH",
       "ordinal": 40.5,
@@ -3207,6 +3273,7 @@
     },
     {
       "id": "cmxl9q4abdpty07lkolj1rkm1",
+      "slug": "steve-returns-the-stones-and-stays-with-peggy",
       "title": "Steve returns the stones and stays with Peggy",
       "type": "TIME_TRAVEL",
       "ordinal": 11.8,
@@ -3220,6 +3287,7 @@
     },
     {
       "id": "cmxl9q4addpu407lkd4gr2nw3",
+      "slug": "sam-gives-the-shield-to-the-smithsonian",
       "title": "Sam gives the shield to the Smithsonian",
       "type": "OTHER",
       "ordinal": 65,
@@ -3233,6 +3301,7 @@
     },
     {
       "id": "cmxl9qakodl3p07k9epu3qbja",
+      "slug": "john-walker-is-named-captain-america",
       "title": "John Walker is named Captain America",
       "type": "OTHER",
       "ordinal": 65.5,
@@ -3245,6 +3314,7 @@
     },
     {
       "id": "cmxl9qakqdl3v07k9uuvebvia",
+      "slug": "walker-is-stripped-of-the-title",
       "title": "Walker is stripped of the title",
       "type": "OTHER",
       "ordinal": 66.5,
@@ -3257,6 +3327,7 @@
     },
     {
       "id": "cmxl9qb63dpw807lky150fl1w",
+      "slug": "sam-takes-up-the-shield-as-captain-america",
       "title": "Sam takes up the shield as Captain America",
       "type": "OTHER",
       "ordinal": 67,
@@ -3269,6 +3340,7 @@
     },
     {
       "id": "cmxl9qb65dpwe07lkg9gbnudr",
+      "slug": "the-scarlet-witch-kills-the-illuminati",
       "title": "The Scarlet Witch kills the Illuminati",
       "type": "FIGHT",
       "ordinal": 20,
@@ -3281,6 +3353,7 @@
     },
     {
       "id": "cmxlaba4hdy6707k90jpe44a9",
+      "slug": "loki-visits-steve-and-peggy",
       "title": "Loki visits Steve and Peggy",
       "type": "OTHER",
       "ordinal": 11.85,
@@ -3293,6 +3366,7 @@
     },
     {
       "id": "cmxlaema5e0b607k9pdzqu93u",
+      "slug": "magnetos-machine-at-the-statue-of-liberty",
       "title": "Magneto's machine at the Statue of Liberty",
       "type": "FIGHT",
       "ordinal": 10,
@@ -3306,6 +3380,7 @@
     },
     {
       "id": "cmxlaema7e0be07k95kcnec4m",
+      "slug": "nightcrawler-attacks-the-white-house",
       "title": "Nightcrawler attacks the White House (under Stryker's control)",
       "type": "FIGHT",
       "ordinal": 18,
@@ -3318,6 +3393,7 @@
     },
     {
       "id": "cmxlaemwne0c407k9owbq63zt",
+      "slug": "jean-grey-holds-back-the-flood-at-alkali-lake",
       "title": "Jean Grey holds back the flood at Alkali Lake",
       "type": "DEATH",
       "ordinal": 20,
@@ -3330,6 +3406,7 @@
     },
     {
       "id": "cmxlaemwpe0ca07k9g0v8gycy",
+      "slug": "logan-dies",
       "title": "Logan dies",
       "type": "DEATH",
       "ordinal": 50,
@@ -3343,6 +3420,7 @@
     },
     {
       "id": "cmxlaeni0e4pm07lk5zqrt3ps",
+      "slug": "deadpool-and-wolverine-vs-cassandra-nova-in-the-void",
       "title": "Deadpool and Wolverine vs Cassandra Nova in the Void",
       "type": "FIGHT",
       "ordinal": 61,
@@ -3355,6 +3433,7 @@
     },
     {
       "id": "cmxlaeni2e4pu07lkmk1dtk24",
+      "slug": "the-worst-wolverine-becomes-earth-10005s-new-anchor",
       "title": "The worst Wolverine becomes Earth-10005's new anchor",
       "type": "OTHER",
       "ordinal": 62,
@@ -3368,6 +3447,7 @@
     },
     {
       "id": "cmxlaex30e4v707lkiirdv4a3",
+      "slug": "shang-chi-defeats-wenwu-at-ta-lo",
       "title": "Shang-Chi defeats Wenwu at Ta Lo",
       "type": "DEATH",
       "ordinal": 68,
@@ -3381,6 +3461,7 @@
     },
     {
       "id": "cmxlaex31e4vd07lk1uff5rye",
+      "slug": "tchalla-dies-of-an-illness",
       "title": "T'Challa dies of an illness",
       "type": "DEATH",
       "ordinal": 76,
@@ -3394,6 +3475,7 @@
     },
     {
       "id": "cmxlaexoqe0ix07k97za2ef7r",
+      "slug": "namors-attack-kills-queen-ramonda",
       "title": "Namor's attack kills Queen Ramonda",
       "type": "DEATH",
       "ordinal": 77,
@@ -3407,6 +3489,7 @@
     },
     {
       "id": "cmxlaexose0j507k9hmyorv2e",
+      "slug": "shuri-becomes-the-black-panther",
       "title": "Shuri becomes the Black Panther",
       "type": "ORIGIN",
       "ordinal": 78,
@@ -3420,6 +3503,7 @@
     },
     {
       "id": "cmxlaeymae4w707lkl33aaufy",
+      "slug": "sam-vs-red-hulk-at-the-white-house",
       "title": "Sam vs Red Hulk at the White House",
       "type": "FIGHT",
       "ordinal": 85,
@@ -3432,6 +3516,7 @@
     },
     {
       "id": "cmxlaeymce4wf07lk1zp5o9j4",
+      "slug": "the-void-swallows-new-york",
       "title": "The Void swallows New York; the Thunderbolts pull Bob out",
       "type": "FIGHT",
       "ordinal": 86,
@@ -3444,6 +3529,7 @@
     },
     {
       "id": "cmxlaf5mve50107lkexjlepdv",
+      "slug": "valentina-introduces-the-new-avengers",
       "title": "Valentina introduces the 'New Avengers'",
       "type": "OTHER",
       "ordinal": 86.5,
@@ -3456,6 +3542,7 @@
     },
     {
       "id": "cmxlaf5mxe50707lkp4c0mmoj",
+      "slug": "galactus-comes-for-franklin",
       "title": "Galactus comes for Franklin",
       "type": "FIGHT",
       "ordinal": 10,
@@ -3469,6 +3556,7 @@
     },
     {
       "id": "cmxlaf67te0p807k9axtexin1",
+      "slug": "fantastic-four-first-steps-2025-case-11",
       "title": "Sue dies forcing Galactus through the portal; Franklin revives her",
       "type": "DEATH",
       "ordinal": 11,
@@ -3481,6 +3569,7 @@
     },
     {
       "id": "cmxlaf67ue0pe07k9d2wjlz2f",
+      "slug": "doom-appears-to-young-franklin",
       "title": "Doom appears to young Franklin",
       "type": "OTHER",
       "ordinal": 20,
@@ -3493,6 +3582,7 @@
     },
     {
       "id": "cmxlck0b5fdwm07lk3sm7nnef",
+      "slug": "production-of-fantastic-four-10",
       "title": "Production of Fantastic Four #10",
       "type": "PRODUCTION",
       "ordinal": 1963,
@@ -3503,6 +3593,7 @@
     },
     {
       "id": "cmxlck0b9fdx207lkdjnqa6tx",
+      "slug": "production-of-gravity-falls",
       "title": "Production of Gravity Falls",
       "type": "PRODUCTION",
       "ordinal": 2012,
@@ -3513,6 +3604,7 @@
     },
     {
       "id": "cmxlck0bdfdxi07lk8l9jbg7a",
+      "slug": "production-of-rick-and-morty",
       "title": "Production of Rick and Morty",
       "type": "PRODUCTION",
       "ordinal": 2013,
@@ -3523,6 +3615,7 @@
     },
     {
       "id": "cmxlck6wcfalk07k9kzt43ixd",
+      "slug": "production-of-avengers-endgame",
       "title": "Production of Avengers: Endgame",
       "type": "PRODUCTION",
       "ordinal": 2019,
@@ -3533,6 +3626,7 @@
     },
     {
       "id": "cmxlck6whfam907k9ovaoi43y",
+      "slug": "production-of-loki-seasons-1-2",
       "title": "Production of Loki (Seasons 1-2)",
       "type": "PRODUCTION",
       "ordinal": 2021,
@@ -3543,6 +3637,7 @@
     },
     {
       "id": "cmxlckd1zfe1d07lk3ezsmkea",
+      "slug": "production-of-guardians-of-the-galaxy-vol-2",
       "title": "Production of Guardians of the Galaxy Vol. 2",
       "type": "PRODUCTION",
       "ordinal": 2017,
@@ -3553,6 +3648,7 @@
     },
     {
       "id": "cmxlckd23fe1t07lkkvw0k2sp",
+      "slug": "stan-lee-and-jack-kirby-appear-in-their-own-comic",
       "title": "Stan Lee and Jack Kirby appear in their own comic",
       "type": "CAMEO",
       "storyDate": "1963-01-01",
@@ -3565,6 +3661,7 @@
     },
     {
       "id": "cmxlckhwafe4v07lk2gv6ypys",
+      "slug": "stan-lee-debriefs-the-watchers",
       "title": "Stan Lee debriefs the Watchers",
       "type": "CAMEO",
       "datePrecision": "UNKNOWN",
@@ -3576,6 +3673,7 @@
     },
     {
       "id": "cmxmez41ga3bg07lkxlb0asv0",
+      "slug": "tva-orientation-video",
       "title": "TVA orientation video",
       "type": "OTHER",
       "ordinal": 5,
@@ -3588,6 +3686,7 @@
     },
     {
       "id": "cmxmeza62a60g07k9kao3si26",
+      "slug": "miss-minutes-greets-loki-and-sylvie-at-the-citadel",
       "title": "Miss Minutes greets Loki and Sylvie at the Citadel",
       "type": "REVELATION",
       "ordinal": 35,
@@ -3600,6 +3699,7 @@
     },
     {
       "id": "cmxmf1z5oab2y07lk86xetqry",
+      "slug": "the-tva-handbook-is-left-for-young-victor-timely",
       "title": "The TVA Handbook is left for young Victor Timely",
       "type": "OTHER",
       "ordinal": 10.6,
@@ -3613,6 +3713,7 @@
     },
     {
       "id": "cmxmf1z5vab3m07lkidkboxnu",
+      "slug": "chaos-at-the-1893-worlds-fair",
       "title": "Chaos at the 1893 World's Fair",
       "type": "FIGHT",
       "ordinal": 10.7,
@@ -3626,6 +3727,7 @@
     },
     {
       "id": "cmxmf27aoacdv07lk2q5whfho",
+      "slug": "sylvie-spares-victor-timely",
       "title": "Sylvie spares Victor Timely",
       "type": "OTHER",
       "ordinal": 10.71,
@@ -3639,6 +3741,7 @@
     },
     {
       "id": "cmxmf27axacev07lkmrje3h74",
+      "slug": "renslayer-and-miss-minutes-find-he-who-remains-body",
       "title": "Renslayer and Miss Minutes find He Who Remains' body",
       "type": "REVELATION",
       "ordinal": 45,
@@ -3651,6 +3754,7 @@
     },
     {
       "id": "cmxmfr0ylb76f07k90empc6rn",
+      "slug": "ob-diagnoses-lokis-time-slipping",
       "title": "O.B. diagnoses Loki's time slipping",
       "type": "REVELATION",
       "ordinal": 43,
@@ -3663,6 +3767,7 @@
     },
     {
       "id": "cmxmfr0ytb77507k9u3p71rqf",
+      "slug": "the-handbook-paradox",
       "title": "The Handbook paradox",
       "type": "REVELATION",
       "ordinal": 46.5,
@@ -3675,6 +3780,7 @@
     },
     {
       "id": "cmxmfrer2b5ub07lkw76bvubi",
+      "slug": "the-temporal-loom-explodes",
       "title": "The Temporal Loom explodes",
       "type": "DESTRUCTION",
       "ordinal": 47,
@@ -3687,6 +3793,7 @@
     },
     {
       "id": "cmxmfrerdb5vb07lk1n96nn9x",
+      "slug": "loki-finds-ad-doug-in-1994-pasadena",
       "title": "Loki finds A.D. Doug in 1994 Pasadena",
       "type": "OTHER",
       "ordinal": 10,
@@ -3700,6 +3807,7 @@
     },
     {
       "id": "cmxmfrfemb7ix07k9lzp9dhum",
+      "slug": "loki-slips-back-to-before-the-explosion",
       "title": "Loki slips back to before the explosion",
       "type": "TIME_TRAVEL",
       "ordinal": 46.9,
@@ -3712,6 +3820,7 @@
     },
     {
       "id": "cmxmfrferb7jh07k99mum5u8a",
+      "slug": "ob-writes-a-new-tva-handbook",
       "title": "O.B. writes a new TVA Handbook",
       "type": "CREATION",
       "ordinal": 51,
@@ -3724,6 +3833,7 @@
     },
     {
       "id": "cmxmoe3ovl5z607lkwkucl17z",
+      "slug": "schmidt-takes-the-tesseract-at-tonsberg",
       "title": "Schmidt takes the Tesseract at Tønsberg",
       "type": "OTHER",
       "ordinal": 10.9,
@@ -3737,6 +3847,7 @@
     },
     {
       "id": "cmxmoeia2l6nd07lk277xizq7",
+      "slug": "thanos-tortures-nebula-aboard-the-sanctuary-ii",
       "title": "Thanos tortures Nebula aboard the Sanctuary II",
       "type": "OTHER",
       "ordinal": 40.4,
@@ -3750,6 +3861,7 @@
     },
     {
       "id": "cmxmoeia8l6o107lkbt1cgjvl",
+      "slug": "nebula-and-rhodey-take-the-power-stone-2014",
       "title": "Nebula and Rhodey take the Power Stone (2014)",
       "type": "TIME_TRAVEL",
       "ordinal": 26.85,
@@ -3764,6 +3876,7 @@
     },
     {
       "id": "cmxmoeng6l6uo07lkm29w0z8g",
+      "slug": "tony-and-nebula-adrift-in-the-benatar",
       "title": "Tony and Nebula adrift in the Benatar",
       "type": "OTHER",
       "ordinal": 43.5,
@@ -3777,6 +3890,7 @@
     },
     {
       "id": "cmxmoeyqil7cj07lksgyqy773",
+      "slug": "nebula-kills-her-2014-self",
       "title": "Nebula kills her 2014 self",
       "type": "DEATH",
       "ordinal": 59.8,
@@ -3790,6 +3904,7 @@
     },
     {
       "id": "cmxrqh9qck5uq07n2rsl7qkqk",
+      "slug": "steve-and-tony-raid-camp-lehigh-1970",
       "title": "Steve and Tony raid Camp Lehigh (1970)",
       "type": "TIME_TRAVEL",
       "ordinal": 11.9,
@@ -3804,6 +3919,7 @@
     },
     {
       "id": "cmxrqh9qqk5vg07n24xcegtma",
+      "slug": "tony-snaps-with-the-stones-and-dies",
       "title": "Tony snaps with the stones and dies",
       "type": "DEATH",
       "ordinal": 60.5,
@@ -3818,6 +3934,7 @@
     },
     {
       "id": "cmxrqi2esk6yu07n2pc9g1tp0",
+      "slug": "strange-and-wong-save-america-from-gargantos",
       "title": "Strange and Wong save America from Gargantos",
       "type": "FIGHT",
       "ordinal": 74.1,
@@ -3832,6 +3949,7 @@
     },
     {
       "id": "cmxrqi2f6k6zk07n26h648gzn",
+      "slug": "the-scarlet-witch-attacks-kamar-taj",
       "title": "The Scarlet Witch attacks Kamar-Taj",
       "type": "FIGHT",
       "ordinal": 74.2,
@@ -3846,6 +3964,7 @@
     },
     {
       "id": "cmxrqi2fnk70g07n2xr65gjbg",
+      "slug": "america-falls-through-the-multiverse",
       "title": "America opens a star-shaped door and falls through the multiverse",
       "type": "OTHER",
       "ordinal": 74.3,
@@ -3860,6 +3979,7 @@
     },
     {
       "id": "cmxrqibtsk80408n3bxoq4mrm",
+      "slug": "strange-and-america-arrive-on-earth-838",
       "title": "Strange and America arrive on Earth-838",
       "type": "OTHER",
       "ordinal": 5,
@@ -3872,6 +3992,7 @@
     },
     {
       "id": "cmxrqibu2k80m08n3t2ds9k6w",
+      "slug": "the-illuminati-put-strange-on-trial",
       "title": "The Illuminati put Strange on trial",
       "type": "ARREST",
       "ordinal": 8,
@@ -3884,6 +4005,7 @@
     },
     {
       "id": "cmxrqiko4k8ew08n3pb45lso5",
+      "slug": "wanda-brings-down-wundagore-and-every-darkhold",
       "title": "Wanda brings down Wundagore and every Darkhold",
       "type": "DESTRUCTION",
       "ordinal": 30,
@@ -3897,6 +4019,7 @@
     },
     {
       "id": "cmxrqikomk8fv08n3o8bqrwh1",
+      "slug": "strange-sends-america-home-she-trains-at-kamar-taj",
       "title": "Strange sends America home; she trains at Kamar-Taj",
       "type": "OTHER",
       "ordinal": 75.5,
@@ -3911,6 +4034,7 @@
     },
     {
       "id": "cmxrqjhftka6d08n3267mtjyg",
+      "slug": "valentina-sends-her-operatives-to-the-oxe-vault",
       "title": "Valentina sends her operatives to the O.X.E. vault to kill each other",
       "type": "FIGHT",
       "ordinal": 85.1,
@@ -3924,6 +4048,7 @@
     },
     {
       "id": "cmxrqjhgkka7o08n3oh61vfy3",
+      "slug": "thunderbolts-2025-case-85-2",
       "title": "Ghost kills Taskmaster",
       "type": "DEATH",
       "ordinal": 85.2,
@@ -3937,6 +4062,7 @@
     },
     {
       "id": "cmxrqjr8ok9y907n2imegb7jk",
+      "slug": "bucky-pulls-the-team-together",
       "title": "Bucky pulls the team together",
       "type": "OTHER",
       "ordinal": 85.3,
@@ -3949,6 +4075,7 @@
     },
     {
       "id": "cmxrqjr9ak9z907n2y3xgbedu",
+      "slug": "thunderbolts-2025-case-85-4",
       "title": "Bob becomes the Sentry",
       "type": "TRANSFORMATION",
       "ordinal": 85.4,
@@ -3961,6 +4088,7 @@
     },
     {
       "id": "cmxrr062wl8ve07n2ymx7en5h",
+      "slug": "cosmic-rays-create-the-fantastic-four",
       "title": "Cosmic rays create the Fantastic Four",
       "type": "ORIGIN",
       "ordinal": 1,
@@ -3973,6 +4101,7 @@
     },
     {
       "id": "cmxrr063el8we07n27mzkqcrr",
+      "slug": "the-silver-surfer-announces-galactus",
       "title": "The Silver Surfer announces Galactus",
       "type": "REVELATION",
       "ordinal": 5,
@@ -3985,6 +4114,7 @@
     },
     {
       "id": "cmxrr06t9l8y808n3p9isz7dr",
+      "slug": "galactus-offers-to-spare-earth-for-franklin",
       "title": "Galactus offers to spare Earth for the unborn Franklin",
       "type": "OTHER",
       "ordinal": 6,
@@ -3997,6 +4127,7 @@
     },
     {
       "id": "cmxrr06txl8ze08n37uz2fr5i",
+      "slug": "franklin-is-born-in-deep-space",
       "title": "Franklin is born in deep space",
       "type": "BIRTH",
       "ordinal": 6.5,

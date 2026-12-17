@@ -68,7 +68,7 @@ export function allCards(): { path: string; card: Card }[] {
     const homes = new Set(ps.map((p) => get.variant(p.variant)?.universe).filter(Boolean));
     const made = productionsOf(e.id)[0];
     out.push({
-      path: `event/${e.id}`,
+      path: `event/${e.slug ?? e.id}`,
       card: {
         kicker: isSpoiler(e) ? `Case file · Spoiler · ${designation(u)}` : `Case file · ${pretty(e.type)} · ${designation(u)}`,
         title: safeTitle(e),
