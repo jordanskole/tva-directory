@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { eventDescription } from '../../lib/describe';
 import Sources from '../../components/Sources.astro';
 import {
   db, get, participantsIn, productionsOf, eventsIn, neighbours, deadAt,
@@ -21,7 +22,7 @@ const dead = deadAt(e);
 const made = productionsOf(e.id);
 const real = isReal(universe);
 ---
-<Base title={e.title} description={e.description ?? `${pretty(e.type)} in ${designation(universe)}, ${when(e)}. ${parts.length} on file${homeUniverses.size > 1 ? `, from ${homeUniverses.size} universes` : ''}.`}>
+<Base title={e.title} description={eventDescription(e)}>
   <div class="head">
     <div>
       <div class="k">Case file · {pretty(e.type)} · {designation(universe)}</div>
