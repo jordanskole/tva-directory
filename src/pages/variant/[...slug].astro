@@ -7,6 +7,7 @@ import {
   pretty, designation, when, isReal, parentsOf, type Variant,
 } from '../../lib/data';
 import { variantDescription } from '../../lib/describe';
+import { isSpoiler } from '../../lib/spoilers';
 import { variantHref, eventHref, personHref, journeyHref } from '../../lib/links';
 
 export function getStaticPaths() {
@@ -109,7 +110,7 @@ const tone: Record<string, string> = { VILLAIN: 'var(--rust)', ANTIHERO: 'var(--
             {placed.map((p) => {
               const e = get.event(p.event);
               return (
-                <li>
+                <li data-nosnippet={isSpoiler(e) ? '' : undefined}>
                   <span class="dot" />
                   <div class="k">#{p.personalOrdinal} · {designation(get.universe(e?.universe))} · {when(e)}</div>
                   <div>{e ? <a href={eventHref(e)}>{e.title}</a> : p.label}</div>
@@ -124,7 +125,7 @@ const tone: Record<string, string> = { VILLAIN: 'var(--rust)', ANTIHERO: 'var(--
             <div class="k">Unplaced: where in his life?</div>
             {unplaced.map((p) => {
               const e = get.event(p.event);
-              return <div>{e ? <a href={eventHref(e)}>{e.title}</a> : p.label} {p.canonRole && <span class="chip">{p.canonRole}</span>}</div>;
+              return <div data-nosnippet={isSpoiler(e) ? '' : undefined}>{e ? <a href={eventHref(e)}>{e.title}</a> : p.label} {p.canonRole && <span class="chip">{p.canonRole}</span>}</div>;
             })}
           </div>
         )}
