@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-17T15:53:25.872Z",
+    "exportedAt": "2026-12-17T16:03:39.401Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -3958,6 +3958,54 @@
       "sources": [
         "cmxlacl8bdyyu07k9xp8yzfgq"
       ]
+    },
+    {
+      "id": "cmxrr062wl8ve07n2ymx7en5h",
+      "title": "Cosmic rays create the Fantastic Four",
+      "type": "ORIGIN",
+      "ordinal": 1,
+      "datePrecision": "UNKNOWN",
+      "description": "Four years before the film, a space flight goes through a cosmic storm. Reed, Sue, Johnny and Ben come home changed, and become their world's only heroes.",
+      "universe": "cmxlacddfdyur07k90aitti2k",
+      "sources": [
+        "cmxlaclv0e32z07lk9bms3yk8"
+      ]
+    },
+    {
+      "id": "cmxrr063el8we07n27mzkqcrr",
+      "title": "The Silver Surfer announces Galactus",
+      "type": "REVELATION",
+      "ordinal": 5,
+      "datePrecision": "UNKNOWN",
+      "description": "A silver herald arrives over New York to tell Earth it has been chosen: Galactus is coming to consume it.",
+      "universe": "cmxlacddfdyur07k90aitti2k",
+      "sources": [
+        "cmxlaclv0e32z07lk9bms3yk8"
+      ]
+    },
+    {
+      "id": "cmxrr06t9l8y808n3p9isz7dr",
+      "title": "Galactus offers to spare Earth for the unborn Franklin",
+      "type": "OTHER",
+      "ordinal": 6,
+      "datePrecision": "UNKNOWN",
+      "description": "The team flies out to meet Galactus. He senses the power in Sue's unborn son and names his price for leaving: the baby. They refuse.",
+      "universe": "cmxlacddfdyur07k90aitti2k",
+      "sources": [
+        "cmxlaclv0e32z07lk9bms3yk8"
+      ]
+    },
+    {
+      "id": "cmxrr06txl8ze08n37uz2fr5i",
+      "title": "Franklin is born in deep space",
+      "type": "BIRTH",
+      "ordinal": 6.5,
+      "datePrecision": "UNKNOWN",
+      "description": "Sue goes into labor during the escape from Galactus, and Franklin is born aboard their ship.",
+      "universe": "cmxlacddfdyur07k90aitti2k",
+      "sources": [
+        "cmxlaclv0e32z07lk9bms3yk8"
+      ]
     }
   ],
   "participations": [
@@ -6064,6 +6112,114 @@
       "label": "Bob on stage",
       "event": "cmxlaf5mve50107lkexjlepdv",
       "variant": "cmxladxwee42v07lk1q8rfrbt"
+    },
+    {
+      "id": "cmxrr062yl8vl07n2c3j4h3ll",
+      "label": "Reed starts stretching",
+      "event": "cmxrr062wl8ve07n2ymx7en5h",
+      "variant": "cmxlae6q6e4a807lky4r41s16"
+    },
+    {
+      "id": "cmxrr0632l8vu07n246g7q1km",
+      "label": "Sue turns invisible",
+      "event": "cmxrr062wl8ve07n2ymx7en5h",
+      "variant": "cmxlae6q8e4af07lkn03jyz7k"
+    },
+    {
+      "id": "cmxrr0636l8w007n2m4z4hc46",
+      "label": "Johnny catches fire",
+      "event": "cmxrr062wl8ve07n2ymx7en5h",
+      "variant": "cmxlae6qae4am07lko53rnton"
+    },
+    {
+      "id": "cmxrr0639l8w607n20hn78plt",
+      "label": "Ben turns to stone",
+      "event": "cmxrr062wl8ve07n2ymx7en5h",
+      "variant": "cmxlae7dse00d07k9vnxvo2w8"
+    },
+    {
+      "id": "cmxrr063gl8wi07n2lwspaep6",
+      "label": "The Surfer delivers the sentence",
+      "event": "cmxrr063el8we07n27mzkqcrr",
+      "variant": "cmxlae7zge4d707lkiny3zzhe"
+    },
+    {
+      "id": "cmxrr063jl8wo07n26mae9dr6",
+      "label": "Reed hears the warning",
+      "event": "cmxrr063el8we07n27mzkqcrr",
+      "variant": "cmxlae6q6e4a807lky4r41s16"
+    },
+    {
+      "id": "cmxrr063nl8wu07n2gzy8ij2z",
+      "label": "Sue, pregnant, hears the warning",
+      "event": "cmxrr063el8we07n27mzkqcrr",
+      "variant": "cmxlae6q8e4af07lkn03jyz7k"
+    },
+    {
+      "id": "cmxrr063rl8x007n2undtrl3f",
+      "label": "Johnny hears the warning",
+      "event": "cmxrr063el8we07n27mzkqcrr",
+      "variant": "cmxlae6qae4am07lko53rnton"
+    },
+    {
+      "id": "cmxrr063ul8x607n2t4b42j6z",
+      "label": "Ben hears the warning",
+      "event": "cmxrr063el8we07n27mzkqcrr",
+      "variant": "cmxlae7dse00d07k9vnxvo2w8"
+    },
+    {
+      "id": "cmxrr06tbl8yc08n3lmw28sre",
+      "label": "Galactus asks for the child",
+      "event": "cmxrr06t9l8y808n3p9isz7dr",
+      "variant": "cmxlae7dwe00r07k9q6ohih0l"
+    },
+    {
+      "id": "cmxrr06tfl8yi08n3wa3z475h",
+      "label": "Reed refuses",
+      "event": "cmxrr06t9l8y808n3p9isz7dr",
+      "variant": "cmxlae6q6e4a807lky4r41s16"
+    },
+    {
+      "id": "cmxrr06tjl8yo08n3g0szsp2q",
+      "label": "Sue refuses",
+      "event": "cmxrr06t9l8y808n3p9isz7dr",
+      "variant": "cmxlae6q8e4af07lkn03jyz7k"
+    },
+    {
+      "id": "cmxrr06tml8yu08n3cr2h1crk",
+      "label": "Johnny at the meeting",
+      "event": "cmxrr06t9l8y808n3p9isz7dr",
+      "variant": "cmxlae6qae4am07lko53rnton"
+    },
+    {
+      "id": "cmxrr06tpl8z008n3f8ngcgq5",
+      "label": "Ben at the meeting",
+      "event": "cmxrr06t9l8y808n3p9isz7dr",
+      "variant": "cmxlae7dse00d07k9vnxvo2w8"
+    },
+    {
+      "id": "cmxrr06ttl8z608n3bjenjj6k",
+      "label": "Franklin, not yet born, is the price",
+      "event": "cmxrr06t9l8y808n3p9isz7dr",
+      "variant": "cmxlae7due00k07k91u1pctax"
+    },
+    {
+      "id": "cmxrr06tzl8zi08n3vb9up5o2",
+      "label": "Franklin is born",
+      "event": "cmxrr06txl8ze08n37uz2fr5i",
+      "variant": "cmxlae7due00k07k91u1pctax"
+    },
+    {
+      "id": "cmxrr06u2l8zo08n3dyifc954",
+      "label": "Sue gives birth mid-escape",
+      "event": "cmxrr06txl8ze08n37uz2fr5i",
+      "variant": "cmxlae6q8e4af07lkn03jyz7k"
+    },
+    {
+      "id": "cmxrr06u6l8zu08n351lv6xh3",
+      "label": "Reed delivers his son",
+      "event": "cmxrr06txl8ze08n37uz2fr5i",
+      "variant": "cmxlae6q6e4a807lky4r41s16"
     }
   ],
   "spans": [
@@ -7087,7 +7243,8 @@
       "label": "Reed, Fantastic Four",
       "role": "Mister Fantastic",
       "variant": "cmxlae6q6e4a807lky4r41s16",
-      "organization": "cmxlagoeqe2iy07k9pwn4cebg"
+      "organization": "cmxlagoeqe2iy07k9pwn4cebg",
+      "fromEvent": "cmxrr062wl8ve07n2ymx7en5h"
     },
     {
       "id": "cmxlahappe7oj07lkd8dopuxe",
@@ -7095,7 +7252,8 @@
       "label": "Sue, Fantastic Four",
       "role": "Invisible Woman",
       "variant": "cmxlae6q8e4af07lkn03jyz7k",
-      "organization": "cmxlagoeqe2iy07k9pwn4cebg"
+      "organization": "cmxlagoeqe2iy07k9pwn4cebg",
+      "fromEvent": "cmxrr062wl8ve07n2ymx7en5h"
     },
     {
       "id": "cmxlahapre7oq07lkk8br5xuf",
@@ -7103,7 +7261,8 @@
       "label": "Johnny, Fantastic Four",
       "role": "Human Torch",
       "variant": "cmxlae6qae4am07lko53rnton",
-      "organization": "cmxlagoeqe2iy07k9pwn4cebg"
+      "organization": "cmxlagoeqe2iy07k9pwn4cebg",
+      "fromEvent": "cmxrr062wl8ve07n2ymx7en5h"
     },
     {
       "id": "cmxlahapte7ox07lkwhh0edlu",
@@ -7111,7 +7270,8 @@
       "label": "Ben, Fantastic Four",
       "role": "The Thing",
       "variant": "cmxlae7dse00d07k9vnxvo2w8",
-      "organization": "cmxlagoeqe2iy07k9pwn4cebg"
+      "organization": "cmxlagoeqe2iy07k9pwn4cebg",
+      "fromEvent": "cmxrr062wl8ve07n2ymx7en5h"
     },
     {
       "id": "cmxlahj3le7tq07lkjzj33iim",
