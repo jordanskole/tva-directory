@@ -9,7 +9,7 @@ import {
 import { variantHref, eventHref } from '../../lib/links';
 
 export function getStaticPaths() {
-  return db.events.map((e) => ({ params: { id: e.id }, props: { e } }));
+  return db.events.map((e) => ({ params: { id: e.slug ?? e.id }, props: { e } }));
 }
 
 const { e } = Astro.props as { e: Event };

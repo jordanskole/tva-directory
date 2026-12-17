@@ -271,7 +271,7 @@ function select(i) {
       ${e.ds ? `<p>${esc(e.ds)}</p>` : ''}
       ${e.c ? `<p class="meta">Instance of canon event: ${esc(C.get(e.c)?.n)}</p>` : ''}
       ${src ? `<p class="meta">Seen in ${esc(src.t)}${src.y ? ' (' + esc(src.y) + ')' : ''}</p>` : ''}
-      <p><a href="/event/${encodeURIComponent(e.id)}">Open the case file →</a></p>
+      <p><a href="/event/${encodeURIComponent(e.sl ?? e.id)}/">Open the case file →</a></p>
     </div><div><div class="meta">${ps.length} on file</div><ul>${ps.map(p => {
       const v = V.get(p.v); const home = v && v.u !== e.u ? ' · from ' + short(U.get(v.u)) : '';
       return `<li><span>${esc(v?.n ?? p.l)}</span><em>${esc([p.r, p.po != null ? 'their #' + p.po : '', home.slice(3)].filter(Boolean).join(' · '))}</em></li>`;

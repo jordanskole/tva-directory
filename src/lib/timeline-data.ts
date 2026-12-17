@@ -10,7 +10,7 @@ export function timelineData() {
     exported: db.meta.exportedAt,
     u: db.universes.filter((x) => used.has(x.id)).map((x) => ({ id: x.id, n: x.name, d: x.designation, k: x.kind, b: x.branchedFrom ?? null })),
     e: db.events.map((x) => ({
-      id: x.id, t: x.title, ty: x.type, u: x.universe, o: x.ordinal ?? null,
+      id: x.id, sl: x.slug ?? x.id, t: x.title, ty: x.type, u: x.universe, o: x.ordinal ?? null,
       y: x.storyDate ? +x.storyDate.slice(0, 4) : null, pr: x.datePrecision,
       c: x.canonEvent ?? null, s: x.sources?.[0] ?? null, ds: x.description ?? null,
     })),

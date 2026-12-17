@@ -8,7 +8,7 @@ export const collections = {
   people: `id name born died wikidataId imdbId character { id }`,
   variants: `id name slug heroName firstName lastName species pronouns sex type
     character { id } universe { id } branchedFrom { id } branchEvent { id }`,
-  events: `id title type ordinal storyDate datePrecision description
+  events: `id slug title type ordinal storyDate datePrecision description
     universe { id } realm { id } sources(first: 50) { id } canonEvent { id }`,
   participations: `id label canonRole side form personalOrdinal effectiveOrdinal
     event { id } variant { id }`,
