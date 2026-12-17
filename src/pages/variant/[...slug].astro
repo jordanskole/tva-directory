@@ -6,6 +6,7 @@ import {
   db, get, variantsOf, participationsOf, spansOf, relationshipsOf,
   pretty, designation, when, isReal, parentsOf, type Variant,
 } from '../../lib/data';
+import { variantDescription } from '../../lib/describe';
 import { variantHref, eventHref, personHref, journeyHref } from '../../lib/links';
 
 export function getStaticPaths() {
@@ -40,7 +41,7 @@ function bound(eventId?: string, partId?: string) {
 }
 const tone: Record<string, string> = { VILLAIN: 'var(--rust)', ANTIHERO: 'var(--mustard)', HERO: 'var(--olive)', NEUTRAL: 'var(--muted)' };
 ---
-<Base title={v.name} description={`${v.name}${v.heroName ? ` (${v.heroName})` : ''} of ${designation(universe)}. ${parts.length} appearance${parts.length === 1 ? '' : 's'} on file${parent ? `, branched from ${parent.name}` : ''}${siblings.length ? `, one of ${siblings.length + 1} ${character?.name ?? ''} variants` : ''}.`}>
+<Base title={v.name} description={variantDescription(v)}>
   <div class="head">
     <div>
       <div class="k">Variant file · {character?.name ?? 'Unknown character'} · {designation(universe)}</div>
