@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db, get } from '../../lib/data';
+import { eventHref, variantHref } from '../../lib/links';
+
+// Every fact about the Handbook comes from the current snapshot, so the piece stays true after each export.
+const book = db.macguffins.find((m) => m.slug === 'tva-handbook');
+const copies = (db.macguffinVariants ?? []).filter((c) => c.macguffin === book?.id);
+const original = copies.find((c) => !c.branchedFrom && !c.createdAtEvent);
+const born = copies.filter((c) => c.createdAtEvent);
+const branched = copies.filter((c) => c.branchedFrom);
+const ev = (slug: string) => db.events.find((e) => e.slug === slug);
+const delivered = ev('the-tva-handbook-is-left-for-young-victor-timely');
+const paradox = ev('the-handbook-paradox');
+const rewrite = ev('ob-writes-a-new-tva-handbook');
+const parts = (e?: { id: string }) => (e ? db.participations.filter((p) => p.event === e.id) : []);
+const couriers = parts(delivered).filter((p) => p.effectiveOrdinal != null);
+const ob = db.variants.find((v) => v.slug === 'ouroboros/outside-time/ob');
+const timely = db.variants.find((v) => v.slug === 'kang/earth-199999/victor-timely');
+const where = (c: (typeof copies)[number]) => get.universe(c.universe)?.designation ?? '';
+const title = 'The book nobody wrote first';
+const dek = "In Loki, the TVA Handbook is written by a man who learned everything from the man it taught. Here's how a database holds a thing with no beginning.";
+---
+<Base title={title} description={dek} type="article" jsonLd={{ "@type": "Article", headline: title, description: dek, url: "https://tva.directory/writing/the-handbook-paradox", author: { "@type": "Person", name: "Jordan", url: "https://github.com/jordanskole" }, publisher: { "@type": "Organization", name: "tva.directory", url: "https://tva.directory/" } }}>
+  <article class="essay">
+    <header>
+      <div class="k">Writing · Draft</div>
+      <h1>{title}</h1>
+      <p class="dek">{dek}</p>
+    </header>
+
+    <figure class="loop">
+      <svg viewBox="0 0 640 420" role="img" aria-labelledby="fig-t">
+        <title id="fig-t">A loop of four steps with no start: O.B. writes the Handbook; a copy is carried back to 1868; young Victor Timely learns from it; Timely's ideas become what O.B. learned from. One edge of the loop is drawn dashed because the schema has no record of it.</title>
+        <path d="M320 70 A200 140 0 0 1 520 210" class="edge" />
+        <path d="M520 210 A200 140 0 0 1 320 350" class="edge" />
+        <path d="M320 350 A200 140 0 0 1 120 210" class="edge" />
+        <path d="M120 210 A200 140 0 0 1 320 70" class="edge missing" />
+        <path d="M447 112 L461 111 L457 97" class="head" />
+        <path d="M465 295 L461 309 L475 310" class="head" />
+        <path d="M193 308 L179 309 L183 323" class="head" />
+        <path d="M175 125 L179 111 L165 110" class="head missing" />
+        <g class="node"><rect x="202" y="36" width="236" height="68" rx="8" /><text x="320" y="66" text-anchor="middle">O.B. writes the Handbook</text><text x="320" y="90" text-anchor="middle" class="sub">no creation event</text></g>
+        <g class="node"><rect x="402" y="176" width="236" height="68" rx="8" /><text x="520" y="206" text-anchor="middle">A copy goes to 1868</text><text x="520" y="230" text-anchor="middle" class="sub">branch of the original</text></g>
+        <g class="node"><rect x="202" y="316" width="236" height="68" rx="8" /><text x="320" y="346" text-anchor="middle">Young Victor learns it</text><text x="320" y="370" text-anchor="middle" class="sub">Chicago, 1868</text></g>
+        <g class="node"><rect x="2" y="176" width="236" height="68" rx="8" /><text x="120" y="206" text-anchor="middle">Timely's ideas reach O.B.</text><text x="120" y="230" text-anchor="middle" class="sub">no edge for this yet</text></g>
+        <text x="320" y="204" text-anchor="middle" class="mid">Where does</text>
+        <text x="320" y="230" text-anchor="middle" class="mid">it start?</text>
+      </svg>
+      <figcaption>Follow the arrows and you come back where you began. The dashed step is the one the data can only describe, not link.</figcaption>
+    </figure>
+
+    <h2>The loop</h2>
+    <p>In season 2 of Loki, the TVA's technician O.B. meets Victor Timely and they work out how they know each other. O.B. wrote the Handbook. Timely, as a boy in 1868, found a copy and built his life's work on it. And O.B.'s ideas, when he traces them back, are Timely's. Each learned from the other. Nobody wrote it first.</p>
+    <p>Stories get away with that easily. A database is less forgiving: it wants things to start somewhere.</p>
+
+    <h2>Copies, not one book</h2>
+    <p>The first move is the same one the schema makes everywhere: split the idea of a thing from each physical one. <a href={book ? '/schema/macguffin' : '/schema'}>{book?.name ?? 'The Handbook'}</a> is one identity on file. It has {copies.length} copies:</p>
+    <ul class="copies">
+      {copies.map((c) => {
+        const made = get.event(c.createdAtEvent);
+        const split = get.event(c.branchEvent);
+        const gone = get.event(c.destroyedAtEvent);
+        return (
+          <li>
+            <b>{c.name.replace('TVA Handbook ', '')}</b>
+            <span>
+              {made ? <>Made at <a href={eventHref(made)}>{made.title}</a>. </> : c.branchedFrom ? null : <>No origin. </>}
+              {split ? <>Split off at <a href={eventHref(split)}>{split.title}</a>. </> : c.branchedFrom ? <>Split off from the original. </> : null}
+              {gone && <>Ends at <a href={eventHref(gone)}>{gone.title}</a>.</>}
+              <em> {where(c)}</em>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+    <p>Only {born.length} of the {copies.length} has a moment it was made, and that's the new edition O.B. writes at the very end. {branched.length} are branches of the original: they exist because the original did. And the original itself, <em>{original?.name ?? "O.B.'s original"}</em>, has no creation event at all.</p>
+
+    <h2>Leaving a field empty on purpose</h2>
+    <p>That empty field is the whole trick. A missing date usually means "we don't know yet". Here it means something else: there is no answer to know. Its note on file says it plainly: <q>{original?.description ?? 'Its origin is the paradox.'}</q></p>
+    <p>The tempting fix is to make up a beginning. Pick a scene, call it the creation, move on. But then the data would be telling a story the show refuses to tell. So the schema keeps two kinds of "nothing" apart. A date has a precision, and "unknown" is a different value from "outside time". The Handbook's missing creation is the second kind.</p>
+
+    <h2>The trip that makes it possible</h2>
+    <p>The copy doesn't walk back to 1868 on its own. {couriers.length > 0 ? <>The event <a href={delivered ? eventHref(delivered) : '#'}>{delivered?.title}</a> has {couriers.length} people carrying it, and each of them has two positions on file:</> : <>Someone has to carry it, and each courier has two positions on file:</>}</p>
+    <ul>
+      <li>Where the event sits in its universe: Chicago, 1868, early in the Sacred Timeline.</li>
+      <li>Where the trip leaves from in their own story: the TVA, long after. That second number is <code>effectiveOrdinal</code>, and for the couriers it's {couriers.map((p) => p.effectiveOrdinal).filter((n, i, a) => a.indexOf(n) === i).join(' and ') || 'set'}.</li>
+    </ul>
+    <p>That's the same move as in <a href="/writing/two-clocks">Two clocks</a>. A time trip is two orders disagreeing, and the solver draws it as a line running backwards. The book gets carried along a line like that.</p>
+
+    <h2>Why the timeline doesn't explode</h2>
+    <p>A cycle is the classic way to break an ordering. If A comes before B and B comes before A, there's no line to draw them on. The timeline's solver drops any rule that would create one.</p>
+    <p>The Handbook never asks it to, because the loop isn't in the ordering. It's in where the ideas come from. The events all have perfectly good places: the delivery in 1868, {paradox ? <><a href={eventHref(paradox)}>{paradox.title}</a> at the TVA</> : 'the reveal at the TVA'}, {rewrite ? <><a href={eventHref(rewrite)}>{rewrite.title}</a> at the end</> : 'the rewrite at the end'}. Time runs forward. Only the influence goes in a circle, and the timeline never had to draw influence.</p>
+
+    <h2>Where it breaks</h2>
+    <ul>
+      <li><strong>The dashed edge.</strong> The schema can say a copy branched from another copy. It has no way to say "this person's ideas came from that person". Right now the half of the loop running from Timely to O.B. exists only as {paradox ? <>the <a href={eventHref(paradox)}>{paradox.title.replace(/^The /, '')}</a> event</> : 'an event'}, with both of them in it{ob && timely ? <>, <a href={variantHref(ob)}>O.B.</a> and <a href={variantHref(timely)}>Timely</a></> : ''}. An "influenced by" edge would let the loop close in the data, not just in the prose.</li>
+      <li><strong>The copy that turns into something else.</strong> Loki's copy ends when Doug turns it into a working TemPad in 1994. The data calls that the copy's end. A "became" link would be more honest.</li>
+      <li><strong>The overwritten ending.</strong> The Loom still explodes on the board, even though Loki goes back and changes it. The same gap shows up in Two clocks.</li>
+    </ul>
+    <p>The new edition is my favorite part. At the very end, O.B. writes a fresh Handbook and credits Timely as co-author. It's the only copy with a real beginning, and it's the one where the loop is admitted on the title page.</p>
+
+    <p class="cta"><a href="/schema/macguffin">See how Macguffin is modeled →</a> <span class="sub">Every copy, branch and event above comes from the live data. <a href="/writing">More writing</a></span></p>
+  </article>
+</Base>
+
+<style>
+  .essay { max-width: 720px; margin: 0 auto; padding: 40px 0 24px; font-size: 17px; line-height: 1.62; color: var(--body); }
+  .essay header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 28px; }
+  .essay h1 { font-size: clamp(38px, 6.5vw, 58px); color: var(--ink); margin: 8px 0 14px; letter-spacing: -0.01em; }
+  .dek { font-size: 19px; line-height: 1.5; margin: 0; color: var(--ink); }
+  .essay h2 { font-size: 28px; color: var(--ink); margin: 44px 0 10px; }
+  .essay p, .essay ul { margin: 0 0 16px; }
+  .essay li { margin: 6px 0; }
+  .essay code { font: 14px var(--mono); background: var(--tint); padding: 1px 5px; border-radius: 3px; }
+  .essay strong { color: var(--ink); }
+  .essay q { font-style: italic; }
+  .loop { margin: 0 0 8px; }
+  .loop svg { width: 100%; height: auto; display: block; }
+  .loop figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .edge { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .edge.missing { stroke: var(--rust); stroke-dasharray: 8 7; }
+  .head { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+  .head.missing { stroke: var(--rust); }
+  .node rect { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+  .node text { font: 600 19px var(--sans); fill: var(--ink); }
+  .node .sub { font: 500 15px var(--mono); fill: var(--muted); }
+  .mid { font: 700 22px var(--display); text-transform: uppercase; fill: var(--rust); }
+  .copies { list-style: none; padding: 0; }
+  .copies li { display: grid; grid-template-columns: 10em 1fr; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .copies b { color: var(--ink); }
+  .copies em { font-style: normal; font: 13px var(--mono); color: var(--muted); }
+  .cta { margin-top: 36px; display: grid; gap: 6px; }
+  .cta > a { font: 700 22px var(--display); text-transform: uppercase; color: var(--rust); }
+  @media (max-width: 600px) {
+    .essay { font-size: 16px; }
+    .copies li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
