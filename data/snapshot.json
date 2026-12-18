@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportedAt": "2026-12-17T16:03:39.401Z",
+    "exportedAt": "2026-12-18T15:51:15.869Z",
     "source": "us-west-2.cdn.hygraph.com/content/cmx8it4n90pan07w74842u4fy/master"
   },
   "universes": [
@@ -3713,7 +3713,6 @@
     },
     {
       "id": "cmxmf1z5vab3m07lkidkboxnu",
-      "slug": "chaos-at-the-1893-worlds-fair",
       "title": "Chaos at the 1893 World's Fair",
       "type": "FIGHT",
       "ordinal": 10.7,
@@ -3727,7 +3726,6 @@
     },
     {
       "id": "cmxmf27aoacdv07lk2q5whfho",
-      "slug": "sylvie-spares-victor-timely",
       "title": "Sylvie spares Victor Timely",
       "type": "OTHER",
       "ordinal": 10.71,
@@ -3741,7 +3739,6 @@
     },
     {
       "id": "cmxmf27axacev07lkmrje3h74",
-      "slug": "renslayer-and-miss-minutes-find-he-who-remains-body",
       "title": "Renslayer and Miss Minutes find He Who Remains' body",
       "type": "REVELATION",
       "ordinal": 45,
@@ -3754,7 +3751,6 @@
     },
     {
       "id": "cmxmfr0ylb76f07k90empc6rn",
-      "slug": "ob-diagnoses-lokis-time-slipping",
       "title": "O.B. diagnoses Loki's time slipping",
       "type": "REVELATION",
       "ordinal": 43,
@@ -3767,7 +3763,6 @@
     },
     {
       "id": "cmxmfr0ytb77507k9u3p71rqf",
-      "slug": "the-handbook-paradox",
       "title": "The Handbook paradox",
       "type": "REVELATION",
       "ordinal": 46.5,
@@ -3780,7 +3775,6 @@
     },
     {
       "id": "cmxmfrer2b5ub07lkw76bvubi",
-      "slug": "the-temporal-loom-explodes",
       "title": "The Temporal Loom explodes",
       "type": "DESTRUCTION",
       "ordinal": 47,
@@ -3793,7 +3787,6 @@
     },
     {
       "id": "cmxmfrerdb5vb07lk1n96nn9x",
-      "slug": "loki-finds-ad-doug-in-1994-pasadena",
       "title": "Loki finds A.D. Doug in 1994 Pasadena",
       "type": "OTHER",
       "ordinal": 10,
@@ -3807,7 +3800,6 @@
     },
     {
       "id": "cmxmfrfemb7ix07k9lzp9dhum",
-      "slug": "loki-slips-back-to-before-the-explosion",
       "title": "Loki slips back to before the explosion",
       "type": "TIME_TRAVEL",
       "ordinal": 46.9,
@@ -3820,7 +3812,6 @@
     },
     {
       "id": "cmxmfrferb7jh07k99mum5u8a",
-      "slug": "ob-writes-a-new-tva-handbook",
       "title": "O.B. writes a new TVA Handbook",
       "type": "CREATION",
       "ordinal": 51,
@@ -3833,7 +3824,6 @@
     },
     {
       "id": "cmxmoe3ovl5z607lkwkucl17z",
-      "slug": "schmidt-takes-the-tesseract-at-tonsberg",
       "title": "Schmidt takes the Tesseract at Tønsberg",
       "type": "OTHER",
       "ordinal": 10.9,
@@ -3847,7 +3837,6 @@
     },
     {
       "id": "cmxmoeia2l6nd07lk277xizq7",
-      "slug": "thanos-tortures-nebula-aboard-the-sanctuary-ii",
       "title": "Thanos tortures Nebula aboard the Sanctuary II",
       "type": "OTHER",
       "ordinal": 40.4,
@@ -3861,7 +3850,6 @@
     },
     {
       "id": "cmxmoeia8l6o107lkbt1cgjvl",
-      "slug": "nebula-and-rhodey-take-the-power-stone-2014",
       "title": "Nebula and Rhodey take the Power Stone (2014)",
       "type": "TIME_TRAVEL",
       "ordinal": 26.85,
@@ -3876,7 +3864,6 @@
     },
     {
       "id": "cmxmoeng6l6uo07lkm29w0z8g",
-      "slug": "tony-and-nebula-adrift-in-the-benatar",
       "title": "Tony and Nebula adrift in the Benatar",
       "type": "OTHER",
       "ordinal": 43.5,
@@ -3890,7 +3877,6 @@
     },
     {
       "id": "cmxmoeyqil7cj07lksgyqy773",
-      "slug": "nebula-kills-her-2014-self",
       "title": "Nebula kills her 2014 self",
       "type": "DEATH",
       "ordinal": 59.8,
@@ -3904,7 +3890,6 @@
     },
     {
       "id": "cmxrqh9qck5uq07n2rsl7qkqk",
-      "slug": "steve-and-tony-raid-camp-lehigh-1970",
       "title": "Steve and Tony raid Camp Lehigh (1970)",
       "type": "TIME_TRAVEL",
       "ordinal": 11.9,
@@ -3919,7 +3904,6 @@
     },
     {
       "id": "cmxrqh9qqk5vg07n24xcegtma",
-      "slug": "tony-snaps-with-the-stones-and-dies",
       "title": "Tony snaps with the stones and dies",
       "type": "DEATH",
       "ordinal": 60.5,
@@ -3934,7 +3918,6 @@
     },
     {
       "id": "cmxrqi2esk6yu07n2pc9g1tp0",
-      "slug": "strange-and-wong-save-america-from-gargantos",
       "title": "Strange and Wong save America from Gargantos",
       "type": "FIGHT",
       "ordinal": 74.1,
@@ -3949,7 +3932,6 @@
     },
     {
       "id": "cmxrqi2f6k6zk07n26h648gzn",
-      "slug": "the-scarlet-witch-attacks-kamar-taj",
       "title": "The Scarlet Witch attacks Kamar-Taj",
       "type": "FIGHT",
       "ordinal": 74.2,
@@ -3964,7 +3946,6 @@
     },
     {
       "id": "cmxrqi2fnk70g07n2xr65gjbg",
-      "slug": "america-falls-through-the-multiverse",
       "title": "America opens a star-shaped door and falls through the multiverse",
       "type": "OTHER",
       "ordinal": 74.3,
@@ -3979,7 +3960,6 @@
     },
     {
       "id": "cmxrqibtsk80408n3bxoq4mrm",
-      "slug": "strange-and-america-arrive-on-earth-838",
       "title": "Strange and America arrive on Earth-838",
       "type": "OTHER",
       "ordinal": 5,
@@ -3992,7 +3972,6 @@
     },
     {
       "id": "cmxrqibu2k80m08n3t2ds9k6w",
-      "slug": "the-illuminati-put-strange-on-trial",
       "title": "The Illuminati put Strange on trial",
       "type": "ARREST",
       "ordinal": 8,
@@ -4005,7 +3984,6 @@
     },
     {
       "id": "cmxrqiko4k8ew08n3pb45lso5",
-      "slug": "wanda-brings-down-wundagore-and-every-darkhold",
       "title": "Wanda brings down Wundagore and every Darkhold",
       "type": "DESTRUCTION",
       "ordinal": 30,
@@ -4019,7 +3997,6 @@
     },
     {
       "id": "cmxrqikomk8fv08n3o8bqrwh1",
-      "slug": "strange-sends-america-home-she-trains-at-kamar-taj",
       "title": "Strange sends America home; she trains at Kamar-Taj",
       "type": "OTHER",
       "ordinal": 75.5,
@@ -4034,7 +4011,6 @@
     },
     {
       "id": "cmxrqjhftka6d08n3267mtjyg",
-      "slug": "valentina-sends-her-operatives-to-the-oxe-vault",
       "title": "Valentina sends her operatives to the O.X.E. vault to kill each other",
       "type": "FIGHT",
       "ordinal": 85.1,
@@ -4048,7 +4024,6 @@
     },
     {
       "id": "cmxrqjhgkka7o08n3oh61vfy3",
-      "slug": "thunderbolts-2025-case-85-2",
       "title": "Ghost kills Taskmaster",
       "type": "DEATH",
       "ordinal": 85.2,
@@ -4062,7 +4037,6 @@
     },
     {
       "id": "cmxrqjr8ok9y907n2imegb7jk",
-      "slug": "bucky-pulls-the-team-together",
       "title": "Bucky pulls the team together",
       "type": "OTHER",
       "ordinal": 85.3,
@@ -4075,7 +4049,6 @@
     },
     {
       "id": "cmxrqjr9ak9z907n2y3xgbedu",
-      "slug": "thunderbolts-2025-case-85-4",
       "title": "Bob becomes the Sentry",
       "type": "TRANSFORMATION",
       "ordinal": 85.4,
@@ -4088,7 +4061,6 @@
     },
     {
       "id": "cmxrr062wl8ve07n2ymx7en5h",
-      "slug": "cosmic-rays-create-the-fantastic-four",
       "title": "Cosmic rays create the Fantastic Four",
       "type": "ORIGIN",
       "ordinal": 1,
@@ -4101,7 +4073,6 @@
     },
     {
       "id": "cmxrr063el8we07n27mzkqcrr",
-      "slug": "the-silver-surfer-announces-galactus",
       "title": "The Silver Surfer announces Galactus",
       "type": "REVELATION",
       "ordinal": 5,
@@ -4114,7 +4085,6 @@
     },
     {
       "id": "cmxrr06t9l8y808n3p9isz7dr",
-      "slug": "galactus-offers-to-spare-earth-for-franklin",
       "title": "Galactus offers to spare Earth for the unborn Franklin",
       "type": "OTHER",
       "ordinal": 6,
@@ -4127,7 +4097,6 @@
     },
     {
       "id": "cmxrr06txl8ze08n37uz2fr5i",
-      "slug": "franklin-is-born-in-deep-space",
       "title": "Franklin is born in deep space",
       "type": "BIRTH",
       "ordinal": 6.5,
