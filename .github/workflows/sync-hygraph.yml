@@ -52,6 +52,7 @@ jobs:
       # newest view of Hygraph, so it wins; the diff is taken against main as it
       # is now. Retries if main moves again between fetch and push.
       - name: Commit if the content changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -68,7 +69,19 @@ jobs:
             echo "$message"
             git add data/snapshot.json
             git commit -q -m "$message" -m "Synced from Hygraph by the ${{ github.event_name }} trigger."
-            if git push -q origin "HEAD:$branch"; then exit 0; fi
+            if git push -q origin "HEAD:$branch"; then
+              git show "HEAD~1:data/snapshot.json" > /tmp/snapshot.old.json
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "Push rejected (attempt $attempt); refetching."
           done
           exit 1
+
+      # Tell Bing (and the other IndexNow engines) which pages changed, once
+      # Cloudflare is serving them. Never fails the sync.
+      - name: Ping IndexNow
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        timeout-minutes: 12
+        run: node scripts/indexnow.mjs /tmp/snapshot.old.json data/snapshot.json
