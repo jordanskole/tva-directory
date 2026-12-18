@@ -39,6 +39,7 @@ const staticCards: Record<string, Card> = {
   watchlist: { kicker: db.watchlists[0]?.source ?? 'Watchlist', title: db.watchlists[0]?.name ?? 'Watchlist', sub: `${db.watchlists[0]?.items?.length ?? 0} titles, in order` },
   sources: { kicker: 'Sources', title: 'Where the facts were checked', sub: `${db.citations?.length ?? 0} sources · facts only, in our own words` },
   writing: { kicker: 'Writing', title: 'Notes from the records division', sub: 'Schema decisions, edge cases, and the pictures they make' },
+  'writing/the-handbook-paradox': { kicker: 'Writing', title: 'The book nobody wrote first', sub: 'How a database holds the TVA Handbook, a thing with no beginning.' },
   'writing/two-clocks': { kicker: 'Writing', title: 'Time travel is two clocks disagreeing', sub: 'How the timeline lays out every event in the multiverse, and why the time trips draw themselves.' },
 };
 
